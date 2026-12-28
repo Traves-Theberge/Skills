@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 
+* **Test**: A fresh agent changed one eye of a cat with marks, in one picture, by the instructions alone. It tripped over these: `mark file` asked for a tab, the last word of a note became its colour, the sample prompt named green for every case, the size changed, and there was no way to compare or to choose the file's name. **Fix**: all of them.
 * **Mistake**: Pressing Share on a canvas to see its menu. It has none: the page was public at once. The link was deleted. **Fix**: the tool refuses every Share without `--public`, and only a request to share gives that.
 * **Mistake**: Taking an answer for good because it was finished. It said "I seem to be encountering an error". **Fix**: `result wait` reports that.
 * **Mistake**: Looking for ` modal` to find a question. Deleting a notebook asks in a `dialog` without it. The script moved on, and nothing was deleted. **Fix**: look for `dialog`, and check afterwards that the thing is gone.

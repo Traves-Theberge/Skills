@@ -8,9 +8,10 @@ menu     tree NAME              every entry of a dropdown, with all dropdowns in
          choose NAME ENTRY...   presses an entry; name each level: choose "Settings" Theme Dark
 compose  new | temporary on|off | mode chat|task | tool NAME [off] | model NAME | thinking LEVEL
          attach FILE... | detach NAME | prompt FILE | clear | send [--acts]
-result   wait [SECONDS] | text | stop | download
-mark     file IN OUT.png MARK...    draws on a copy of a file: "ring X,Y W,H [COLOR]" "line X,Y X,Y [COLOR]" "note X,Y WORDS [COLOR]"
-                                Always possible. Then: compose attach OUT.png, compose prompt, compose send
+result   wait [SECONDS] | text | report FILE | stop | download [ENTRY] [--to FILE]
+mark     file IN OUT.jpg MARK...    draws on a copy of a file: "ring X,Y W,H [COLOR]" "line X,Y X,Y [COLOR]" "note X,Y WORDS [COLOR]"
+                                Always possible. Then: compose attach OUT.jpg, compose prompt, compose send. A colour at the end of a note is the mark's colour
+         compare BEFORE AFTER            where two pictures differ
          open | show FILE.png | undo | close     draw and write on the newest picture. Points are X,Y from 0,0 (top left) to 1,1
          ring X,Y W,H [COLOR] | line X,Y X,Y... [COLOR] | note X,Y WORDS [COLOR]
          COLOR: black red yellow green blue purple white
@@ -21,7 +22,7 @@ edit     open | objects | close          the picture editor, on the newest pictu
          erase X,Y X,Y... [--size 12-64]      paints from point to point (0,0 is top left, 1,1 bottom right), then applies
          resize landscape|4:3|square|3:4|portrait | restyle STYLE | say FILE
          undo | redo | save                   save prints the path of the file
-ui       press LABEL [ROLE] | switch LABEL on|off | fill LABEL FILE      for everything else on a page
+ui       press LABEL [--public] | switch LABEL on|off | fill LABEL FILE | upload LABEL FILE      for everything else on a page
 
 LABEL is the start of the name that `tab state` shows. Every command prints OK (exit 0) or NOT PROVEN (exit 1).
 `send` needs --acts where it makes a task or works in the owner's accounts: Task, Agent and Scheduled.
@@ -341,8 +342,13 @@ def result_report(path):
 def result_stop(): m = re.search(r"uid=(\S+) (?:" + BUSY + ")", snap()); return ok(m and not click(m[1]) and until(lambda t: not re.search(BUSY, t)), "it stopped")
 
 
-def result_download(kind=""):
+def result_download(*args):
     """The newest answer's own menu has Download image, Download video or the like. A song's button opens a menu of its own: Audio only, or Video."""
+    global KEEP; args = list(args)
+    if "--to" in args:
+        i = args.index("--to"); KEEP = args[i + 1] if len(args) > i + 1 else ""; del args[i:i + 2]
+        if not KEEP or Path(KEEP).exists(): return ok(False, "--to names a new file")
+    kind = args[0] if args else ""
     t = menu_open("Show more options", last=True); u = next((e[0] for e in entries(t) if e[2].startswith("Download")), None) if t else None
     if not u:
         menu_shut(); u, _ = find(snap(), "Download", "button", last=True)
@@ -356,11 +362,17 @@ def result_download(kind=""):
     return saved(u)
 
 
+KEEP = ""
+
+
 def saved(u):
     folder = Path.home() / "Downloads"; start = time.time(); click(u)
     while time.time() < start + 60:
         new = [f for f in folder.iterdir() if f.is_file() and f.stat().st_mtime >= start - 1 and f.suffix not in (".crdownload", ".tmp")]
-        if new: f = max(new, key=lambda f: f.stat().st_mtime); return ok(True, f"{f} ({f.stat().st_size // 1024} KB)")
+        if new:
+            f = max(new, key=lambda f: f.stat().st_mtime)
+            if KEEP: f = Path(shutil.move(f, KEEP))
+            return ok(True, f"{f} ({f.stat().st_size // 1024} KB)")
         time.sleep(.5)
     return ok(False, f"a new file is in {folder}")
 
@@ -442,6 +454,18 @@ def mark_file(source, target, *marks):
         elif kind == "line" and len(rest) > 1: draw.line([(x * w, y * h) for x, y in points(*rest)], fill=color, width=thick, joint="curve")
         else: return ok(False, f"a mark can be read from: {m}")
     im.save(target, quality=95); return ok(True, f"{len(marks)} marks are on {target}. Look at it before you attach it")
+
+
+def mark_compare(before, after):
+    """Where two pictures differ, after scaling and blurring away what every new drawing changes a little."""
+    try: from PIL import Image, ImageChops, ImageFilter
+    except ImportError: return ok(False, "Pillow is installed: python -m pip install pillow")
+    a, b = (Image.open(f).convert("RGB") for f in (before, after)); print(f"  sizes: {a.size[0]}x{a.size[1]}, {b.size[0]}x{b.size[1]}"); s = (512, max(1, round(512 * a.height / a.width)))
+    d = ImageChops.difference(*(x.resize(s).filter(ImageFilter.GaussianBlur(2)) for x in (a, b))); r, g, c = d.split()
+    big = ImageChops.lighter(ImageChops.lighter(r, g), c).point(lambda v: 255 if v > 45 else 0); where = big.getbbox()
+    if not where: return ok(True, "no place differs clearly")
+    x, y, x2, y2 = where; part = big.histogram()[255] / (s[0] * s[1])
+    return ok(True, f"{part:.1%} differs clearly, all of it between {x / s[0]:.2f},{y / s[1]:.2f} and {x2 / s[0]:.2f},{y2 / s[1]:.2f}. Look at both pictures too")
 
 
 def mark_undo(): return (marking(snap()) or ok(False, "the marking editor is open")) and press(snap(), "Undo", "button", True) and ok(True, "one mark back. Look with: mark show")
@@ -615,7 +639,7 @@ if __name__ == "__main__":
     do = globals().get("_".join(sys.argv[1:3])) if len(sys.argv) > 2 and sys.argv[1] in ("tab", "menu", "compose", "result", "mark", "edit", "ui") else None
     if len(sys.argv) < 3: sys.exit(__doc__)
     if not callable(do) or sys.argv[1:3] in (["menu", "open"], ["menu", "shut"]): sys.exit(f"NOT PROVEN there is a command {' '.join(sys.argv[1:3])}. Without arguments, this prints all of them")
-    if do is not tab_open:
+    if do not in (tab_open, mark_file, mark_compare):  # these need no tab
         try: page = json.loads(MINE.read_text())["page"]
         except (OSError, ValueError): sys.exit("NOT PROVEN this skill has a tab. Run: tab open PAGE")
     sys.exit(0 if do(*sys.argv[3:]) else 1)

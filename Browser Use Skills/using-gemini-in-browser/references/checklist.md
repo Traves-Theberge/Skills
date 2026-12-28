@@ -48,6 +48,7 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 - [x] `USED` Marking editor: a ring, a note, a text, sent. Only the marked eyes changed
 - [x] `USED` Tools editor: Delete, Recolor, Erase, free text, Resize, Undo, Redo, save
 - [x] `SEEN` Tools editor: Restyle, Add image ▸, More options ▸
+- [x] `USED` Marks by a fresh agent: one eye of a cat, and nothing else, changed
 - [x] `USED` Marks drawn on a copy: ring, line, note. Only the marked owl changed
 - [ ] `OPEN` What opens the marking editor. It opened once; a reload, a real click and the sidebar don't matter
 - [ ] `OPEN` Animate image, Prompt in chat, Choose a custom color

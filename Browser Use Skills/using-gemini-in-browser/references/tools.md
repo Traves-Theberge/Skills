@@ -31,8 +31,9 @@ status: draft
 | `result text` | The newest answer | There are words | look | yes |
 | `result report FILE` | Saves a Deep research report with the addresses of its sources | At least one address | look | yes |
 | `result stop` | Stops it | | prepare | |
-| `result download [ENTRY]` | Saves the newest picture, video, song (`Video` for the film) or canvas code | The new file, with its size | look | yes |
+| `result download [ENTRY] [--to FILE]` | Saves the newest picture, video, song (`Video` for the film) or canvas code | The new file, with its size | look | yes |
 | `mark file IN OUT.jpg MARK...` | Draws rings, lines and notes on a copy, to attach. The dependable way | Every mark could be read | prepare | yes |
+| `mark compare BEFORE AFTER` | Says where two pictures differ | | look | yes |
 | `mark open\|show FILE\|undo\|close` | The marking editor on the newest picture | It is open; the file is there | prepare | yes |
 | `mark ring X,Y W,H [COLOR]`, `mark line X,Y...`, `mark note X,Y WORDS` | Draws and writes on the picture | Undo is possible; the note holds the words | prepare | by hand |
 | `mark send FILE` | Sends picture, marks and text once | The editor closed | send | by hand |
@@ -54,7 +55,7 @@ status: draft
 | A picture | `tab open image` → `compose attach` → `compose prompt` → `compose send` → `result wait` → `result download` |
 | The next one larger or wider | `menu choose Resolution 2K`, `menu choose "Aspect ratio" 16:9` → prompt, send |
 | Change one thing in a picture | `edit open` → `edit objects` → `edit object WORD say FILE` → `edit save` |
-| Change one place | `mark file` → look at it → `compose attach` → `compose prompt` → `compose send` → `result wait` → `result download` |
+| Change one place | `mark file` → look at it → `compose attach` → `compose prompt` → `compose send` → `result wait` → `result download --to` → `mark compare` |
 | A video | `tab open app` → `compose tool "Create videos"` → `menu choose "Aspect ratio" Portrait` → prompt, send → `result wait` for minutes |
 | A song | `compose tool "Create music"` → `menu choose Length Short`, `Vocals`, `Genre` → prompt, send → `result wait` → `result download` |
 | A page or small app | `compose tool Canvas` → prompt, send → `result wait` → `result download` |

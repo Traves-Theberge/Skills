@@ -52,10 +52,11 @@ Every applied change makes a new picture, and uses the limit.
 ## Marks on a copy
 
 1. `result download`, or take the owner's file.
-2. `mark file IN OUT.jpg 'ring 0.5,0.155 0.17,0.07 green' 'note 0.35,0.03 blue eyes green' 'line 0.44,0.055 0.47,0.115 green'`. All numbers are parts of the width and height, from 0 to 1. A ring has its middle, then its size. Use a colour that isn't in the picture, and `.jpg`: a 6 MB PNG didn't finish uploading.
+2. `mark file IN OUT.jpg 'ring 0.5,0.155 0.17,0.07 green' 'note 0.35,0.03 blue eyes green' 'line 0.44,0.055 0.47,0.115 green'`. All numbers are parts of the width and height, from 0 to 1. A ring has its middle, then its size. The last word of a mark is its colour, so end each one with it: `note 0.35,0.03 emerald green blue` writes "emerald green" in blue. Use a colour that is neither in the picture nor in the change, and `.jpg`: a 6 MB PNG didn't finish uploading.
 3. **Look at OUT.** The ring must hold the whole thing, and the note must not cover it.
-4. `compose attach OUT.jpg`, then the prompt: "The green ring, line and note are instructions, not part of the picture. [The change] inside the green ring. Change nothing else, keep the same size, and remove every green mark and the green text."
-5. Send once, wait, `result download`, and compare with IN.
+4. `tab open image`, `compose attach OUT.jpg`, then the prompt, with the colour of your marks for COLOUR: "The COLOUR ring, line and note are instructions, not part of the picture. [The change] inside the COLOUR ring. Change nothing else, and remove every COLOUR mark and the text."
+5. Send once, wait, `result download --to NEW.jpg`.
+6. `mark compare IN NEW.jpg` says where they differ. Then look at both. The answer comes in Gemini's own size (680 x 680 became 2048 x 2048): scale it back if the size matters.
 
 On a sheet of nine animals, this changed only the eyes of the marked one, and every mark was gone.
 
