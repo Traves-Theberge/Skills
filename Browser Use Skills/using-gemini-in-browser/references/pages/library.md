@@ -1,0 +1,27 @@
+---
+type: Page Guide
+title: Library
+description: Everything that was made before.
+resource: https://gemini.google.com/library
+status: draft
+generated: { by: claude-code/claude-opus-5-6, at: "2026-12-27" }
+stale_after: "2027-02-01"
+sources:
+  - resource: https://support.google.com/gemini/answer/19038835
+---
+
+**Use when** the owner wants something back, or wants to use a style.
+
+# Controls
+
+| Part | Has |
+|---|---|
+| Documents | The newest ones, and View all (`/library/documents`) |
+| Styles | Create a reusable style (`/library/styles/create`): name, pictures, assets, guidelines, colours, fonts, or Set up in chat. On a style: Use style, Share ▸ Copy link (**public**), Stop sharing, Delete |
+| Media | Pictures and videos: Preview or open, then Chat to change it |
+
+# Order
+
+1. `library list media`.
+2. Open only the one that was asked for. The rest is private.
+3. Download, or Chat to go on with it.

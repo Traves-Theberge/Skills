@@ -1,0 +1,68 @@
+---
+type: Page Guide
+title: Chat
+description: Questions, files and answers. The page every other tool starts from.
+resource: https://gemini.google.com/app
+status: draft
+generated: { by: claude-code/claude-opus-5-6, at: "2026-12-27" }
+stale_after: "2027-02-01"
+sources:
+  - resource: https://support.google.com/gemini/answer/14903178
+  - resource: https://support.google.com/gemini/answer/18648722
+  - resource: https://support.google.com/gemini/answer/13275745
+  - resource: https://support.google.com/gemini/answer/14184041
+  - resource: https://support.google.com/gemini/answer/13743730
+---
+
+**Use when** the owner wants an answer, or a tool that has no page of its own. **Not** for repeated work ([Scheduled](scheduled.md)) or work in mail and calendar ([Agent](agent.md)).
+
+# Controls
+
+| Control | Does |
+|---|---|
+| Prompt box "Ask Gemini" | The text. In Task mode it says "Describe a task" |
+| Open input menu (+) | Files and tools, below |
+| Selected model | Model and thinking level, below |
+| Dictate (Ctrl+Shift+D) | Speech. Don't use: it needs the owner's microphone |
+| Send message | Shown only when the box has text |
+| Chat / Task | Task works in the owner's accounts: see [Agent and Task](agent.md) |
+| Turn on temporary chat | Not in recent chats, not used for training, kept about 2 months for safety. No connectors or skills. Chat / Task disappears |
+| `/` in the box | Chooses a skill. `@` names a connector, notebook, style or avatar |
+
+## Input menu (+)
+
+| Entry | Does |
+|---|---|
+| Upload files | Documents, data and code. 10 files a prompt, 100 MB each, video 2 GB |
+| Add from Drive | Opens the Google Drive picker: the owner's files. Only when asked |
+| More uploads ▸ | Import code (a folder, or a GitHub address; 5,000 files, 100 MB) · Notebooks · Avatar. *From the help pages; not opened yet* |
+| Search Google | Answers with fresh facts from the web |
+| Create images | See [Images](images.md) |
+| Create videos | See [Videos](videos.md) |
+| Create music | See [Music](music.md) |
+| Canvas | See [Canvas](canvas.md) |
+| More tools ▸ | Guided Learning, and probably [Deep Research](deep-research.md). *Not opened yet* |
+
+A chosen tool shows a "Deselect NAME" button. One press on it turns the tool off.
+
+## Model menu
+
+| Entry | Take it for |
+|---|---|
+| Auto | When unsure |
+| Everyday help: Helium | Short, simple work. On every plan |
+| Deeper analysis: Neon | Hard questions, full-length music. Needs Pro or Ultra |
+| Code & complex work: Carbon | Large code. Needs Ultra |
+| Thinking level ▸ | Low (default), Medium, High. Higher is slower and uses more of the limit |
+
+# Order
+
+1. `tab open app`, then `compose new`.
+2. Temporary chat, if it mustn't be kept. Do this first: it clears the page.
+3. Tool, then model, then files.
+4. Text last. Check that the box holds exactly it.
+5. Send once, wait, read the answer.
+
+# After the answer
+
+Good / Bad response (sends feedback: leave it) · Redo (uses the limit again) · Copy · Share & export ▸ Share conversation (**public link**), Export to Docs, Draft in Gmail. A table has Export to Sheets. Code has Export to Colab, or Replit, which is **public** on a free Replit account.

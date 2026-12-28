@@ -1,0 +1,38 @@
+---
+name: using-gemini-in-browser
+description: Use when a task needs the Gemini website (gemini.google.com) in the owner's own Chrome - making images, videos, music, a canvas or a research report, asking about files, notebooks or scheduled tasks - or when the owner says "use browser use" and Gemini together.
+---
+
+# Using Gemini in the browser
+
+Classify the intent, open its page, follow that page's order of operations, and check every step. **Never take the owner's mouse, keyboard or screen.**
+
+> Draft. What is proven and what isn't stands in [the checklist](references/checklist.md).
+
+## Order for every task
+
+1. **Classify** the request with [intents](references/intents.md). It gives one page and one risk level.
+2. **Connect** as the global browser rule says, and open your own background tab on that page.
+3. **Read that page's file** in [references/pages](references/pages/). Pages differ: the same button can have other entries, or be missing.
+4. **Prepare**: tool, model, files, and the text last.
+5. **Check** that the box holds exactly your text and that the right tool is on.
+6. **Send once.** If you don't know whether it went, look. Never send again to find out.
+7. **Wait**, then take the result and check it: open the file, read the answer.
+8. **Close your tab**, and add what surprised you to [the log](references/log.md).
+
+## Menus inside menus
+
+An entry with an arrow (▸, `haspopup` or `expandable` in the snapshot) opens another menu, and that one can hold more. A menu is known only when every arrow in it was opened. Open them by pointing or with the Right key; press Escape once for each level to leave. Entries that aren't in the page's file go into it.
+
+## Risk
+
+| Level | Means | Rule |
+|---|---|---|
+| look | Reads the page | Free |
+| prepare | Changes only the unsent draft | Free |
+| send | Uses the plan's limits | Once, for what was asked |
+| account | Reads or changes mail, calendar, files, schedules, connectors, settings, or makes a public link | Ask the owner first, unless that is the task |
+
+## When something goes wrong
+
+Look in [the log](references/log.md) first. A new mistake goes there **at once**, with its fix, and the page's file is corrected in the same change.
