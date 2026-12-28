@@ -59,7 +59,8 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 - [x] `SEEN` Categories, templates, Aspect ratio ▸, Format ▸
 - [x] `USED` A video made and downloaded
 - [x] `SEEN` A finished video: player and menu. It has no drawing tools
-- [ ] `OPEN` A follow-up prompt that changes a video; the video viewer in Library
+- [x] `USED` A video made from a picture, and changed by a follow-up prompt
+- [ ] `OPEN` The video viewer in Library
 
 # 5. Music, Canvas, Deep research
 

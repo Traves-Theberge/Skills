@@ -44,4 +44,10 @@ Sidebar ▸ More navigation options ▸ Videos also leads here.
 5. Wait: `result wait` again and again. A test took 8 minutes.
 6. `result download`. Check the length: a test asked for 4 seconds and got 10, at 1280 x 720. Cut it afterwards if the length matters.
 
-A follow-up prompt edits it, or makes it up to 10 seconds longer.
+# Change a finished video
+
+1. In the same chat: `compose prompt`, with the change and what must stay: "The red moon behind the owl slowly turns ice blue. Keep the owl and its movement the same."
+2. Send once, `result wait`. It took under 15 minutes, and uses the limit like a new video.
+3. `result download --to NEW.mp4`, and look at frames of both. In a test only the moon and the sky changed. The owl moved the same way at the same moments.
+
+A picture can be the start: attach it with `compose attach`, and say what moves and what stands still. The help pages say that a follow-up can also make a video up to 10 seconds longer.
