@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+* **Mistake**: Reading "it's all yours" as leave to use the owner's mouse and keyboard. They only meant that the work could go on. **Fix**: the screen method needs a clear yes to "may I take your mouse now?". While the background connection is off, wait.
 * **Mistake**: Driving Chrome with `orca computer` on Windows. Most clicks brought Chrome to the front, and the owner's typing landed in the prompt box, on Scheduled too, where Enter creates a task. **Fix**: `chrome-devtools` with `--autoConnect`, in an own background tab.
 * **Mistake**: Working in a tab the owner was using. They moved to another page in the middle of a step. **Fix**: open an own tab, and use only its ID.
 * **Mistake**: Clicking an entry while its menu was still sliding in. The Google Drive picker opened instead of Create images. **Fix**: read until two readings agree, find by label, then check the result.
