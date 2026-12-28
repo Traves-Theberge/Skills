@@ -38,8 +38,8 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 - [x] `SEEN` `@` ▸ the connectors and the owner's skills
 - [ ] `HELP` `/` chooses a skill. Text put in the box by a script doesn't open it
 - [x] `SEEN` Files in this chat, Toggle studio sidebar
-- [ ] `OPEN` Show thinking steps
-- [ ] `HELP` Exports of tables and code
+- [x] `SEEN` Show thinking steps: a panel
+- [x] `SEEN` The menus of a table and of code. *Not pressed:* the exports, which write to other services
 
 # 3. Images
 

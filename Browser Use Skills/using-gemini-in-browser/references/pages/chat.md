@@ -76,4 +76,13 @@ Good / Bad response (sends feedback) · Redo (uses the limit again) · Copy resp
 
 A chat in the sidebar has its own More options ▸ Pin, Rename, **Delete**: never take that for the answer's menu.
 
-From the help pages: A table has Export to Sheets. Code has Export to Colab, or Replit, which is **public** on a free Replit account.
+The entries depend on the answer:
+
+| In the answer | Adds |
+|---|---|
+| Text | Export to Docs, Draft in Gmail (both write to the owner's account) |
+| A table | Its own More options ▸ Export to Sheets, Copy |
+| Code | Download code and Copy code on the block. Below the answer: Export to Colab, Export to Replit (**public** on a free Replit account, say the help pages) |
+| A suggestion, such as "Want to update the function?" | A button Yes, which **sends** it |
+
+Show thinking steps opens a panel with what Gemini did, step by step, and Close panel. It is there when the thinking level was High.
