@@ -27,7 +27,7 @@ sources:
 | Send message | Shown only when the box has text |
 | Chat / Task | Task works in the owner's accounts: see [Agent and Task](agent.md) |
 | Turn on temporary chat | Not in recent chats, not used for training, kept about 2 months for safety. No connectors or skills. Chat / Task disappears |
-| `/` in the box | Chooses a skill. `@` names a connector, notebook, style or avatar |
+| `@` in the box ▸ | The connectors and the owner's own skills. `/` chooses a skill, say the help pages |
 
 ## Input menu (+)
 
@@ -35,7 +35,7 @@ sources:
 |---|---|
 | Upload files | Documents, data and code. 10 files a prompt, 100 MB each, video 2 GB |
 | Add from Drive | Opens the Google Drive picker: the owner's files. Only when asked |
-| More uploads ▸ | Google Photos · Avatar · Notebooks · Import code (a folder, or a GitHub address; 5,000 files, 100 MB) |
+| More uploads ▸ | Google Photos (a window: search, Photos, Albums, File type) · Avatar · Notebooks (a window: a list, then Add) · Import code (a window: a GitHub address and Import, or Upload folder; 5,000 files, 100 MB) |
 | Search Google | Answers with fresh facts from the web |
 | Create images | See [Images](images.md) |
 | Create videos | See [Videos](videos.md) |
@@ -72,6 +72,7 @@ Good / Bad response (sends feedback) · Redo (uses the limit again) · Copy resp
 | Show more options ▸ (below the answer) | Branch in new chat, Copy image, **Download image**, Listen, Report legal issue, Show thinking steps |
 | Open menu for conversation actions ▸ (top) | Files in this chat, Pin, Rename, Download PDF, Export to Docs, Add to notebook, **Delete** |
 | Share conversation (top) | Makes a **public link** |
+| Toggle studio sidebar (top) | Files in this chat: Created, Added. It hides the menu at the top until Close panel |
 
 A chat in the sidebar has its own More options ▸ Pin, Rename, **Delete**: never take that for the answer's menu.
 

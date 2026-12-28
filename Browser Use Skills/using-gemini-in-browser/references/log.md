@@ -2,6 +2,11 @@
 
 ## 2026-12-28
 
+* **Mistake**: Pressing Share on a canvas to see its menu. It has none: the page was public at once. The link was deleted. **Fix**: the tool refuses every Share without `--public`, and only a request to share gives that.
+* **Mistake**: Taking an answer for good because it was finished. It said "I seem to be encountering an error". **Fix**: `result wait` reports that.
+* **Mistake**: Looking for ` modal` to find a question. Deleting a notebook asks in a `dialog` without it. The script moved on, and nothing was deleted. **Fix**: look for `dialog`, and check afterwards that the thing is gone.
+* **Mistake**: One list of names for the prompt box. Canvas calls it "Let's write or build together", and a notebook calls the input menu "Upload & tools". **Fix**: the tool knows both.
+* **Mistake**: Looking for Download below every answer. A song has its own menu, a canvas has Export, a report has neither. **Fix**: `result download` and `result report`.
 * **Mistake**: Running commands in two tabs at the same moment to save time. Chrome takes one command at a time, and all of them became slower or failed. **Fix**: only the waiting can overlap.
 * **Mistake**: `menu tree` said OK for a menu that had shut itself and showed nothing. **Fix**: an empty menu isn't proof.
 * **Mistake**: Attaching a marked PNG of 6 MB. It wasn't there after 40 seconds. **Fix**: save marks as `.jpg`.

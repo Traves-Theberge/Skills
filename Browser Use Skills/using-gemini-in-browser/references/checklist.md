@@ -23,19 +23,22 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 - [x] `SEEN` A chat's More options ▸ Pin, Rename, Delete
 - [ ] `OPEN` The pages Business and Labs
 - [x] `SEEN` Search chats: a window with a search field and Recents. Escape closes it
-- [ ] `HELP` New notebook, All notebooks, a notebook's More ▸
+- [x] `USED` New notebook: made, given a source, asked, deleted
 
 # 2. Chat
 
 - [x] `USED` Input menu, Upload files, tools on and off, prompt, send, wait
 - [x] `SEEN` More uploads ▸ Google Photos, Avatar, Notebooks, Import code
 - [x] `SEEN` More tools ▸ Deep research, Personal Intelligence
-- [x] `SEEN` Model ▸ Auto, Helium, Neon, Carbon (locked by the plan), Thinking level ▸ Low, Medium, High
-- [x] `USED` Temporary chat, Chat / Task (with the old method)
+- [x] `SEEN` Model ▸ Auto, Helium, Neon, Carbon (locked by the plan)
+- [x] `USED` Model Neon and back, Thinking level ▸ Low, High
+- [x] `USED` Temporary chat on and off, Chat / Task
 - [x] `SEEN` Show more options ▸, Open menu for conversation actions ▸
-- [ ] `OPEN` The windows behind Google Photos, Notebooks, Import code
-- [x] `SEEN` `@` ▸ the connectors and the owner's skills. `/` opens nothing
-- [ ] `OPEN` Files in this chat, Toggle studio sidebar, Show thinking steps
+- [x] `SEEN` The windows behind Google Photos, Notebooks, Import code
+- [x] `SEEN` `@` ▸ the connectors and the owner's skills
+- [ ] `HELP` `/` chooses a skill. Text put in the box by a script doesn't open it
+- [x] `SEEN` Files in this chat, Toggle studio sidebar
+- [ ] `OPEN` Show thinking steps
 - [ ] `HELP` Exports of tables and code
 
 # 3. Images
@@ -61,7 +64,10 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 
 - [x] `SEEN` Music: templates, Length ▸, Vocals ▸, Genre ▸
 - [x] `SEEN` Deep research: its box
-- [ ] `HELP` Music: the finished track. Canvas: its panel. Deep research: plan, sources, report
+- [x] `USED` Music: a track made, and saved as MP3
+- [x] `USED` Canvas: a page made, changed by a second prompt, and saved as code
+- [x] `USED` Deep research: plan, start, report and its 21 sources saved
+- [ ] `HELP` Canvas: the code view and the text tools. Deep research: Create ▸ was only seen
 
 # 6. Library
 
@@ -91,7 +97,7 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 - [x] `SEEN` The pages Usage limits, Personal Intelligence, Instructions, Avatar, Task settings, Browser, Developer Mode, Import memory, Your public links, and the keyboard shortcuts
 - [x] `SEEN` Extra usage: the switch Use AI credits, See activity, Done
 - [ ] `OPEN` Channels ▸, Memory summary
-- [ ] `OPEN` A setting that is changed and changed back
+- [x] `USED` A setting changed and changed back: Theme
 
 # 11. The way of working
 

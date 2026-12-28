@@ -35,7 +35,7 @@ SITE, SESSION, TMP = "https://gemini.google.com/", "b0b0", Path(tempfile.gettemp
 MINE = TMP / f"gemini-tab-{re.sub(r'[^A-Za-z0-9-]', '', os.environ.get('GEMINI_TAB', 'main'))}.json"
 PAGES = {"app": "app", "image": "image", "library": "library", "documents": "library/documents", "style": "library/styles/create", "scheduled": "scheduled", "customize": "customize",
          "connectors": "customize/connectors", "skills": "customize/skills", "agent": "agent", "usage": "usage", "personal": "personalization-settings", "instructions": "saved-info",
-         "avatar": "avatar", "tasks": "gemini-spark", "browser": "browser-settings", "developer": "devmode", "import": "import", "links": "sharing"}
+         "avatar": "avatar", "tasks": "gemini-spark", "browser": "browser-settings", "developer": "devmode", "import": "import", "links": "sharing", "business": "business", "labs": "labs", "notebooks": "notebooks/view"}
 MODIFIERS = r" (?:focusable|focused|expandable|expanded|selectable|multiline|disableable|haspopup=\"\w+\"|orientation=\"\w+\"|keyshortcuts=\"[^\"]*\")"
 page = None
 
@@ -133,7 +133,7 @@ def tab_state(scope=""):
     if scope != "all": t = body(t)
     for l in t.split("\n"):
         x = re.sub(MODIFIERS, "", re.sub(r"^\s*uid=\S+ ", "", l)).strip()
-        if re.match(r"(button|link|tab|switch|textbox|radio|checkbox|combobox|heading|menuitem\w*|option|dialog|StaticText|\") ?", x) and not PRIVATE.search(x): print("  " + x[:200])
+        if re.match(r"(button|link|tab|switch|textbox|radio|checkbox|combobox|slider|heading|menuitem\w*|option|dialog|StaticText|\") ?", x) and not PRIVATE.search(x): print("  " + x[:200])
     return True
 
 
@@ -142,9 +142,16 @@ def tab_close(): r = cdt("close_page", page); MINE.unlink(missing_ok=True); retu
 
 # --- menu ---------------------------------------------------------------------------------------------------------
 
-def menu_open(name, last=False):
+def public(name, flag=""):
+    """Share makes a public link in ONE press, without asking. The canvas's button did."""
+    return name.startswith(("Share", "Create public")) and flag != "--public" and not ok(False, f"{name} can make a public link in one press. If that is what was asked for, add: --public")
+
+
+def menu_open(name, last=False, flag=""):
+    if public(name, flag): return ""
     t = snap()
     if entries(t): menu_shut(); t = snap()
+    if name == "Open input menu" and has(t, "Upload & tools"): name = "Upload & tools"  # its name in a notebook
     if not press(t, name, "button|combobox", last=last): return ""
     t, before = until(entries, 5), -1
     while t and len(entries(t)) != before: before = len(entries(t)); time.sleep(.25); t = snap()  # some entries come late
@@ -183,10 +190,12 @@ def menu_tree(name):
 
 
 def menu_choose(name, *path):
-    t = menu_open(name)
+    share = "--public" if "--public" in path else ""; path = [x for x in path if x != "--public"]
+    t = menu_open(name, flag=share)
     if not t: return ok(False, f"the menu {name} opened")
     known = set()
     for step in path[:-1]: known |= {(e[1], e[2]) for e in entries(t)}; t = into(step, known) or t
+    if public(path[-1], share): menu_shut(); return False
     u = next((e[0] for e in entries(t) if e[2].startswith(path[-1])), None)
     if not u: menu_shut(); return ok(False, f"{path[-1]} is in {name}")
     click(u); time.sleep(.5); return ok(True, f"pressed {' > '.join((name, *path))}. Look with: tab state")
@@ -194,7 +203,7 @@ def menu_choose(name, *path):
 
 # --- compose ------------------------------------------------------------------------------------------------------
 
-BOX = r'uid=(\S+) textbox "((?:Ask|Describe|What do you want|Enter a prompt|Message)[^"]*)"([^\n]*)'
+BOX = r'uid=(\S+) textbox "((?:Ask|Describe|What do you want|Enter a prompt|Message|Let.s write)[^"]*)"([^\n]*)'
 SENT = MINE.with_name(MINE.name.replace("gemini-tab-", "gemini-prompt-")).with_suffix(".txt")  # one for each tab
 flat = lambda s: re.sub(r"\s+", " ", s).strip()
 letters = lambda s: re.sub(r"\W", "", s)
@@ -239,6 +248,7 @@ def compose_tool(name, want="on"):
     chip = "Deselect " + name; t = snap()
     if has(t, chip) == (want == "on"): return ok(True, f"{name} is {want}")
     if want == "off": return press(t, chip) and ok(until(lambda t: not has(t, chip)), f"{name} is off")
+    if has(t, "Upload & tools") and name in ("Create images", "Create videos"): name = name[:-1]; chip = chip[:-1]  # a notebook says "Create image"
     path = ["More tools", name] if name.lower() in ("deep research", "personal intelligence") else [name]
     return menu_choose("Open input menu", *path) and ok(until(lambda t: has(t, chip)), f"{name} is on")
 
@@ -301,23 +311,48 @@ def remember():
 def result_wait(seconds=50):
     before = json.loads(MINE.read_text()).get("answers", 0)
     t = until(lambda t: not re.search(BUSY, t) and re.search(DONE, t) and answers(t) > before, float(seconds))
+    if t and re.search(FAILED, " ".join(words_of(t))[-300:]): return ok(False, "Gemini gave an answer. It reports an error of its own: read it with result text, then the prompt may be sent once more")
     return ok(t, "the answer is finished" + ("" if t else ". Run wait again; don't send again"))
 
 
-def result_text():
-    t = snap(); parts = re.split(r'heading "(?:Gemini said|You said)[^\n]*', t)
-    print("\n".join(m[1] for m in re.finditer(r'uid=\S+ (?:StaticText|heading) "([^\n]*)"', parts[-1]))); return ok(len(parts) > 1, "the newest answer")
+FAILED = r"encountering an error|omething went wrong|try again later"
+
+
+def words_of(t):
+    """The words between the newest prompt's own buttons and the box."""
+    t = body(t); i = max(t.rfind('button "Edit prompt"'), t.rfind('button "Copy prompt"')); m = box(t[i:]) if i > 0 else None
+    return re.findall(r'uid=\S+ (?:(?:StaticText|heading|link) )?"([^\n]*?)"(?: |$)', t[i:i + m.start()] if m else "", re.M)
+
+
+def result_text(): words = words_of(snap()); print("\n".join(words)); return ok(words, "the newest answer")
+
+
+def result_report(path):
+    """Saves a finished Deep research report: its text, then the addresses of its sources."""
+    t = snap(); u = [x for x, name in re.findall(r'uid=(\S+) button "(Open [^"]* in Canvas)"', body(t))]
+    if not u and not has(t, "Contents"): return ok(False, "there is a finished report here")
+    if not has(t, "Contents"): click(u[-1]); until(lambda t: has(t, "Contents"), 10); time.sleep(1)
+    r = js("const p = [...document.querySelectorAll('aside')].find(e => e.querySelector('h1')); const w = p?.innerText || '', h = p?.querySelector('h1').innerText, i = w.indexOf(h, w.indexOf(h) + 1); return p ? [w.slice(Math.max(i, 0)), [...new Set([...p.querySelectorAll('a[href^=http]')].map(a => a.href))]] : null")
+    if not r or len(r[0]) < 200: return ok(False, "the report can be read")
+    Path(path).write_text(r[0].strip() + "\n\n# Addresses\n\n" + "\n".join("* " + x for x in r[1]) + "\n", encoding="utf-8")
+    return ok(r[1], f"{path} holds the report ({len(r[0])} characters) and {len(r[1])} addresses")
 
 
 def result_stop(): m = re.search(r"uid=(\S+) (?:" + BUSY + ")", snap()); return ok(m and not click(m[1]) and until(lambda t: not re.search(BUSY, t)), "it stopped")
 
 
-def result_download():
-    """The newest answer's own menu has Download image, Download video or the like."""
+def result_download(kind=""):
+    """The newest answer's own menu has Download image, Download video or the like. A song's button opens a menu of its own: Audio only, or Video."""
     t = menu_open("Show more options", last=True); u = next((e[0] for e in entries(t) if e[2].startswith("Download")), None) if t else None
     if not u:
         menu_shut(); u, _ = find(snap(), "Download", "button", last=True)
+        if not u and has(snap(), "Export"):  # a canvas
+            u = next((e[0] for e in entries(menu_open("Export", last=True)) if e[2].startswith(kind or "Download code")), None)
+            return saved(u) if u else ok(False, "Download code is in Export")
         if not u: return ok(False, "the newest answer has a download")
+        if find(snap(), "Download music", "button")[0]:
+            t = menu_open("Download music", last=True); u = next((e[0] for e in entries(t) if e[2].startswith(kind or "Audio")), None)
+            if not u: menu_shut(); return ok(False, f"{kind or 'Audio'} is in Download music")
     return saved(u)
 
 
@@ -547,7 +582,10 @@ def edit_save():
 
 # --- everything else ----------------------------------------------------------------------------------------------
 
-def ui_press(label, role=r"button|link|tab|radio|checkbox|menuitem\w*|option"): return press(snap(), label, role) and ok(True, f"pressed {label}. Look with: tab state")
+def ui_press(label, role=r"button|link|tab|radio|checkbox|menuitem\w*|option", flag=""):
+    if public(label, "--public" if "--public" in (role, flag) else ""): return False
+    if role == "--public": role = r"button|link|tab|menuitem\w*"
+    return press(snap(), label, role) and ok(True, f"pressed {label}. Look with: tab state")
 
 
 def ui_switch(label, want):
@@ -561,6 +599,16 @@ def ui_fill(label, path):
     words = Path(path).read_text(encoding="utf-8").strip(); u, _ = find(snap(), label, "textbox|combobox|searchbox")
     if not u: return ok(False, f"there is a field {label}")
     cdt("fill", page, u, words); return ok(until(lambda t: letters(words)[:80] in letters(find(t, label, "textbox|combobox|searchbox")[1]), 5), f"{label} is filled in")
+
+
+def ui_upload(label, file):
+    """For a button whose menu has Upload files, such as a notebook's Add sources."""
+    if not Path(file).is_file(): return ok(False, f"{file} exists")
+    copies = TMP / f"gemini-upload-{os.getpid()}"; copies.mkdir(exist_ok=True); p = shutil.copy(file, copies); t = snap(); name = Path(file).stem
+    if not any(e[2].startswith("Upload files") for e in entries(t)): t = menu_open(label)
+    u = next((e[0] for e in entries(t) if e[2].startswith("Upload files")), None)
+    if not u: return ok(False, f"Upload files is in {label}")
+    cdt("upload_file", page, u, p); return ok(until(lambda t: name in body(t), 40), f"{name} is on the page. Check that it was read")
 
 
 if __name__ == "__main__":

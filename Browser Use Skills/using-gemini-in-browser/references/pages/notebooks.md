@@ -10,14 +10,25 @@ sources:
   - resource: https://support.google.com/gemini/answer/16972047
 ---
 
-**Use when** many chats need the same sources. Opening "New notebook" may create one at once, so it counts as **account**.
+**Use when** many chats need the same sources. Risk: **account**. The notebooks are the same ones as in NotebookLM.
 
 # Controls
 
-New notebook · name · Add sources: files, Drive, websites, copied text (up to 600) · chat · All notebooks ▸ More ▸ Rename, Pin, Notebook settings (instructions), Delete. Delete also removes its sources and chats. *Not opened yet.*
+| Where | Has |
+|---|---|
+| Sidebar | New notebook, the newest notebooks, All notebooks |
+| New notebook | The first time an introduction with "View my notebooks". Then a name, a purpose (Organize your ideas, Study and learn, Manage your business) and Create notebook. Nothing is made before that button |
+| Add sources ▸ | Upload files, Add from Drive, Copied text. A list with "Sources" opens over the page |
+| Upload & tools ▸ | The input menu under another name: Create **image** and Create **video**, without the s, and More tools ▸ Guided learning |
+| Notebook settings ▸ | Notebook settings (instructions), Pin, Rename, Delete |
 
 # Order
 
 1. Look in the list first. Use a notebook that exists if the owner names it.
-2. New notebook, name, sources, and wait until each source is read.
-3. Ask, and check the answer against the sources.
+2. `ui press "New notebook"`, `ui fill "Name of the notebook" FILE`, `ui press "Create notebook"`. Keep the address.
+3. `ui upload "Add sources" FILE`, then `ui press Close`. Wait half a minute: a question asked at once got "I seem to be encountering an error".
+4. `compose prompt`, send, wait, `result text`. The answer names its source. Check it against the file.
+
+# Delete
+
+Open the notebook's own address first: after a question, the tab shows a chat inside it. Notebook settings ▸ Delete asks "Delete notebook everywhere?", because its sources and chats go from NotebookLM too. The button is "Delete everywhere".
