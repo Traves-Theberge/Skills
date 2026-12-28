@@ -43,6 +43,8 @@ status: draft
 | `edit erase X,Y... [--size N]` | Paints from point to point, and applies | Another picture | send | yes |
 | `edit say FILE`, `edit resize SHAPE`, `edit restyle STYLE` | Changes the whole picture | Another picture | send | yes |
 | `edit undo\|redo`, `edit save` | A step back or forward; saves the file | Another picture; the path | look | yes |
+| `canvas read`, `canvas select WORDS` | Prints the document; selects the paragraph with these words | There is text; the tools appeared | prepare | yes |
+| `canvas do Shorten\|Elaborate\|Formalize`, `canvas ask FILE` | Changes only the selected part | The document changed, and stopped changing | send | yes |
 | `ui press LABEL [--public]` | Any other button or link. A name with Share needs `--public`: it can make a public link in one press | It was there | by button | yes |
 | `ui switch LABEL on\|off` | Any switch | Its state | account | |
 | `ui fill LABEL FILE` | Any other field | The text | prepare | yes |
@@ -60,6 +62,8 @@ status: draft
 | A song | `compose tool "Create music"` → `menu choose Length Short`, `Vocals`, `Genre` → prompt, send → `result wait` → `result download` |
 | A page or small app | `compose tool Canvas` → prompt, send → `result wait` → `result download` |
 | A report | `compose tool "Deep research"` → prompt, send → read the plan → `ui press "Start research"` → `result report FILE` |
+| Change one part of a document | `canvas select` → `canvas ask` → `canvas read` |
+| A schedule | The order in [Scheduled](pages/scheduled.md) |
 | A setting | `tab goto browser` → `menu choose Permissions "Always ask"` → `tab state` |
 | How much is left | `tab goto usage` → `tab state` |
 | Two jobs that wait for Gemini | `GEMINI_TAB=a` and `GEMINI_TAB=b` before the commands. Send both, one after the other, then wait. Never run commands at the same moment |

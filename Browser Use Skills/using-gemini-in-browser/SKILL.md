@@ -7,7 +7,7 @@ description: Use when a task needs the Gemini website (gemini.google.com) in the
 
 Classify the intent, open its page, follow that page's order of operations, and check every step. **Never take the owner's mouse, keyboard or screen.**
 
-> Pictures, marks, video, music, canvas, research and notebooks were used and checked. Not used yet: running a scheduled task, the agent's own work in mail and calendar, and the canvas text tools. [The checklist](references/checklist.md) says how sure each control is.
+> Pictures, marks, video, music, canvas, research, notebooks and schedules were used and checked. Not used yet: the agent's own work in mail and calendar. [The checklist](references/checklist.md) says how sure each control is.
 
 ## Order for every task
 

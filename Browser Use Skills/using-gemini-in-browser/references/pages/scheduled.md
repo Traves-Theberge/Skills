@@ -26,14 +26,19 @@ sources:
 | Schedule end date ▸ | Never, On date |
 | Save changes, Cancel edits | |
 | Suggested | Five ready tasks. Four use the owner's mail or calendar |
-| On a task, More ▸ | Run now, Pause, Resume, Edit, Delete. A completed one: only Delete |
+| A task in the list | Shows its name, frequency and state. Pressing it opens the form again: that is Edit |
+| In that form, More options ▸ | Pause or Resume, Run now, Delete. **Delete asks nothing first** |
+| Go to chat | The answers. Off until it has run |
 
 Times: once, hourly, daily, weekly, monthly, yearly (Pro and Ultra); otherwise once a day. Also "watch my Gmail" and "watch a topic".
 
 # Order
 
 1. Take what and when from the request. Ask only for what is missing.
-2. Create a scheduled task, fill in the title and the plan, choose frequency, time and end.
-3. Save changes, once. Then find it in the list as Active, and tell the owner when it runs.
+2. `tab goto scheduled`, `ui press "Create a scheduled task"`, `ui fill "Schedule title" FILE`, `menu choose "Schedule frequency" Weekly`, then time and end in the same way.
+3. The plan: `compose prompt FILE`. While the form is open, it fills in Plan and not the box behind it. Say which apps it may use. **Never `compose send` here**: that makes a second task.
+4. `ui press "Save changes"`, once. Then `tab state`: the name must be in the list, with "Waiting to run". Tell the owner when it runs.
+5. To try it: open it, `menu choose "More options" "Run now"`. The answer opens as a new chat.
+6. To delete it: open it, check the title, then More options ▸ Delete. Its chats stay, and are deleted separately.
 
 Limits: 50 active with Pro or Ultra, 10 otherwise. The answer is prepared up to an hour early, so prices can be old. History must be on.

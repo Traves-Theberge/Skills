@@ -2,6 +2,8 @@
 
 ## 2026-12-28
 
+* **Mistake**: Typing into the first text box of a page. A document in the canvas is one too, and would have been overwritten. Seen before it happened. **Fix**: the tool never takes "Canvas editor" for the prompt box.
+* **Mistake**: Taking the tools of the last selection for those of the new one. The request was lost. **Fix**: `canvas select` clears the old selection first.
 * **Test**: A fresh agent changed one eye of a cat with marks, in one picture, by the instructions alone. It tripped over these: `mark file` asked for a tab, the last word of a note became its colour, the sample prompt named green for every case, the size changed, and there was no way to compare or to choose the file's name. **Fix**: all of them.
 * **Mistake**: Pressing Share on a canvas to see its menu. It has none: the page was public at once. The link was deleted. **Fix**: the tool refuses every Share without `--public`, and only a request to share gives that.
 * **Mistake**: Taking an answer for good because it was finished. It said "I seem to be encountering an error". **Fix**: `result wait` reports that.

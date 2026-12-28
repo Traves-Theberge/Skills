@@ -69,7 +69,8 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 - [x] `USED` Music: a track made, and saved as MP3
 - [x] `USED` Canvas: a page made, changed by a second prompt, and saved as code
 - [x] `USED` Deep research: plan, start, report and its 21 sources saved
-- [ ] `HELP` Canvas: the code view and the text tools. Deep research: Create ▸ was only seen
+- [x] `USED` Canvas document: Shorten, a request on a selection, Download .md
+- [ ] `HELP` Canvas: the code view. Deep research: Create ▸ was only seen
 
 # 6. Library
 
@@ -81,7 +82,7 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 # 7. Scheduled
 
 - [x] `SEEN` Filter ▸, five suggestions, and the form: title, plan, frequency ▸, time ▸, end ▸
-- [ ] `HELP` A task's More ▸ Run now, Pause, Resume, Edit, Delete
+- [x] `USED` A schedule made, paused, resumed, run and deleted
 
 # 8. Customize
 

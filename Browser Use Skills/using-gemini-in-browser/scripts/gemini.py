@@ -22,6 +22,7 @@ edit     open | objects | close          the picture editor, on the newest pictu
          erase X,Y X,Y... [--size 12-64]      paints from point to point (0,0 is top left, 1,1 bottom right), then applies
          resize landscape|4:3|square|3:4|portrait | restyle STYLE | say FILE
          undo | redo | save                   save prints the path of the file
+canvas   read | select WORDS | do Shorten|Elaborate|Formalize | ask FILE      a document in the canvas; select first
 ui       press LABEL [--public] | switch LABEL on|off | fill LABEL FILE | upload LABEL FILE      for everything else on a page
 
 LABEL is the start of the name that `tab state` shows. Every command prints OK (exit 0) or NOT PROVEN (exit 1).
@@ -213,7 +214,7 @@ letters = lambda s: re.sub(r"\W", "", s)
 def box(t): return re.search(BOX, t)
 
 
-EDITOR = "const b = document.querySelector('[contenteditable=true][role=textbox]');"
+EDITOR = "const b = [...document.querySelectorAll('[contenteditable=true][role=textbox]')].filter(e => !/^Canvas editor/.test(e.getAttribute('aria-label') || '')).pop();"  # a document in the canvas is a text box too
 
 
 def held(t=None): return flat(js(EDITOR + " return b ? b.innerText : ''") or "")
@@ -353,8 +354,8 @@ def result_download(*args):
     if not u:
         menu_shut(); u, _ = find(snap(), "Download", "button", last=True)
         if not u and has(snap(), "Export"):  # a canvas
-            u = next((e[0] for e in entries(menu_open("Export", last=True)) if e[2].startswith(kind or "Download code")), None)
-            return saved(u) if u else ok(False, "Download code is in Export")
+            u = next((e[0] for e in entries(menu_open("Export", last=True)) if e[2].startswith(kind or "Download")), None)  # code, or a document as .md
+            return saved(u) if u else ok(False, "a download is in Export")
         if not u: return ok(False, "the newest answer has a download")
         if find(snap(), "Download music", "button")[0]:
             t = menu_open("Download music", last=True); u = next((e[0] for e in entries(t) if e[2].startswith(kind or "Audio")), None)
@@ -604,6 +605,42 @@ def edit_save():
     return saved(u) if u else ok(False, "the editor's menu has Download")
 
 
+# --- canvas -------------------------------------------------------------------------------------------------------
+
+DOC = "const e = document.querySelector('[contenteditable=true][aria-label^=\"Canvas editor\"]');"
+
+
+def canvas_read(): w = js(DOC + " return e ? e.innerText : ''"); print(w or ""); return ok(w, "the document in the canvas")
+
+
+def canvas_select(*words):
+    """Selects the paragraph, heading or list entry that holds these words. The text tools appear only then."""
+    if has(snap(), "Dismiss selection"): press(snap(), "Dismiss selection"); until(lambda t: not has(t, "Shorten"), 5)  # else the old tools pass for the new ones
+    got = js(DOC + " if (!e) return ''; const p = [...e.querySelectorAll('p,h1,h2,h3,h4,li,td')].filter(x => x.innerText.includes(V[0])).pop(); if (!p) return ''; p.scrollIntoView({block: 'center'}); e.focus();"
+             " const r = document.createRange(); r.selectNodeContents(p); const s = getSelection(); s.removeAllRanges(); s.addRange(r); p.dispatchEvent(new MouseEvent('mouseup', {bubbles: true})); await nap(300); return s.toString()", " ".join(words))
+    if not got: return ok(False, "the document has a paragraph with these words")
+    return ok(until(lambda t: has(t, "Shorten"), 6), f"selected {len(got)} characters. Now: canvas do Shorten|Elaborate|Formalize, or canvas ask FILE")
+
+
+def canvas_changed(act, what):
+    before = js(DOC + " return e ? e.innerText : ''")
+    if not before or not act(): return ok(False, "text is selected in the canvas")
+    for _ in range(60):
+        time.sleep(1); now = js(DOC + " return e ? e.innerText : ''")
+        if now and now != before and now == (time.sleep(1.5) or js(DOC + " return e ? e.innerText : ''")): return ok(True, f"{what}: the document went from {len(before)} to {len(now)} characters. Read it: canvas read")
+    return ok(False, f"{what} changed the document")
+
+
+def canvas_do(tool): return canvas_changed(lambda: press(snap(), tool.capitalize()), tool)
+
+
+def canvas_ask(path):
+    def act():
+        u, _ = find(snap(), "Ask Gemini about selection", "textbox")
+        return u and "rror" not in cdt("fill", page, u, flat(Path(path).read_text(encoding="utf-8"))) and press(snap(), "Ask Gemini", "button", True)
+    return canvas_changed(act, "the request")
+
+
 # --- everything else ----------------------------------------------------------------------------------------------
 
 def ui_press(label, role=r"button|link|tab|radio|checkbox|menuitem\w*|option", flag=""):
@@ -636,7 +673,7 @@ def ui_upload(label, file):
 
 
 if __name__ == "__main__":
-    do = globals().get("_".join(sys.argv[1:3])) if len(sys.argv) > 2 and sys.argv[1] in ("tab", "menu", "compose", "result", "mark", "edit", "ui") else None
+    do = globals().get("_".join(sys.argv[1:3])) if len(sys.argv) > 2 and sys.argv[1] in ("tab", "menu", "compose", "result", "mark", "edit", "canvas", "ui") else None
     if len(sys.argv) < 3: sys.exit(__doc__)
     if not callable(do) or sys.argv[1:3] in (["menu", "open"], ["menu", "shut"]): sys.exit(f"NOT PROVEN there is a command {' '.join(sys.argv[1:3])}. Without arguments, this prints all of them")
     if do not in (tab_open, mark_file, mark_compare):  # these need no tab
