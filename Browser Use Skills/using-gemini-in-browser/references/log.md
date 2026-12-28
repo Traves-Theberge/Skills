@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-28
+
+* **Mistake**: Pressing a button in a hidden tab. Chrome slows it down, and the press ended with "did not become interactive". **Fix**: the tool then presses it from inside the page.
+* **Mistake**: Reading a page before its buttons were there. **Fix**: the tool waits up to 6 seconds for the control.
+
 ## 2026-12-27
 
 * **Mistake**: Pressing the first "More options". It belonged to a chat in the sidebar, and its menu has Delete. **Fix**: search the page first, and never fall back to the sidebar for that name.

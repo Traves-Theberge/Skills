@@ -39,7 +39,7 @@ def cdt(*args, seconds=40):
 def js(body, *values):
     """Runs our own script in our own tab. Values go in as JSON, never as code."""
     f = TMP / f"gemini-step-{os.getpid()}.js"; f.write_text(f"async () => {{ const V = {json.dumps(values)}; const nap = ms => new Promise(r => setTimeout(r, ms)); {body} }}", encoding="utf-8")
-    try: m = re.search(r"```json\n(.*?)\n```", cdt("evaluate_script", "--pageId", page, "--sourcePath", f), re.S); return json.loads(m[1]) if m else None
+    try: m = re.search(r"```json\n(.*?)\n```", cdt("evaluate_script", "--pageId", page, "--sourcePath", f), re.S); return json.loads(m[1]) if m and m[1] != "undefined" else None
     finally: f.unlink(missing_ok=True)
 
 
@@ -76,10 +76,19 @@ def until(test, seconds=10):
         time.sleep(.3)
 
 
+def click(u):
+    """A hidden tab can be too slow for a real click: then the control is pressed from inside the page."""
+    r = cdt("click", page, u)
+    if "Successfully" in r: return ""
+    r = cdt("evaluate_script", "(el) => { el.click(); return 'pressed' }", "--pageId", page, "--args", u)
+    return "" if "pressed" in r else r.strip()[:200] or "no answer"
+
+
 def press(t, name, roles="button", exact=False, last=False):
     u, _ = find(t, name, roles, exact, last)
+    if not u: u, _ = find(until(lambda t: find(t, name, roles, exact, last)[0], 6), name, roles, exact, last)
     if not u: return ok(False, f'there is a "{name}" here')
-    r = cdt("click", page, u); return "Successfully" in r or ok(False, f'"{name}" was pressed: {r.strip()[:200]}')
+    wrong = click(u); return not wrong or ok(False, f'"{name}" was pressed: {wrong}')
 
 
 # --- tab ----------------------------------------------------------------------------------------------------------
@@ -168,7 +177,7 @@ def menu_choose(name, *path):
     for step in path[:-1]: known |= {(e[1], e[2]) for e in entries(t)}; t = into(step, known) or t
     u = next((e[0] for e in entries(t) if e[2].startswith(path[-1])), None)
     if not u: menu_shut(); return ok(False, f"{path[-1]} is in {name}")
-    cdt("click", page, u); time.sleep(.5); return ok(True, f"pressed {' > '.join((name, *path))}. Look with: tab state")
+    click(u); time.sleep(.5); return ok(True, f"pressed {' > '.join((name, *path))}. Look with: tab state")
 
 
 # --- compose ------------------------------------------------------------------------------------------------------
@@ -226,7 +235,7 @@ def compose_model(name):
     if find(snap(), "Selected model")[1].startswith(f": {name}"): return ok(True, f"model {name}")
     t = menu_open("Selected model"); u = next((e[0] for e in entries(t) if name in e[2] and "Locked" not in e[3]), None) if t else None
     if not u: menu_shut(); return ok(False, f"{name} can be chosen here (locked by the plan, or this page has no model menu)")
-    cdt("click", page, u); return ok(until(lambda t: name in find(t, "Selected model")[1] or name == "Auto"), f"model {name}")
+    click(u); return ok(until(lambda t: name in find(t, "Selected model")[1] or name == "Auto"), f"model {name}")
 
 
 def compose_thinking(level): return menu_choose("Selected model", "Thinking level", level.capitalize())
@@ -278,7 +287,7 @@ def result_text():
     print("\n".join(m[1] for m in re.finditer(r'uid=\S+ (?:StaticText|heading) "([^\n]*)"', parts[-1]))); return ok(len(parts) > 1, "the newest answer")
 
 
-def result_stop(): m = re.search(r"uid=(\S+) (?:" + BUSY + ")", snap()); return ok(m and cdt("click", page, m[1]) and until(lambda t: not re.search(BUSY, t)), "it stopped")
+def result_stop(): m = re.search(r"uid=(\S+) (?:" + BUSY + ")", snap()); return ok(m and not click(m[1]) and until(lambda t: not re.search(BUSY, t)), "it stopped")
 
 
 def result_download():
@@ -287,7 +296,7 @@ def result_download():
     if not u:
         menu_shut(); u, _ = find(snap(), "Download", "button", last=True)
         if not u: return ok(False, "the newest answer has a download")
-    folder = Path.home() / "Downloads"; start = time.time(); cdt("click", page, u)
+    folder = Path.home() / "Downloads"; start = time.time(); click(u)
     while time.time() < start + 60:
         new = [f for f in folder.iterdir() if f.is_file() and f.stat().st_mtime >= start - 1 and f.suffix not in (".crdownload", ".tmp")]
         if new: f = max(new, key=lambda f: f.stat().st_mtime); return ok(True, f"{f} ({f.stat().st_size // 1024} KB)")

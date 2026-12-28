@@ -51,7 +51,9 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 # 4. Videos
 
 - [x] `SEEN` Categories, templates, Aspect ratio ▸, Format ▸
-- [ ] `OPEN` A finished video: its player, menus and editing tools
+- [x] `USED` A video made and downloaded
+- [x] `SEEN` A finished video: player and menu. It has no drawing tools
+- [ ] `OPEN` A follow-up prompt that changes a video; the video viewer in Library
 
 # 5. Music, Canvas, Deep research
 
@@ -85,7 +87,8 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 
 - [x] `SEEN` All 18 entries, with Theme ▸, Media watermark ▸, Help ▸, Location ▸
 - [x] `SEEN` The pages Usage limits, Personal Intelligence, Instructions, Avatar, Task settings, Browser, Developer Mode, Import memory, Your public links, and the keyboard shortcuts
-- [ ] `OPEN` Channels ▸, Extra usage, Memory summary
+- [x] `SEEN` Extra usage: the switch Use AI credits, See activity, Done
+- [ ] `OPEN` Channels ▸, Memory summary
 - [ ] `OPEN` A setting that is changed and changed back
 
 # 11. The way of working
