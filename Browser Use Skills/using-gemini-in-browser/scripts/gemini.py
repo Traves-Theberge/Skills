@@ -9,6 +9,18 @@ menu     tree NAME              every entry of a dropdown, with all dropdowns in
 compose  new | temporary on|off | mode chat|task | tool NAME [off] | model NAME | thinking LEVEL
          attach FILE... | detach NAME | prompt FILE | clear | send [--acts]
 result   wait [SECONDS] | text | stop | download
+mark     file IN OUT.png MARK...    draws on a copy of a file: "ring X,Y W,H [COLOR]" "line X,Y X,Y [COLOR]" "note X,Y WORDS [COLOR]"
+                                Always possible. Then: compose attach OUT.png, compose prompt, compose send
+         open | show FILE.png | undo | close     draw and write on the newest picture. Points are X,Y from 0,0 (top left) to 1,1
+         ring X,Y W,H [COLOR] | line X,Y X,Y... [COLOR] | note X,Y WORDS [COLOR]
+         COLOR: black red yellow green blue purple white
+         send FILE               sends the picture, its marks and your text ONCE. Then: result wait, result download
+         animate                 opens the picture as the start of a video
+edit     open | objects | close          the picture editor, on the newest picture. Each line below applies ONE edit and waits for it
+         object NAME delete | object NAME recolor RRGGBB | object NAME say FILE
+         erase X,Y X,Y... [--size 12-64]      paints from point to point (0,0 is top left, 1,1 bottom right), then applies
+         resize landscape|4:3|square|3:4|portrait | restyle STYLE | say FILE
+         undo | redo | save                   save prints the path of the file
 ui       press LABEL [ROLE] | switch LABEL on|off | fill LABEL FILE      for everything else on a page
 
 LABEL is the start of the name that `tab state` shows. Every command prints OK (exit 0) or NOT PROVEN (exit 1).
@@ -39,7 +51,7 @@ def cdt(*args, seconds=40):
 def js(body, *values):
     """Runs our own script in our own tab. Values go in as JSON, never as code."""
     f = TMP / f"gemini-step-{os.getpid()}.js"; f.write_text(f"async () => {{ const V = {json.dumps(values)}; const nap = ms => new Promise(r => setTimeout(r, ms)); {body} }}", encoding="utf-8")
-    try: m = re.search(r"```json\n(.*?)\n```", cdt("evaluate_script", "--pageId", page, "--sourcePath", f), re.S); return json.loads(m[1]) if m and m[1] != "undefined" else None
+    try: m = re.search(r"```json\n(.*?)\n```", cdt("evaluate_script", "--pageId", page, "--waitForStableDom=false", "--sourcePath", f), re.S); return json.loads(m[1]) if m and m[1] != "undefined" else None
     finally: f.unlink(missing_ok=True)
 
 
@@ -77,16 +89,16 @@ def until(test, seconds=10):
 
 
 def click(u):
-    """A hidden tab can be too slow for a real click: then the control is pressed from inside the page."""
-    r = cdt("click", page, u)
-    if "Successfully" in r: return ""
-    r = cdt("evaluate_script", "(el) => { el.click(); return 'pressed' }", "--pageId", page, "--args", u)
-    return "" if "pressed" in r else r.strip()[:200] or "no answer"
+    """Presses ONCE, from inside the page: a real click takes 5 s or more in a hidden tab, and can fail there. An unclear answer is never followed by a second press."""
+    r = cdt("evaluate_script", "(el) => { el.scrollIntoView({block: 'nearest'}); setTimeout(() => el.click(), 0); return 'pressed' }", "--pageId", page, "--waitForStableDom=false", "--args", u)
+    time.sleep(.15); return "" if "pressed" in r else (r.strip()[:200] or "no answer") + ". It may have been pressed all the same: look first"
 
 
 def press(t, name, roles="button", exact=False, last=False):
     u, _ = find(t, name, roles, exact, last)
     if not u: u, _ = find(until(lambda t: find(t, name, roles, exact, last)[0], 6), name, roles, exact, last)
+    if not u and has(snap(), "Open sidebar"):  # some buttons exist only while the sidebar is open
+        click(find(snap(), "Open sidebar")[0]); u, _ = find(until(lambda t: find(t, name, roles, exact, last)[0], 4), name, roles, exact, last)
     if not u: return ok(False, f'there is a "{name}" here')
     wrong = click(u); return not wrong or ok(False, f'"{name}" was pressed: {wrong}')
 
@@ -136,7 +148,7 @@ def menu_open(name, last=False):
     if not press(t, name, "button|combobox", last=last): return ""
     t, before = until(entries, 5), -1
     while t and len(entries(t)) != before: before = len(entries(t)); time.sleep(.25); t = snap()  # some entries come late
-    return t
+    return t if entries(t) else ""  # a menu can shut itself: an empty one isn't proof
 
 
 def menu_shut():
@@ -183,7 +195,7 @@ def menu_choose(name, *path):
 # --- compose ------------------------------------------------------------------------------------------------------
 
 BOX = r'uid=(\S+) textbox "((?:Ask|Describe|What do you want|Enter a prompt|Message)[^"]*)"([^\n]*)'
-SENT = TMP / "gemini-prompt.txt"
+SENT = MINE.with_name(MINE.name.replace("gemini-tab-", "gemini-prompt-")).with_suffix(".txt")  # one for each tab
 flat = lambda s: re.sub(r"\s+", " ", s).strip()
 letters = lambda s: re.sub(r"\W", "", s)
 
@@ -267,6 +279,7 @@ def compose_send(flag=""):
     acts = where.startswith((SITE + "agent", SITE + "scheduled")) or " selected" in find(t, "Task", "tab", True)[1]
     if acts and flag != "--acts": return ok(False, "sending here makes a task or works in the owner's accounts. If that is what was asked for: send --acts")
     if not m or not SENT.exists() or held() != SENT.read_text(encoding="utf-8"): return ok(False, "the box holds exactly the text of `compose prompt`. Run it again")
+    remember()
     if not press(t, "Send message"): return False
     SENT.unlink(); return ok(until(lambda t: not held(), 15), "it was sent. Don't send again")
 
@@ -277,8 +290,17 @@ BUSY = r'button "Stop (?:response|responding|generating)|button "Stop"'
 DONE = r'button "(?:Good response|Bad response|Redo|Copy|Download|Share)'
 
 
+def answers(t): return len(re.findall(r'button "Show more options"', t))
+
+
+def remember():
+    """How many answers there were before sending: an older answer has the same buttons, and must not pass for the new one."""
+    MINE.write_text(json.dumps({"page": page, "answers": answers(snap())}))
+
+
 def result_wait(seconds=50):
-    t = until(lambda t: not re.search(BUSY, t) and re.search(DONE, t), float(seconds))
+    before = json.loads(MINE.read_text()).get("answers", 0)
+    t = until(lambda t: not re.search(BUSY, t) and re.search(DONE, t) and answers(t) > before, float(seconds))
     return ok(t, "the answer is finished" + ("" if t else ". Run wait again; don't send again"))
 
 
@@ -296,12 +318,231 @@ def result_download():
     if not u:
         menu_shut(); u, _ = find(snap(), "Download", "button", last=True)
         if not u: return ok(False, "the newest answer has a download")
+    return saved(u)
+
+
+def saved(u):
     folder = Path.home() / "Downloads"; start = time.time(); click(u)
     while time.time() < start + 60:
         new = [f for f in folder.iterdir() if f.is_file() and f.stat().st_mtime >= start - 1 and f.suffix not in (".crdownload", ".tmp")]
         if new: f = max(new, key=lambda f: f.stat().st_mtime); return ok(True, f"{f} ({f.stat().st_size // 1024} KB)")
         time.sleep(.5)
     return ok(False, f"a new file is in {folder}")
+
+
+# --- mark ---------------------------------------------------------------------------------------------------------
+
+marking = lambda t: has(t, "Sketch tool")
+STROKE = """const c = [...document.querySelectorAll('[role=dialog] canvas, mat-dialog-container canvas')].map(c => c.getBoundingClientRect()).filter(r => r.width > 200)[0]; if (!c) return false;
+  const at = p => [c.x + c.width * p[0], c.y + c.height * p[1]]; const el = document.elementFromPoint(...at(V[0][0])); el.setPointerCapture = () => {}; el.releasePointerCapture = () => {}; el.hasPointerCapture = () => true;
+  const go = (k, [x, y]) => { const o = {bubbles: true, cancelable: true, composed: true, view: window, pointerId: 1, pointerType: 'mouse', isPrimary: true, button: 0, buttons: k === 'up' ? 0 : 1, clientX: x, clientY: y}; el.dispatchEvent(new PointerEvent('pointer' + k, o)); el.dispatchEvent(new MouseEvent('mouse' + k, o)) };
+  go('down', at(V[0][0])); for (let i = 1; i < V[0].length; i++) for (let s = 1; s <= 8; s++) { await nap(12); const a = V[0][i - 1], b = V[0][i]; go('move', at([a[0] + (b[0] - a[0]) * s / 8, a[1] + (b[1] - a[1]) * s / 8])) }
+  go('up', at(V[0][V[0].length - 1])); await nap(400); return true"""
+
+
+def points(*texts):
+    way = [[float(n) for n in t.split(",")] for t in texts]
+    if not way or not all(len(p) == 2 and 0 <= min(p) and max(p) <= 1 for p in way): sys.exit("NOT PROVEN the points are X,Y between 0 and 1, such as 0.4,0.25")
+    return way
+
+
+def pen(tool, color):
+    t = snap()
+    if not marking(t): return ok(False, "the marking editor is open. Run: mark open")
+    if color.capitalize() not in "Black Red Yellow Green Blue Purple White".split(): return ok(False, f"a colour named {color}")
+    return press(t, tool) and press(snap(), f"Select {color.capitalize()} color")
+
+
+def can_undo(t): u, rest = find(t, "Undo", "button", True); return u and " disabled" not in rest
+
+
+def mark_open():
+    t = snap()
+    if marking(t): return ok(True, "the marking editor is open")
+    if inside(t): edit_close(); t = snap()
+    if not press(t, "Edit image", last=True): return False
+    t = until(lambda t: marking(t) or (inside(t) and has(t, "Restyle")), 20)
+    return ok(marking(t), "the marking editor is open" + ("" if marking(t) else ". Gemini opened the other editor: use `edit`"))
+
+
+def mark_line(*args):
+    color = args[-1] if "," not in args[-1] else "yellow"; way = points(*[a for a in args if "," in a])
+    return pen("Sketch tool", color) and js(STROKE, way * 2 if len(way) == 1 else way) and ok(until(can_undo, 4), f"a {color} line is drawn")
+
+
+def mark_ring(middle, size, color="yellow"):
+    import math
+    (x, y), (w, h) = points(middle, size); way = [[min(max(x + w / 2 * math.cos(k * math.pi / 12), 0), 1), min(max(y + h / 2 * math.sin(k * math.pi / 12), 0), 1)] for k in range(25)]
+    return pen("Sketch tool", color) and js(STROKE, way) and ok(until(can_undo, 4), f"a {color} ring is drawn")
+
+
+def mark_note(at, words, color="yellow"):
+    if not pen("Text tool", color) or not js(STROKE, points(at) * 2): return False
+    u, _ = find(until(lambda t: has(t, "Canvas text annotation", "textbox"), 5), "Canvas text annotation", "textbox")
+    if not u: return ok(False, "a text field is on the picture")
+    cdt("fill", page, u, words); good = until(lambda t: words in find(t, "Canvas text annotation", "textbox")[1], 4); press(snap(), "Sketch tool")  # leaving the tool sets the note
+    return ok(good, f'the note "{words}" is on the picture')
+
+
+def mark_show(path):
+    """A picture of our own tab, to check the marks before they are sent."""
+    f = TMP / f"gemini-show-{os.getpid()}.png"; cdt("take_screenshot", page, "--filePath", f)
+    if f.exists(): shutil.move(f, path)
+    return ok(Path(path).exists(), f"{path}. Look at it before mark send")
+
+
+COLORS = {"black": "#000000", "red": "#ff5252", "yellow": "#ffc400", "green": "#00e676", "blue": "#00b8d4", "purple": "#e040fb", "white": "#ffffff"}
+
+
+def mark_file(source, target, *marks):
+    """Draws the marks on a copy. Gemini reads them like marks made in its own editor."""
+    try: from PIL import Image, ImageDraw, ImageFont
+    except ImportError: return ok(False, "Pillow is installed: python -m pip install pillow")
+    if not marks or Path(source).resolve() == Path(target).resolve(): return ok(False, "there is a mark, and OUT is another file than IN")
+    im = Image.open(source).convert("RGB"); draw = ImageDraw.Draw(im); w, h = im.size; thick = max(4, round(max(w, h) / 200))
+    for m in marks:
+        kind, *rest = m.split(); color = COLORS[rest.pop()] if rest and rest[-1] in COLORS else COLORS["yellow"]
+        if kind == "note": (x, y), = points(rest[0]); draw.text((x * w, y * h), " ".join(rest[1:]), fill=color, font=ImageFont.load_default(size=thick * 6), stroke_width=max(1, thick // 4), stroke_fill="#000000")
+        elif kind == "ring" and len(rest) == 2: (x, y), (a, b) = points(*rest); draw.ellipse([(x - a / 2) * w, (y - b / 2) * h, (x + a / 2) * w, (y + b / 2) * h], outline=color, width=thick)
+        elif kind == "line" and len(rest) > 1: draw.line([(x * w, y * h) for x, y in points(*rest)], fill=color, width=thick, joint="curve")
+        else: return ok(False, f"a mark can be read from: {m}")
+    im.save(target, quality=95); return ok(True, f"{len(marks)} marks are on {target}. Look at it before you attach it")
+
+
+def mark_undo(): return (marking(snap()) or ok(False, "the marking editor is open")) and press(snap(), "Undo", "button", True) and ok(True, "one mark back. Look with: mark show")
+def mark_close(): return (not marking(snap()) or press(snap(), "Close")) and ok(until(lambda t: not marking(t)), "the marking editor is closed")
+def mark_animate(): return press(snap(), "Animate image") and ok(True, "pressed Animate image. Look with: tab state")
+
+
+def mark_send(path):
+    words = flat(Path(path).read_text(encoding="utf-8"))
+    if not marking(snap()) or not type_edit("Describe your edit", words): return ok(False, "the marking editor holds the text")
+    remember(); return press(snap(), "Send edit prompt") and ok(until(lambda t: not marking(t), 15), "it was sent. Don't send again. Next: result wait")
+
+
+# --- edit ---------------------------------------------------------------------------------------------------------
+
+inside = lambda t: 'dialog "Lightbox' in t
+picture = lambda: js("const i = [...document.querySelectorAll('[role=dialog] img, mat-dialog-container img')].sort((a, b) => b.naturalWidth - a.naturalWidth)[0]; return i ? i.src : ''") or ""
+
+
+def edit_open():
+    t = snap()
+    if not inside(t) and not press(t, "Edit image", last=True): return False
+    return ok(until(lambda t: inside(t) and has(t, "Restyle") and has(t, "Select"), 20), "the picture editor is open")
+
+
+def edit_close():
+    t = snap()
+    return (not inside(t) or press(t, "Close")) and ok(until(lambda t: not inside(t)), "the picture editor is closed")
+
+
+def panel(name, ready):
+    """Opens one tool of the editor, from wherever it stands."""
+    for _ in range(3):
+        t = snap()
+        if ready(t): return t
+        back = next((b for b in ("Back to options", f"Cancel {name}", "Cancel Select", "Cancel Erase", "Cancel Resize", "Cancel Restyle") if has(t, b)), None)
+        if back: press(t, back); time.sleep(.5); t = snap()
+        if press(t, name, "button", True):
+            t = until(ready, 25)
+            if t: return t
+    return ""
+
+
+def applied(before, what, seconds=120):
+    """An edit is done when the editor shows another picture and is quiet again."""
+    end = time.time() + seconds
+    while time.time() < end:
+        now = picture()
+        if now and now != before and not re.search(r'"(?:Editing|Erasing|Resizing|Loading|Analyzing|Generating)', snap()): return ok(True, f"{what}. Next: edit save, or edit undo")
+        time.sleep(1)
+    return ok(False, f"{what}. Look with tab state; don't apply it again")
+
+
+def submit():
+    """The editor's send button has no name."""
+    t = until(lambda t: re.search(r"uid=\S+ button(?: focusable| focused)*\s*$", t, re.M), 6); m = re.findall(r"uid=(\S+) button(?: focusable| focused)*\s*$", t, re.M)
+    return (m and not click(m[-1])) or ok(False, "the editor's send button is ready")
+
+
+def objects():
+    t = panel("Select", lambda t: re.search(r'button "[^"]+: [^"]+"', t) and "Analyzing" not in t); part = t[t.find('region "Select"'):]
+    return re.findall(r'button "([^":]+): ([^"]*)"', part)
+
+
+def edit_objects():
+    names = objects(); print("\n".join(f"  {a}: {b}" for a, b in names)); return ok(names, f"{len(names)} objects")
+
+
+def edit_object(name, do, value=""):
+    if do not in ("delete", "recolor", "say"): return ok(False, "delete, recolor RRGGBB or say FILE")
+    names = objects(); hits = [a for a, b in names if a == name] or [a for a, b in names if name.lower() in a.lower()] or [a for a, b in names if name.lower() in b.lower()]  # Gemini names them anew for each picture
+    if len(set(hits)) != 1: return ok(False, f"one object is meant by {name}: {', '.join(hits or [a for a, _ in names])}")
+    name = hits[0]
+    if not press(snap(), name + ": "): return False
+    if not until(lambda t: has(t, f"Delete {name}"), 8): return ok(False, f"{name} is chosen")
+    before = picture()
+    if do == "delete": return press(snap(), f"Delete {name}") and applied(before, f"{name} is deleted")
+    if do == "recolor":
+        words = f"Change the main colour of this to #{value.lstrip('#')}. Keep its shape, light and texture."
+    else: words = flat(Path(value).read_text(encoding="utf-8"))
+    return type_edit(f"Edit {name}", words) and submit() and applied(before, f"{name}: {words[:60]}")
+
+
+def type_edit(label, words):
+    u, _ = find(snap(), label, "textbox")
+    if not u: return ok(False, f"there is a field {label}")
+    cdt("fill", page, u, words); return bool(until(lambda t: letters(words)[:60] in letters(find(t, label, "textbox")[1]), 6)) or ok(False, f"{label} holds the text")
+
+
+def edit_say(path):
+    t = snap()
+    if not has(t, "Describe your edit", "textbox"): edit_close(); edit_open()
+    before = picture(); words = flat(Path(path).read_text(encoding="utf-8")); return type_edit("Describe your edit", words) and submit() and applied(before, words[:60])
+
+
+def edit_resize(shape):
+    label = {"landscape": "Landscape", "square": "Square", "portrait": "Portrait"}.get(shape.lower(), shape) + " aspect ratio"
+    t = panel("Resize", lambda t: ' aspect ratio"' in t); before = picture()
+    return t and press(t, label) and finish(before, f"the shape is {shape}")
+
+
+def edit_restyle(style):
+    t = panel("Restyle", lambda t: 'region "Restyle"' in t and "Loading" not in t); before = picture()
+    return t and press(t, style) and finish(before, f"the style is {style}")
+
+
+def finish(before, what):
+    """Some tools start at once, others wait for an Apply button."""
+    t = until(lambda t: re.search(r'button "Apply[^"]*"(?![^\n]*disabled)', t) or re.search(r'"(?:Editing|Resizing|Generating)', t), 5)
+    m = re.search(r'uid=(\S+) button "Apply[^"]*"(?![^\n]*disabled)', t); m and click(m[1]); return applied(before, what)
+
+
+def edit_erase(*points):
+    size = None
+    if "--size" in points: i = points.index("--size"); size = points[i + 1]; points = points[:i] + points[i + 2:]
+    way = [[float(n) for n in p.split(",")] for p in points]
+    if len(way) == 1: way *= 2
+    if not way or not all(len(p) == 2 and 0 <= min(p) and max(p) <= 1 for p in way): return ok(False, "points such as 0.4,0.4 between 0 and 1")
+    t = panel("Erase", lambda t: "Brush size" in t)
+    if not t: return ok(False, "the Erase tool is open")
+    if size: js("const s = document.querySelector('[role=dialog] input[type=range], mat-dialog-container input[type=range]'); if (s) { s.value = V[0]; s.dispatchEvent(new Event('input', {bubbles: true})); s.dispatchEvent(new Event('change', {bubbles: true})) }", size)
+    js("""const r = [...document.querySelectorAll('canvas')].map(c => c.getBoundingClientRect()).filter(r => r.width > 300)[0]; const at = p => [r.x + r.width * p[0], r.y + r.height * p[1]];
+      const el = document.elementFromPoint(...at(V[0][0])); el.setPointerCapture = () => {};
+      const go = (k, [x, y]) => { const o = {bubbles: true, cancelable: true, composed: true, view: window, pointerId: 1, pointerType: 'mouse', isPrimary: true, button: 0, buttons: k === 'up' ? 0 : 1, clientX: x, clientY: y}; el.dispatchEvent(new PointerEvent('pointer' + k, o)); el.dispatchEvent(new MouseEvent('mouse' + k, o)) };
+      go('down', at(V[0][0])); for (let i = 1; i < V[0].length; i++) for (let s = 1; s <= 12; s++) { await nap(12); const a = V[0][i - 1], b = V[0][i]; go('move', at([a[0] + (b[0] - a[0]) * s / 12, a[1] + (b[1] - a[1]) * s / 12])) }
+      go('up', at(V[0][V[0].length - 1])); await nap(500); return true""", way)
+    before = picture(); return press(snap(), "Apply Erase") and applied(before, "the painted area is erased")
+
+
+def edit_undo(): b = picture(); return press(snap(), "Undo", "button", True) and ok(any(picture() != b or time.sleep(.5) for _ in range(12)), "one step back")
+def edit_redo(): b = picture(); return press(snap(), "Redo", "button", True) and ok(any(picture() != b or time.sleep(.5) for _ in range(12)), "one step forward")
+
+
+def edit_save():
+    t = menu_open("More options"); u = next((e[0] for e in entries(t) if e[2].startswith("Download")), None) if t else None
+    return saved(u) if u else ok(False, "the editor's menu has Download")
 
 
 # --- everything else ----------------------------------------------------------------------------------------------
@@ -323,8 +564,9 @@ def ui_fill(label, path):
 
 
 if __name__ == "__main__":
-    do = globals().get("_".join(sys.argv[1:3])) if len(sys.argv) > 2 and sys.argv[1] in ("tab", "menu", "compose", "result", "ui") else None
-    if not callable(do) or sys.argv[1:3] in (["menu", "open"], ["menu", "shut"]): sys.exit(__doc__)
+    do = globals().get("_".join(sys.argv[1:3])) if len(sys.argv) > 2 and sys.argv[1] in ("tab", "menu", "compose", "result", "mark", "edit", "ui") else None
+    if len(sys.argv) < 3: sys.exit(__doc__)
+    if not callable(do) or sys.argv[1:3] in (["menu", "open"], ["menu", "shut"]): sys.exit(f"NOT PROVEN there is a command {' '.join(sys.argv[1:3])}. Without arguments, this prints all of them")
     if do is not tab_open:
         try: page = json.loads(MINE.read_text())["page"]
         except (OSError, ValueError): sys.exit("NOT PROVEN this skill has a tab. Run: tab open PAGE")

@@ -2,6 +2,17 @@
 
 ## 2026-12-28
 
+* **Mistake**: Running commands in two tabs at the same moment to save time. Chrome takes one command at a time, and all of them became slower or failed. **Fix**: only the waiting can overlap.
+* **Mistake**: `menu tree` said OK for a menu that had shut itself and showed nothing. **Fix**: an empty menu isn't proof.
+* **Mistake**: Attaching a marked PNG of 6 MB. It wasn't there after 40 seconds. **Fix**: save marks as `.jpg`.
+* **Mistake**: Looking for a sidebar button while the sidebar was collapsed. More navigation options, Notebooks and Filter don't exist then. **Fix**: the tool opens the sidebar when it can't find a button.
+* **Mistake**: Noting that there is one picture editor. There are two, and the one with Sketch and Text was missed. **Correction**: a reload doesn't bring it back. **Fix**: `mark file`.
+* **Mistake**: Pressing a second time when the answer was unclear. The first press had already deleted the object. **Fix**: the tool presses once, and says so when it isn't sure.
+* **Mistake**: Taking the answer before for the new one, because both have the same buttons. **Fix**: count the answers before sending.
+* **Mistake**: Using an object's exact name again. Gemini names the objects anew for each picture. **Fix**: use a word.
+* **Mistake**: Looking for the tools editor's send button by name. It has none. A fresh agent got stuck there. **Fix**: `edit` finds it.
+* **Mistake**: One prompt file for all tabs. Two jobs could mix. **Fix**: one for each `GEMINI_TAB`. Downloads still share one folder: don't download in two tabs at once.
+* **Mistake**: Writing that Aspect ratio appears only after the first picture. A fresh agent saw it before. **Fix**: corrected in Images.
 * **Mistake**: Pressing a button in a hidden tab. Chrome slows it down, and the press ended with "did not become interactive". **Fix**: the tool then presses it from inside the page.
 * **Mistake**: Reading a page before its buttons were there. **Fix**: the tool waits up to 6 seconds for the control.
 

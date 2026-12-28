@@ -22,7 +22,7 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 - [x] `SEEN` Filter ▸ All, Ready, Needs attention, In progress
 - [x] `SEEN` A chat's More options ▸ Pin, Rename, Delete
 - [ ] `OPEN` The pages Business and Labs
-- [ ] `OPEN` Search chats: its window
+- [x] `SEEN` Search chats: a window with a search field and Recents. Escape closes it
 - [ ] `HELP` New notebook, All notebooks, a notebook's More ▸
 
 # 2. Chat
@@ -34,7 +34,7 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 - [x] `USED` Temporary chat, Chat / Task (with the old method)
 - [x] `SEEN` Show more options ▸, Open menu for conversation actions ▸
 - [ ] `OPEN` The windows behind Google Photos, Notebooks, Import code
-- [ ] `OPEN` The `@` list and the `/` list
+- [x] `SEEN` `@` ▸ the connectors and the owner's skills. `/` opens nothing
 - [ ] `OPEN` Files in this chat, Toggle studio sidebar, Show thinking steps
 - [ ] `HELP` Exports of tables and code
 
@@ -42,10 +42,12 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 
 - [x] `USED` A picture made from a prompt and a reference, and downloaded in 2048 x 2048
 - [x] `SEEN` Aspect ratio ▸, Format ▸, Resolution ▸
-- [x] `SEEN` Editor: Select with one object chosen, Erase, Resize, Restyle, Add image ▸, More options ▸
-- [x] `USED` The Erase brush: an area was painted, then cancelled
-- [ ] `OPEN` An edit that is applied: Apply Erase, Delete, Recolor, Resize, a style
-- [ ] `OPEN` Prompt in chat, Choose a custom color
+- [x] `USED` Marking editor: a ring, a note, a text, sent. Only the marked eyes changed
+- [x] `USED` Tools editor: Delete, Recolor, Erase, free text, Resize, Undo, Redo, save
+- [x] `SEEN` Tools editor: Restyle, Add image ▸, More options ▸
+- [x] `USED` Marks drawn on a copy: ring, line, note. Only the marked owl changed
+- [ ] `OPEN` What opens the marking editor. It opened once; a reload, a real click and the sidebar don't matter
+- [ ] `OPEN` Animate image, Prompt in chat, Choose a custom color
 - [ ] `OPEN` The templates in the categories other than Featured
 
 # 4. Videos
@@ -96,4 +98,4 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 - [x] `USED` It connects after one Allow, and stays connected
 - [x] `USED` Submenus, upload, download and a brush, without the owner's mouse
 - [ ] `OPEN` Proof that Chrome never comes to the front. It didn't in most runs; in one, the front window changed several times, and we don't know who did it
-- [ ] `OPEN` A fresh agent finishes a task with only this skill
+- [x] `USED` A fresh agent read the limits, made a picture and changed one object. It had to press the nameless send button by itself; `edit` does that now
