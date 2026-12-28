@@ -53,7 +53,7 @@ Bottom left: **Settings & help**. Most entries are pages with their own address:
 | | Who can use your avatar, Avatars shared with you, Delete avatar | | |
 | `tasks` | Use task mode: Turn off | **Deletes the task browser's data and stops scheduled tasks** | |
 | | Get proactive help (switch) | Suggestions from apps and chats | |
-| | Channels ▸ | Where updates arrive, such as Agent chat | |
+| | Channels ▸ | Where updates arrive: Agent chat, Text with Gemini | |
 | | Delete agent chat history | **Also stops the schedules made there** | |
 | | Network access for remote computer (switch) | Code that Gemini runs may use the internet | A task has to install or call something |
 | | Delete remote code execution data | Removes its saved files | |

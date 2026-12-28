@@ -21,7 +21,7 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 - [x] `SEEN` More navigation options ▸ Business, Videos, Labs
 - [x] `SEEN` Filter ▸ All, Ready, Needs attention, In progress
 - [x] `SEEN` A chat's More options ▸ Pin, Rename, Delete
-- [ ] `OPEN` The pages Business and Labs
+- [x] `SEEN` The pages Business and Labs. *Not opened:* the experiments, which are other sites
 - [x] `SEEN` Search chats: a window with a search field and Recents. Escape closes it
 - [x] `USED` New notebook: made, given a source, asked, deleted
 
@@ -51,7 +51,7 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 - [x] `USED` Marks drawn on a copy: ring, line, note. Only the marked owl changed
 - [ ] `OPEN` What opens the marking editor. It opened once; a reload, a real click and the sidebar don't matter
 - [ ] `OPEN` Animate image, Prompt in chat, Choose a custom color
-- [ ] `OPEN` The templates in the categories other than Featured
+- [x] `SEEN` The templates in all seven categories
 
 # 4. Videos
 
@@ -73,7 +73,8 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 
 - [x] `SEEN` Documents, View all, Styles, Media
 - [x] `SEEN` The style form: Add references ▸, Add assets ▸, Edit guidelines ▸, More options ▸
-- [ ] `OPEN` Edit colors, Edit fonts, Set up in chat; a document's own menu
+- [x] `SEEN` Edit colors (Add color, a hex value, a hue slider), Edit fonts (headlines, paragraphs, accent)
+- [ ] `OPEN` Set up in chat; a document's own menu
 
 # 7. Scheduled
 
@@ -83,7 +84,7 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 # 8. Customize
 
 - [x] `SEEN` Discover, Connectors (all names), Skills, Create ▸ Create with Gemini, Create manually, Upload
-- [ ] `OPEN` A connector's own page and its More options ▸; a skill's More ▸; Create custom app
+- [x] `SEEN` A connector's own page and its More options ▸; a skill's More options ▸; the first step of Create custom app
 
 # 9. Agent
 
@@ -96,7 +97,8 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 - [x] `SEEN` All 18 entries, with Theme ▸, Media watermark ▸, Help ▸, Location ▸
 - [x] `SEEN` The pages Usage limits, Personal Intelligence, Instructions, Avatar, Task settings, Browser, Developer Mode, Import memory, Your public links, and the keyboard shortcuts
 - [x] `SEEN` Extra usage: the switch Use AI credits, See activity, Done
-- [ ] `OPEN` Channels ▸, Memory summary
+- [x] `SEEN` Channels ▸ Agent chat, Text with Gemini (on Task settings)
+- [ ] `OPEN` Memory summary: its button was off in this account
 - [x] `USED` A setting changed and changed back: Theme
 
 # 11. The way of working

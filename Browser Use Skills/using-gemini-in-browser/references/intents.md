@@ -20,6 +20,7 @@ Take the first row that fits. If two fit, take the one with the lower risk.
 | A question that mustn't be kept | [Chat](pages/chat.md), temporary | send | It needs connectors: they are off there |
 | Sources kept together over many chats | [Notebooks](pages/notebooks.md) | account | |
 | Something that was made before | [Library](pages/library.md) | look | |
+| Ideas for a small business, or a Google experiment | [Business and Labs](pages/business-and-labs.md) | look | They know what they want: go to its own page |
 | Something that repeats, or happens later | [Scheduled](pages/scheduled.md) | account | |
 | Something done in mail, calendar or on a site | [Agent and Task](pages/agent.md) | account | |
 | A connector or skill added or removed | [Customize](pages/customize.md) | account | |

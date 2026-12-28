@@ -17,6 +17,11 @@ sources:
 | Control | Does |
 |---|---|
 | Category buttons | Featured, Holiday, Restyle, Design, Visualize, By creators, Animate. They change the row of templates |
+| Restyle | About 40 photo looks: Blue hour, Instant camera, Monochrome, Motion blur, Low poly, Remove background, VHS, Tarot card, camera angles |
+| Design | Print and lettering: Woodcut emblem, Riso stack, Matchbox, Zine wash, Stippled, Deco crest, Systematic grid |
+| Visualize | Materials and scenes: Glass prism, Greenhouse, Gummy, Velvet frost, Flat lay, Create character, Art toy, Macro |
+| Holiday, By creators | Seasonal styles; styles by named artists, each with an About button |
+| Animate | Short films from a picture: Film burn, Wigglegram, Cross-stitch, Zoom out, Clones, Laser eyes, Kaleidoscope. **They use the video limit** |
 | Image templates | Start with an idea or photo, about 28 ready styles (such as Lace, Cyanotype, Y2K stickers), and Create your own style |
 | Upload a photo | Adds a picture to a template |
 | Box "Describe your image" | The prompt |
