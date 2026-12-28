@@ -31,7 +31,7 @@ status: draft
 | `result text` | The newest answer | There are words | look | yes |
 | `result report FILE` | Saves a Deep research report with the addresses of its sources | At least one address | look | yes |
 | `result stop` | Stops it | | prepare | |
-| `result download [ENTRY] [--to FILE]` | Saves the newest picture, video, song (`Video` for the film) or canvas code | The new file, with its size | look | yes |
+| `result download [ENTRY] [--to FILE]` | Saves the newest picture, video, song (`Video` for the film) or canvas code | The new file, with its size. With `--to` it is a copy: the original stays in Downloads | look | yes |
 | `mark file IN OUT.jpg MARK...` | Draws rings, lines and notes on a copy, to attach. The dependable way | Every mark could be read | prepare | yes |
 | `mark compare BEFORE AFTER` | Says where two pictures differ | | look | yes |
 | `mark open\|show FILE\|undo\|close` | The marking editor on the newest picture | It is open; the file is there | prepare | yes |

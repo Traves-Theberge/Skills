@@ -2,6 +2,12 @@
 
 ## 2026-12-28
 
+* **Mistake**: `result download` failed right after a 2688 x 1512 picture was finished. **Fix**: run only `result download` again. The picture is there; never send the prompt again.
+* **Mistake**: Taking the newest file in Downloads for ours. The owner was downloading at the same moment, and their video was moved into the project under our name. It was put back. **Fix**: the tool compares the size of each new file with what the page handed over. If the page gives no size, it takes a new file only when it is the only one: look at the result. It copies now, and never moves: the original stays in Downloads.
+* **Mistake**: Knowing only one wording of Gemini's own errors. "I'm having a hard time fulfilling your request" and "can't generate the image right now (no tool calls remaining)" passed for finished pictures. **Fix**: `result wait` knows them.
+* **Mistake**: Reading an answer as soon as its buttons were there. The words came a moment later, and an error passed for a picture. **Fix**: `result wait` waits until the words stop changing.
+* **Mistake**: `result wait` said OK, and then the tab was on Gemini's home page without the answer. **Fix**: it checks that the answer is still there. Note the chat's address once it has one: right after sending, it can still be `/image`.
+* **Mistake**: One try at attaching a file. On a busy computer the menu shut itself first: "Failed to upload file". **Fix**: the tool opens the menu again and tries once more.
 * **Mistake**: Typing into the first text box of a page. A document in the canvas is one too, and would have been overwritten. Seen before it happened. **Fix**: the tool never takes "Canvas editor" for the prompt box.
 * **Mistake**: Taking the tools of the last selection for those of the new one. The request was lost. **Fix**: `canvas select` clears the old selection first.
 * **Test**: A fresh agent changed one eye of a cat with marks, in one picture, by the instructions alone. It tripped over these: `mark file` asked for a tab, the last word of a note became its colour, the sample prompt named green for every case, the size changed, and there was no way to compare or to choose the file's name. **Fix**: all of them.

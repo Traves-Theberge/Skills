@@ -271,7 +271,10 @@ def compose_attach(*files):
         if not Path(f).is_file(): return ok(False, f"{f} exists")
         p = shutil.copy(f, copies); t = menu_open("Open input menu"); u = next((e[0] for e in entries(t) if e[2].startswith("Upload files")), None)
         if not u: return ok(False, "Upload files is in the menu")
-        r = cdt("upload_file", page, u, p); name = Path(f).name; menu_shut()
+        r = cdt("upload_file", page, u, p); name = Path(f).name
+        if "Failed to upload" in r:  # the menu shut itself in between: nothing was attached
+            menu_shut(); t = menu_open("Open input menu"); u = next((e[0] for e in entries(t) if e[2].startswith("Upload files")), None) if t else None; r = cdt("upload_file", page, u, p) if u else r
+        menu_shut()
         if not ok(until(lambda t: has(t, f"Remove {name}"), 40), f"{name} is attached" + ("" if "uccess" in r or "ploaded" in r else ": " + r.strip()[:200])): return False
     return True
 
@@ -313,11 +316,15 @@ def remember():
 def result_wait(seconds=50):
     before = json.loads(MINE.read_text()).get("answers", 0)
     t = until(lambda t: not re.search(BUSY, t) and re.search(DONE, t) and answers(t) > before, float(seconds))
-    if t and re.search(FAILED, " ".join(words_of(t))[-300:]): return ok(False, "Gemini gave an answer. It reports an error of its own: read it with result text, then the prompt may be sent once more")
+    for _ in range(8 if t else 0):  # the buttons can come before the words
+        time.sleep(1); now = snap(); same = words_of(now) == words_of(t); t = now
+        if same: break
+    if t and answers(t) <= before: return ok(False, "the answer is still on the page. The page changed: look with tab state, and don't send again before you have looked for the chat")
+    if t and re.search(FAILED, " ".join(words_of(t))[-600:]): return ok(False, "Gemini gave an answer. It reports an error of its own: read it with result text, then the prompt may be sent once more")
     return ok(t, "the answer is finished" + ("" if t else ". Run wait again; don't send again"))
 
 
-FAILED = r"encountering an error|omething went wrong|try again later"
+FAILED = r"encountering an error|hard time fulfilling|can.t generate the|unable to generate|no tool calls|omething went wrong|try again later"
 
 
 def words_of(t):
@@ -367,15 +374,21 @@ KEEP = ""
 
 
 def saved(u):
-    folder = Path.home() / "Downloads"; start = time.time(); click(u)
+    """Presses a download, and proves which new file is ours: the owner may be downloading at the same moment. The page tells the size of what it hands over."""
+    folder = Path.home() / "Downloads"; before = {f.name for f in folder.iterdir()}
+    js("if (!window.__sizes) { const make = URL.createObjectURL.bind(URL); window.__sizes = []; URL.createObjectURL = b => { if (b && b.size) window.__sizes.push(b.size); return make(b) } } window.__sizes.length = 0; return true")
+    start = time.time(); click(u); seen = {}
     while time.time() < start + 60:
-        new = [f for f in folder.iterdir() if f.is_file() and f.stat().st_mtime >= start - 1 and f.suffix not in (".crdownload", ".tmp")]
-        if new:
-            f = max(new, key=lambda f: f.stat().st_mtime)
-            if KEEP: f = Path(shutil.move(f, KEEP))
-            return ok(True, f"{f} ({f.stat().st_size // 1024} KB)")
-        time.sleep(.5)
-    return ok(False, f"a new file is in {folder}")
+        time.sleep(.7); new = {f: f.stat().st_size for f in folder.iterdir() if f.name not in before and f.is_file() and f.suffix not in (".crdownload", ".tmp")}
+        still = {f for f, size in new.items() if seen.get(f) == size and size}; seen = new
+        if not still: continue
+        sizes = js("return window.__sizes") or []; ours = [f for f in still if new[f] in sizes]
+        if not ours and not sizes and len(new) == 1 and time.time() > start + 3: ours = list(still)  # nothing to compare with, but only one file came
+        if ours:
+            f = ours[0]; size = new[f]
+            if KEEP: f = Path(shutil.copy(f, KEEP))
+            return ok(True, f"{f} ({size // 1024} KB)")
+    return ok(False, f"which new file in {folder} is ours: " + (", ".join(f.name for f in seen) or "none came"))
 
 
 # --- mark ---------------------------------------------------------------------------------------------------------
