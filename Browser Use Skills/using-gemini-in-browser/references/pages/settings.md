@@ -14,25 +14,62 @@ sources:
   - resource: https://support.google.com/gemini/answer/13743730
 ---
 
-Bottom left: **Settings & help**. Looking is free. Every change is **account**.
+Bottom left: **Settings & help**. Most entries are pages with their own address: go there with `tab goto NAME`.
 
-| Group | Entry | Does |
+# The menu
+
+| Group | Entry | Opens |
 |---|---|---|
-| Account | Usage limits | How much is left of the 5-hour and weekly limits. Also the switch for paid extra usage: **costs money** |
-| | Manage subscription | Google's plan page. Leave it |
-| | Upgrade to Google AI Ultra | Buys a plan. Never press |
-| Preferences | Open agent on start (switch) | Gemini opens on Agent |
-| | Personal Intelligence | Which Google apps may shape answers. Connected apps, and custom apps |
-| | Avatar | The owner's face and voice for videos: make, share, delete |
-| | Theme ▸ | Light or dark. *Not opened yet* |
-| | Task settings | Get proactive help, Channels, delete Agent history |
-| | Browser | Permissions of the task's browser. *Not opened yet* |
-| | Media watermark ▸ | The visible mark on media. *Not opened yet* |
-| | Developer Mode | For testing custom apps. *Not opened yet* |
-| | Keyboard shortcuts (Ctrl+/) | The list of keys. *Not opened yet* |
-| Data & privacy | Import memory to Gemini | Text or a zip from another AI |
-| | Your public links | Every shared link, and how to delete it |
-| | Send feedback | Writes to Google. Leave it |
-| | Help ▸ | *Not opened yet* |
-| | Location ▸ | Where Gemini thinks the owner is. *Not opened yet* |
-| | Gemini History | All past chats: private. Turning it off stops Agent, tasks and notebooks |
+| Account | Usage limits | `usage` |
+| | Manage subscription, Upgrade to Google AI Ultra | Google's pages for the plan. **They cost money** |
+| Preferences | Open agent on start | A switch: Gemini opens on Agent |
+| | Personal Intelligence | `personal` |
+| | Avatar | `avatar` |
+| | Theme ▸ | System, Light, Dark |
+| | Task settings | `tasks` |
+| | Browser | `browser` |
+| | Media watermark ▸ | On, Off: the visible mark on pictures and videos. The hidden one stays |
+| | Developer Mode | `developer` |
+| | Keyboard shortcuts | The list below |
+| Data & privacy | Import memory to Gemini | `import` |
+| | Your public links | `links` |
+| | Send feedback | A letter to Google |
+| | Help ▸ | Help Center, Privacy |
+| | Location ▸ | About this location, Update location |
+| | Gemini History | Google's page of all past chats |
+
+# What each page has
+
+| Page | Control | Does | Set it when |
+|---|---|---|---|
+| `usage` | Current usage, Weekly limit | How much is used, and when it starts again. **Look here before a video or many pictures** | |
+| | Extra usage | Goes on past the limit, for money | The owner asks for it |
+| `personal` | Personal context (switch) | Uses facts about the owner in answers | Off for neutral answers |
+| | Memory, Memory summary | What Gemini remembers of past chats | |
+| | Connected Apps | To the connectors behind it | |
+| | Instructions for Gemini | To `instructions` | |
+| `instructions` | Switch, Add | Rules for every answer, such as "Use bullet points" | The owner says "always answer like..." |
+| `avatar` | Create avatar | The owner's face and voice. It needs their phone and camera | They do it themselves |
+| | Who can use your avatar, Avatars shared with you, Delete avatar | | |
+| `tasks` | Use task mode: Turn off | **Deletes the task browser's data and stops scheduled tasks** | |
+| | Get proactive help (switch) | Suggestions from apps and chats | |
+| | Channels ▸ | Where updates arrive, such as Agent chat | |
+| | Delete agent chat history | **Also stops the schedules made there** | |
+| | Network access for remote computer (switch) | Code that Gemini runs may use the internet | A task has to install or call something |
+| | Delete remote code execution data | Removes its saved files | |
+| `browser` | Permissions ▸ | Allow (without asking), Always ask | |
+| | Delete remote browser data | Signs its browser out of all sites | |
+| `developer` | Choose an app: Search, Create new | Event logs and tests for custom apps | Building a connector |
+| `import` | Copy the prompt, paste the answer, Add memory | Brings memory from another AI. Needs "Past chats" on | |
+| | Import chats: Add | A .zip or .json, up to 5 GB | |
+| `links` | Copy public link, Delete public link, Delete all links | Every chat that anyone can read | Ending a share |
+
+# Keyboard shortcuts
+
+New chat Ctrl+Shift+O · Open Agent Ctrl+Shift+X · Search chats Ctrl+Shift+K · Sidebar Ctrl+\ · Go to prompt box Shift+Esc · Dictation Ctrl+Shift+D · Switch model Ctrl+Shift+M · Chat or Task Ctrl+. · This list Ctrl+/ · Send Enter · New line Shift+Enter · Stop Esc
+
+# Order
+
+1. `tab goto NAME`, and read what it is set to now.
+2. Change only what was asked for: `ui switch`, `menu choose` or `ui press`.
+3. Read it again, and tell the owner the old and the new value.

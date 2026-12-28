@@ -17,7 +17,7 @@ sources:
 | Part | Has |
 |---|---|
 | Documents | The newest ones, and View all (`/library/documents`) |
-| Styles | Create a reusable style (`/library/styles/create`): name, pictures, assets, guidelines, colours, fonts, or Set up in chat. On a style: Use style, Share ▸ Copy link (**public**), Stop sharing, Delete |
+| Styles | Create a reusable style (`/library/styles/create`): name; Add references ▸ Upload references, Add from library; Add assets ▸ Upload assets, Add from references, Add from library; Edit guidelines ▸ Enter manually, Upload markdown; Edit colors; Edit fonts; Set up in chat; More options ▸ Pin, Rename, Delete. On a style: Use style, Share ▸ Copy link (**public**), Stop sharing, Delete |
 | Media | Pictures and videos: Preview or open, then Chat to change it |
 
 # Order

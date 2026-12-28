@@ -35,13 +35,13 @@ sources:
 |---|---|
 | Upload files | Documents, data and code. 10 files a prompt, 100 MB each, video 2 GB |
 | Add from Drive | Opens the Google Drive picker: the owner's files. Only when asked |
-| More uploads ▸ | Import code (a folder, or a GitHub address; 5,000 files, 100 MB) · Notebooks · Avatar. *From the help pages; not opened yet* |
+| More uploads ▸ | Google Photos · Avatar · Notebooks · Import code (a folder, or a GitHub address; 5,000 files, 100 MB) |
 | Search Google | Answers with fresh facts from the web |
 | Create images | See [Images](images.md) |
 | Create videos | See [Videos](videos.md) |
 | Create music | See [Music](music.md) |
 | Canvas | See [Canvas](canvas.md) |
-| More tools ▸ | Guided Learning, and probably [Deep Research](deep-research.md). *Not opened yet* |
+| More tools ▸ | [Deep research](deep-research.md) · Personal Intelligence (on from the start: Gemini uses what it knows about the owner. Turn it off for neutral work) |
 
 A chosen tool shows a "Deselect NAME" button. One press on it turns the tool off.
 
@@ -60,9 +60,19 @@ A chosen tool shows a "Deselect NAME" button. One press on it turns the tool off
 1. `tab open app`, then `compose new`.
 2. Temporary chat, if it mustn't be kept. Do this first: it clears the page.
 3. Tool, then model, then files.
-4. Text last. Check that the box holds exactly it.
+4. Text last. Check that the box holds exactly it: an old draft is kept, and appears in every new chat.
 5. Send once, wait, read the answer.
 
 # After the answer
 
-Good / Bad response (sends feedback: leave it) · Redo (uses the limit again) · Copy · Share & export ▸ Share conversation (**public link**), Export to Docs, Draft in Gmail. A table has Export to Sheets. Code has Export to Colab, or Replit, which is **public** on a free Replit account.
+Good / Bad response (sends feedback) · Redo (uses the limit again) · Copy response.
+
+| Menu | Entries |
+|---|---|
+| Show more options ▸ (below the answer) | Branch in new chat, Copy image, **Download image**, Listen, Report legal issue, Show thinking steps |
+| Open menu for conversation actions ▸ (top) | Files in this chat, Pin, Rename, Download PDF, Export to Docs, Add to notebook, **Delete** |
+| Share conversation (top) | Makes a **public link** |
+
+A chat in the sidebar has its own More options ▸ Pin, Rename, **Delete**: never take that for the answer's menu.
+
+From the help pages: A table has Export to Sheets. Code has Export to Colab, or Replit, which is **public** on a free Replit account.

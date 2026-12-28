@@ -19,7 +19,12 @@ sources:
 |---|---|
 | Filter by status ▸ | All, Active, Paused, Completed |
 | Box "Describe a task" | Makes a task from text |
-| Create a scheduled task | Name, Plan, when to run, Create. *Form not opened yet* |
+| Create a scheduled task | Opens the form below |
+| Schedule title, Plan | The name, and what to do each time |
+| Schedule frequency ▸ | Hourly, Daily, Weekly, Monthly, Yearly, Once |
+| Schedule run time ▸ | Every full hour. Runs are approximate, and use more of the limit at busy hours |
+| Schedule end date ▸ | Never, On date |
+| Save changes, Cancel edits | |
 | Suggested | Five ready tasks. Four use the owner's mail or calendar |
 | On a task, More ▸ | Run now, Pause, Resume, Edit, Delete. A completed one: only Delete |
 
@@ -27,8 +32,8 @@ Times: once, hourly, daily, weekly, monthly, yearly (Pro and Ultra); otherwise o
 
 # Order
 
-1. Ask the owner for: what, when, which accounts it may use.
-2. Create a scheduled task, fill in the form, and show the owner what it says.
-3. Create, once. Then find it in the list as Active.
+1. Take what and when from the request. Ask only for what is missing.
+2. Create a scheduled task, fill in the title and the plan, choose frequency, time and end.
+3. Save changes, once. Then find it in the list as Active, and tell the owner when it runs.
 
 Limits: 50 active with Pro or Ultra, 10 otherwise. The answer is prepared up to an hour early, so prices can be old. History must be on.

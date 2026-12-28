@@ -12,7 +12,7 @@ Classify the intent, open its page, follow that page's order of operations, and 
 ## Order for every task
 
 1. **Classify** the request with [intents](references/intents.md). It gives one page and one risk level.
-2. **Connect** as the global browser rule says, and open your own background tab on that page.
+2. **Open** your own background tab: `python scripts/gemini.py tab open PAGE`. It connects as the global browser rule says. All commands: [tools](references/tools.md).
 3. **Read that page's file** in [references/pages](references/pages/). Pages differ: the same button can have other entries, or be missing.
 4. **Prepare**: tool, model, files, and the text last.
 5. **Check** that the box holds exactly your text and that the right tool is on.
@@ -31,7 +31,8 @@ An entry with an arrow (▸, `haspopup` or `expandable` in the snapshot) opens a
 | look | Reads the page | Free |
 | prepare | Changes only the unsent draft | Free |
 | send | Uses the plan's limits | Once, for what was asked |
-| account | Reads or changes mail, calendar, files, schedules, connectors, settings, or makes a public link | Ask the owner first, unless that is the task |
+| account | Changes settings, schedules, connectors, mail, calendar or files | **The request is the permission**: do it, without asking again |
+| beyond | Costs money, deletes, makes something public, or gives a new company access, and the request didn't say so | One short question first |
 
 ## When something goes wrong
 

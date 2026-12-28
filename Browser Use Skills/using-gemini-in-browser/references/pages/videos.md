@@ -14,7 +14,16 @@ sources:
 
 # Controls
 
-Create videos in the input menu · templates · Add image (up to 5) · Add video (1) · `@name` for an avatar. *Its own page isn't opened yet.*
+| Control | Entries |
+|---|---|
+| Categories | All, Style, GIFs, Celebration, Creators |
+| Templates | About 45, such as Chaotic vlog, Product showcase, Logo reveal, Walkthrough, Noir, Vintage film |
+| Aspect ratio ▸ | Landscape (16:9), Portrait (9:16) |
+| Format ▸ | Video, GIF |
+| Attach | Up to 5 pictures, or 1 video |
+| `@name` | The owner's avatar |
+
+Sidebar ▸ More navigation options ▸ Videos also leads here.
 
 # Order
 

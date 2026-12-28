@@ -24,16 +24,44 @@ sources:
 | Deselect Create images | On from the start here. Pressing it leaves this page's mode |
 | On an attached picture | Edit image · Remove NAME |
 
-There is **no model button** here.
+The model button works here as in Chat.
+
+# After a picture is made
+
+| Control | Entries |
+|---|---|
+| Aspect ratio ▸ | 1:1, 9:16, 3:4, 4:3, 16:9 |
+| Format ▸ | Image, GIF |
+| Resolution ▸ | 1K, 2K |
+| Show more options ▸ | Download image, Copy image, Branch in new chat, and more |
+| Edit image | Opens the editor |
+
+The three dropdowns count for the **next** picture.
+
+# The editor (Edit image)
+
+| Tool | What it has | Take it for |
+|---|---|---|
+| Select | Gemini names every object: choose one by its name. Then **Delete**, **Recolor** (two colours, or a custom one), a text box for a change, Add image, Back to options | A change to one thing. **First choice: nothing has to be drawn** |
+| Erase | Brush size (12 to 64), paint, then Apply Erase. Cancel Erase | Something that Select doesn't name |
+| Resize | Landscape, 4:3, Square, 3:4, Portrait | Another shape of the same picture |
+| Restyle | Styles under For you and Effect, and Remove background | Another look |
+| Add image ▸ | Upload images, Google Photos | Putting something from another picture in |
+| Describe your edit | Free text | Everything else |
+| Prompt in chat | Takes the picture back to the chat | A longer conversation |
+| Undo, Redo | | |
+| More options ▸ | Share, Copy, Download, Good response, Bad response, Report legal issue | |
+
+Pressing Apply, or sending an edit, makes a new picture and uses the limit. Choosing and painting don't.
 
 # Order
 
 1. `tab open image`. The tool is on already.
 2. A template, only if asked for a style.
 3. Attach reference pictures. Say in the prompt what each one is for.
-4. Prompt: subject, style, shape ("square", "vertical 9:16": there is no setting for it), background, what must not be in it.
+4. Prompt: subject, style, shape ("square", "vertical 9:16": the setting appears only after the first picture), background, what must not be in it.
 5. Many small pictures: ask for **one sheet** in a grid with plain gaps, and cut it afterwards. It costs one picture.
-6. Send once, wait, then Download full size.
+6. Send once, wait, then `result download`.
 7. Open the file. Check the size, and look at it.
 
 # Limits

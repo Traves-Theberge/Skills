@@ -14,7 +14,14 @@ sources:
 
 # Controls
 
-Create music in the input menu · dropdowns for length, vocals and genre · on the track, top right: Download (MP3, or MP4 with a cover) and Share (**public link**). *The dropdowns aren't opened yet.*
+| Control | Entries |
+|---|---|
+| Categories | All, Celebration, Creators |
+| Templates | About 25, each with a Play preview: Background music, Brand jingle, Intro music, Soundscape, Ringtone, Speech to song and more |
+| Length ▸ | Short, Standard |
+| Vocals ▸ | Custom (from the prompt), Vocals on, Instrumental |
+| Genre ▸ | Custom, Pop, Hip-hop & rap, Rock, K-pop, Latin, Electronic, R&B, Country, Afrobeats, Reggae, Jazz & blues, Classical, Folk, Lo-fi, Acoustic, Cinematic, Ambient |
+| On the track | Download (MP3, or MP4 with a cover), Share (**public link**). *From the help pages* |
 
 # Order
 

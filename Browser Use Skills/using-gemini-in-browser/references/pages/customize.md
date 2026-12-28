@@ -12,7 +12,7 @@ sources:
   - resource: https://support.google.com/gemini/answer/17209137
 ---
 
-**Reading is free. Every Add, Disconnect, Create, Review and Delete is account.**
+Reading changes nothing. Add, Disconnect, Create and Delete change the owner's account: do them when that is the request.
 
 # Tabs
 

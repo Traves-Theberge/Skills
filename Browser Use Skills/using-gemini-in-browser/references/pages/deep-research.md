@@ -14,7 +14,7 @@ sources:
 
 # Controls
 
-Deep Research in the input menu or More tools (*place not confirmed*) · Sources: Google Search is on, Gmail and Drive are the owner's data (**account**) · Edit plan · Start research · Open · Share & export · Create ▸ Audio Overview.
+Input menu ▸ More tools ▸ Deep research. The box then says "What do you want to research?" · Sources: Google Search is on, Gmail and Drive are the owner's data (**account**) · Edit plan · Start research · Open · Share & export · Create ▸ Audio Overview.
 
 # Order
 

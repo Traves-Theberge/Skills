@@ -2,12 +2,21 @@
 
 ## 2026-12-27
 
+* **Mistake**: Pressing the first "More options". It belonged to a chat in the sidebar, and its menu has Delete. **Fix**: search the page first, and never fall back to the sidebar for that name.
+* **Mistake**: Looking for "Select" and hitting "Selected model". **Fix**: a whole name wins over the start of a name.
+* **Mistake**: Trusting `fill` in the prompt box. It says "Successfully filled", but long texts are lost and old text stays. **Fix**: select everything, wait a moment, insert the text from inside the page, then compare all of it.
+* **Mistake**: Taking a new chat for empty. An old draft appears in every new chat. **Fix**: `compose prompt` replaces the box, and `compose send` compares it again.
+* **Mistake**: Pressing "Search chats" while mapping. It opens a window over the page, and everything after it fails. **Fix**: look for ` modal` in the snapshot, and close it.
+* **Mistake**: Reading a menu as soon as it opens. Some entries come late, and landed in the wrong branch. **Fix**: wait until it stops growing.
+* **Mistake**: Looking for a finished picture as "Expand image". The button later takes the picture's description as its name. **Fix**: use "Edit image".
+* **Mistake**: Looking for "Download". It is an entry of Show more options. **Fix**: `result download`.
+* **Mistake**: Writing down keyboard shortcuts from a list without its repeated keys. **Fix**: copy such lists whole.
 * **Mistake**: Reading "it's all yours" as leave to use the owner's mouse and keyboard. They only meant that the work could go on. **Fix**: the screen method needs a clear yes to "may I take your mouse now?". While the background connection is off, wait.
 * **Mistake**: Driving Chrome with `orca computer` on Windows. Most clicks brought Chrome to the front, and the owner's typing landed in the prompt box, on Scheduled too, where Enter creates a task. **Fix**: `chrome-devtools` with `--autoConnect`, in an own background tab.
 * **Mistake**: Working in a tab the owner was using. They moved to another page in the middle of a step. **Fix**: open an own tab, and use only its ID.
 * **Mistake**: Clicking an entry while its menu was still sliding in. The Google Drive picker opened instead of Create images. **Fix**: read until two readings agree, find by label, then check the result.
 * **Mistake**: Taking `ok` for proof. Expanding "More tools" reported success, but the picture showed the submenu shut. **Fix**: read the page again after every action.
 * **Mistake**: Looking for the prompt box as "any edit field". An open file window has such fields too, one for each file name. **Fix**: name the box, and never use the file window.
-* **Mistake**: Looking for the model button on Images. It isn't there while Create images is on. **Fix**: each page has its own list of controls.
+* **Mistake**: Writing that Images has no model button. The old method didn't see it. **Fix**: check with a fresh snapshot before noting that something is missing.
 * **Mistake**: Printing the whole page. It starts with the titles of the owner's chats. **Fix**: leave the sidebar out.
 * **Creation**: First map of the pages and menus.

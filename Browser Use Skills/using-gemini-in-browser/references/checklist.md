@@ -3,102 +3,94 @@ type: Checklist
 title: Checklist
 description: Every page, menu, submenu and control of gemini.google.com, and how sure we are of it.
 status: draft
-generated: { by: claude-code/claude-opus-5-6, at: "2026-12-27" }
+generated: { by: claude-code/claude-opus-5-6, at: "2026-12-28" }
 ---
 
 For the owner to audit: add a line for anything that is missing.
 
 - `USED`: it was used, and the result was checked
-- `SEEN`: it was on the page, but wasn't used
+- `SEEN`: it was opened and written down, but not used
 - `HELP`: only Google's help pages say so
 - `OPEN`: we don't know yet what is in it
 
-An entry with ▸ opens another menu, which can hold more of them. It gets its tick only when **every level below it** was opened and is written down.
+An entry with ▸ opens another menu. It counts as seen only when **every level below it** was opened.
 
 # 1. Sidebar
 
-- [x] `SEEN` Agent, New chat, Library, Images, Scheduled, Customize (links)
-- [ ] `HELP` New notebook, All notebooks, a notebook's More ▸ Rename, Pin, Notebook settings, Delete
-- [ ] `HELP` Recent chats: Search, and a chat's More ▸ Pin, Rename, Delete, Branch in a new chat
-- [ ] `OPEN` The filter button beside the chats
-- [ ] `OPEN` Show and hide the sidebar
-- [ ] `OPEN` Get app; the account button (won't be opened: it is the owner's account)
+- [x] `SEEN` Agent, New chat, Library, Images, Scheduled, Customize
+- [x] `SEEN` More navigation options ▸ Business, Videos, Labs
+- [x] `SEEN` Filter ▸ All, Ready, Needs attention, In progress
+- [x] `SEEN` A chat's More options ▸ Pin, Rename, Delete
+- [ ] `OPEN` The pages Business and Labs
+- [ ] `OPEN` Search chats: its window
+- [ ] `HELP` New notebook, All notebooks, a notebook's More ▸
 
 # 2. Chat
 
-- [x] `USED` Temporary chat on and off
-- [x] `USED` Chat / Task switch
-- [x] `USED` Input menu: open, close
-- [x] `SEEN` Input menu: Upload files, Add from Drive, More uploads ▸, Search Google, Create images, Create videos, Create music, Canvas, More tools ▸
-- [x] `USED` Upload files with one picture, and Create images on (with the old method)
-- [ ] `HELP` More uploads ▸ Import code, Notebooks, Avatar
-- [ ] `OPEN` More tools ▸
-- [ ] `OPEN` Search Google and Canvas switched on: what changes on the page
-- [x] `SEEN` Model menu: Auto, Helium, Neon, Carbon, Thinking level ▸
-- [ ] `HELP` Thinking level ▸ Low, Medium, High
-- [ ] `OPEN` `@` list and `/` list in the box
-- [ ] `OPEN` "Let's get started" (starts the Agent set-up: won't be pressed)
-- [ ] `OPEN` Dictate (won't be used)
-- [ ] `OPEN` Send, Stop, wait, the finished answer
-- [ ] `HELP` Below an answer: Redo, Copy, Share & export ▸, table and code exports
-- [ ] `OPEN` Scrolling a long answer
-- [ ] `OPEN` Keyboard shortcuts (Ctrl+/)
+- [x] `USED` Input menu, Upload files, tools on and off, prompt, send, wait
+- [x] `SEEN` More uploads ▸ Google Photos, Avatar, Notebooks, Import code
+- [x] `SEEN` More tools ▸ Deep research, Personal Intelligence
+- [x] `SEEN` Model ▸ Auto, Helium, Neon, Carbon (locked by the plan), Thinking level ▸ Low, Medium, High
+- [x] `USED` Temporary chat, Chat / Task (with the old method)
+- [x] `SEEN` Show more options ▸, Open menu for conversation actions ▸
+- [ ] `OPEN` The windows behind Google Photos, Notebooks, Import code
+- [ ] `OPEN` The `@` list and the `/` list
+- [ ] `OPEN` Files in this chat, Toggle studio sidebar, Show thinking steps
+- [ ] `HELP` Exports of tables and code
 
 # 3. Images
 
-- [x] `SEEN` Seven categories, about 28 templates, Upload a photo, Create your own style
-- [ ] `OPEN` The templates in each category other than Featured
-- [ ] `OPEN` A chosen template: what it adds to the box
-- [ ] `OPEN` Edit image on an attached picture
-- [ ] `OPEN` A finished picture: Download full size, Share, change it, more ▸
-- [ ] `HELP` Limits: 4 or 10 pictures, 1K or 2K
+- [x] `USED` A picture made from a prompt and a reference, and downloaded in 2048 x 2048
+- [x] `SEEN` Aspect ratio ▸, Format ▸, Resolution ▸
+- [x] `SEEN` Editor: Select with one object chosen, Erase, Resize, Restyle, Add image ▸, More options ▸
+- [x] `USED` The Erase brush: an area was painted, then cancelled
+- [ ] `OPEN` An edit that is applied: Apply Erase, Delete, Recolor, Resize, a style
+- [ ] `OPEN` Prompt in chat, Choose a custom color
+- [ ] `OPEN` The templates in the categories other than Featured
 
-# 4. Videos, Music, Canvas, Deep Research
+# 4. Videos
 
-- [ ] `HELP` Videos: templates, Add image, Add video, Share ▸ Download video, Share on YouTube
-- [ ] `HELP` Music: length, vocals, genre, Download ▸ MP3 or MP4, Share
-- [ ] `HELP` Canvas: Code, Create ▸, Share & export ▸, versions, Select & ask, text tools, More
-- [ ] `HELP` Deep Research: Sources ▸, Edit plan, Start research, Open, Create ▸
-- [ ] `OPEN` Where Deep Research and Guided Learning are switched on
+- [x] `SEEN` Categories, templates, Aspect ratio ▸, Format ▸
+- [ ] `OPEN` A finished video: its player, menus and editing tools
 
-# 5. Library
+# 5. Music, Canvas, Deep research
 
-- [x] `SEEN` Documents, View all, Styles, Create a style, Media
-- [ ] `OPEN` View all: sorting, search, an item's menu
-- [ ] `OPEN` The picture viewer and its buttons
-- [ ] `HELP` The style form, and a style's menu
+- [x] `SEEN` Music: templates, Length ▸, Vocals ▸, Genre ▸
+- [x] `SEEN` Deep research: its box
+- [ ] `HELP` Music: the finished track. Canvas: its panel. Deep research: plan, sources, report
 
-# 6. Scheduled
+# 6. Library
 
-- [x] `SEEN` Filter ▸ All, Active, Paused, Completed; the box; five suggestions
-- [ ] `HELP` Create a scheduled task: name, plan, when, Create
+- [x] `SEEN` Documents, View all, Styles, Media
+- [x] `SEEN` The style form: Add references ▸, Add assets ▸, Edit guidelines ▸, More options ▸
+- [ ] `OPEN` Edit colors, Edit fonts, Set up in chat; a document's own menu
+
+# 7. Scheduled
+
+- [x] `SEEN` Filter ▸, five suggestions, and the form: title, plan, frequency ▸, time ▸, end ▸
 - [ ] `HELP` A task's More ▸ Run now, Pause, Resume, Edit, Delete
 
-# 7. Customize
+# 8. Customize
 
-- [x] `SEEN` Discover, Connectors and Skills tabs, their search, and what is installed
-- [ ] `OPEN` The rest of the 26 connectors (the list was cut)
-- [ ] `OPEN` A connector's own page, and More options ▸
-- [ ] `HELP` Create custom app; Skills ▸ Create ▸; a skill's More ▸
+- [x] `SEEN` Discover, Connectors (all names), Skills, Create ▸ Create with Gemini, Create manually, Upload
+- [ ] `OPEN` A connector's own page and its More options ▸; a skill's More ▸; Create custom app
 
-# 8. Agent
+# 9. Agent
 
-- [x] `SEEN` Its input menu: Upload files, Add from Drive, Google Photos. No model button
-- [x] `SEEN` Ideas to get started
+- [x] `SEEN` Input menu: Upload files, Add from Drive, Google Photos
 - [ ] `HELP` Permission question, View live, Take over task
 - [ ] `OPEN` A message's More options ▸
 
-# 9. Settings & help
+# 10. Settings & help
 
-- [x] `SEEN` All 18 entries, by name
-- [ ] `HELP` Usage limits, Personal Intelligence, Avatar, Task settings, Import memory, Your public links
-- [ ] `OPEN` Theme ▸, Media watermark ▸, Help ▸, Location ▸
-- [ ] `OPEN` Browser, Developer Mode, Keyboard shortcuts
+- [x] `SEEN` All 18 entries, with Theme ▸, Media watermark ▸, Help ▸, Location ▸
+- [x] `SEEN` The pages Usage limits, Personal Intelligence, Instructions, Avatar, Task settings, Browser, Developer Mode, Import memory, Your public links, and the keyboard shortcuts
+- [ ] `OPEN` Channels ▸, Extra usage, Memory summary
+- [ ] `OPEN` A setting that is changed and changed back
 
-# 10. The new way of working (`chrome-devtools`)
+# 11. The way of working
 
-- [ ] `OPEN` Connects after the owner's one Allow, and stays connected
-- [ ] `OPEN` Chrome stays in the background while the owner types
-- [ ] `OPEN` Opens submenus, uploads a file, downloads a file
-- [ ] `OPEN` Every command in [the tool interface](tools.md)
+- [x] `USED` It connects after one Allow, and stays connected
+- [x] `USED` Submenus, upload, download and a brush, without the owner's mouse
+- [ ] `OPEN` Proof that Chrome never comes to the front. It didn't in most runs; in one, the front window changed several times, and we don't know who did it
 - [ ] `OPEN` A fresh agent finishes a task with only this skill
