@@ -40,4 +40,5 @@ At least a third of the searches look for signs **against** the idea. `check` co
 - Words of people: short, from public places, with place and date, without names.
 - A page that refuses automated reading is refused. Say so.
 - No request holds the owner's name, project or numbers.
+- A total of many companies: look at the biggest one and at the typical one before it counts. One can be most of it.
 - Found nothing? “We found no figure for this” goes into the report. A gap isn't filled with a round number.

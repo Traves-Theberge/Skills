@@ -25,6 +25,7 @@ status: draft
 - Compare like with like: the same unit, period, currency and kind of offer. If that isn't possible, the line says so.
 - The rivals in the SWOT are those of the page [rivals](../../../making-business-reports/references/pages/rivals.md), not a weaker one picked to win.
 - The source really says it. Run `sources`, and read the page once more for each line.
+- Do other rivals of the report have this strength too? Then the line says so.
 - No source, no line: it goes to [proof](proof.md) as something to find out.
 - A strength is one only against the rivals of the report. “Motivated team” isn't.
 - As many weaknesses as strengths, at least.

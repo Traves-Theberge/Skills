@@ -17,6 +17,6 @@ For the owner to audit: add a line for anything that is missing.
 - [x] `TESTED` Its pages can be added to an existing plan
 - [x] `TESTED` All pages were built and looked at with invented data
 - [x] `USED` A trial with an invented idea, a hopeful owner and real research
-- [ ] `OPEN` A stress test of a real business
+- [x] `USED` A stress test of a real business, with a second reader who corrected 15 of 44 claims
 - [ ] `OPEN` Whether the limits of the seven tests fit other kinds of business. They are rules of thumb
 - [ ] `OPEN` The breaking points: only the program itself counts them
