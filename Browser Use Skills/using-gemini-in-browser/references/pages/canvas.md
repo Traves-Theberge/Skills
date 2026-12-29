@@ -1,6 +1,6 @@
 ---
 type: Page Guide
-title: Canvas
+title: Canvas Documents and Apps
 description: Documents, web pages, quizzes and small apps that can be edited beside the chat.
 resource: https://gemini.google.com/app
 status: draft
@@ -30,7 +30,7 @@ The box is named "Let's write or build together". What the panel shows depends o
 
 *From the help pages, not seen on a page made from one prompt:* Code with its console, and Add Gemini features.
 
-# Order
+# Procedure
 
 1. `compose tool Canvas`, prompt, send once, `result wait`.
 2. Try the result in the panel: `tab state` lists its controls.
@@ -39,6 +39,6 @@ The box is named "Let's write or build together". What the panel shows depends o
 4. `result download` saves the newest version: an app as one HTML file, a document as `.md`. Open it and check it. `canvas read` prints a document.
 5. Google Sites, Docs and Gmail write to the owner's account: only when asked.
 
-# Take back a public link
+# Take Back a Public Link
 
 `tab goto links`, then "Delete public link: NAME", then Delete. The page has "Delete all links" too: never that one. Check that the others are still there.

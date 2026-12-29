@@ -1,6 +1,6 @@
 ---
 type: Router
-title: Intents
+title: Request Classification
 description: Which page and tool a request needs, and how risky it is.
 status: draft
 ---

@@ -1,6 +1,6 @@
 ---
 type: Tool Interface
-title: Tool interface
+title: Command Reference
 description: The commands an agent uses, what each one checks, and how to combine them for each page.
 status: draft
 ---

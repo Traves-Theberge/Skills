@@ -1,11 +1,11 @@
 ---
 type: Guide
-title: Evidence
+title: Evidence Standards
 description: Where to look, and how much each find is worth.
 status: draft
 ---
 
-# How much it is worth
+# How Much it Is Worth
 
 | Weight | Is | Example |
 |---|---|---|
@@ -18,7 +18,7 @@ status: draft
 
 A claim is as strong as its strongest find, and a single find at 2 or below is a hint.
 
-# Where to look
+# Where to Look
 
 | Question | Places |
 |---|---|

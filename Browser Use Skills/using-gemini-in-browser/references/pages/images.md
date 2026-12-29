@@ -1,6 +1,6 @@
 ---
 type: Page Guide
-title: Images
+title: Image Generation and Editing
 description: New pictures, picture edits and ready-made styles.
 resource: https://gemini.google.com/image
 status: draft
@@ -31,11 +31,11 @@ sources:
 
 The model button works here as in Chat.
 
-# Shape, size and format
+# Shape, Size and Format
 
 Aspect ratio ▸ 1:1, 9:16, 3:4, 4:3, 16:9 · Format ▸ Image, GIF · Resolution ▸ 1K, 2K. They count for the **next** picture. They can be there before the first one: look with `tab state`.
 
-# Changing a finished picture
+# Changing a Finished Picture
 
 **Edit image** opens the **tools editor**, on finished and on attached pictures. A second editor, for marking, opened once and never again, and we don't know why. To mark a place, draw on a copy with `mark file`: that always works. The picture viewer in Library has no edit.
 
@@ -49,7 +49,7 @@ Aspect ratio ▸ 1:1, 9:16, 3:4, 4:3, 16:9 · Format ▸ Image, GIF · Resolutio
 
 Every applied change makes a new picture, and uses the limit.
 
-## Marks on a copy
+## Marks on a Copy
 
 1. `result download`, or take the owner's file.
 2. `mark file IN OUT.jpg 'ring 0.5,0.155 0.17,0.07 green' 'note 0.35,0.03 blue eyes green' 'line 0.44,0.055 0.47,0.115 green'`. All numbers are parts of the width and height, from 0 to 1. A ring has its middle, then its size. The last word of a mark is its colour, so end each one with it: `note 0.35,0.03 emerald green blue` writes "emerald green" in blue. Use a colour that is neither in the picture nor in the change, and `.jpg`: a 6 MB PNG didn't finish uploading.
@@ -60,7 +60,7 @@ Every applied change makes a new picture, and uses the limit.
 
 On a sheet of nine animals, this changed only the eyes of the marked one, and every mark was gone.
 
-## Marking editor
+## Marking Editor
 
 Only if `mark open` says OK.
 
@@ -74,7 +74,7 @@ Sketch tool · Text tool · seven colours (black, red, yellow, green, blue, purp
 5. Write the text: what the marks mean, what changes, "Change nothing else, and remove the marks".
 6. `mark send FILE` once, `result wait`, `result download`. The answer is a new picture in the chat.
 
-## Tools editor
+## Tools Editor
 
 | Tool | Has |
 |---|---|
@@ -91,11 +91,11 @@ Sketch tool · Text tool · seven colours (black, red, yellow, green, blue, purp
 2. Apply one change. The command waits until the picture is another one. It takes 20 to 40 seconds.
 3. `edit undo` if it is wrong. `edit save` prints the path. `edit close`.
 
-## Check every change
+## Check Every Change
 
 Open the saved file and look at it. Compare it with the one before: everything else must be the same.
 
-# Order
+# Procedure
 
 1. `tab open image`. The tool is on already.
 2. A template, only if asked for a style.

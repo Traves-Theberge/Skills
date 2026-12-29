@@ -1,11 +1,11 @@
 ---
 type: Page Guide
-title: Proof
+title: Evidence and Next Steps
 description: What is proven, and the cheapest tests.
 status: draft
 ---
 
-# Order
+# Procedure
 
 1. What has to be true: the trouble, the price, staying, the way to them. Three to six lines.
 2. For each the best proof today, by [evidence](../evidence.md).
@@ -19,7 +19,7 @@ status: draft
 | Do they stay? | Do it by hand for three of them, for a month |
 | Can we do it? | One real job, with a clock |
 
-# Check
+# Verification
 
 - “It holds if” is a number that was written down before the test.
 - The first test costs days, not months.

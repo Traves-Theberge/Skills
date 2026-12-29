@@ -1,6 +1,6 @@
 ---
 type: Page Guide
-title: Customize
+title: Connectors and Skills
 description: Connectors and skills.
 resource: https://gemini.google.com/customize
 status: draft
@@ -26,7 +26,7 @@ Reading changes nothing. Add, Disconnect, Create and Delete change the owner's a
 
 **Create custom app**: "Connect to an MCP server": its https address, Additional settings, then Next. That server gets access to what the owner sends it.
 
-# Order
+# Procedure
 
 1. `tab goto connectors`, `tab state`.
 2. To add one: tell the owner what access it gets. The owner presses the consent screen.

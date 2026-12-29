@@ -1,6 +1,6 @@
 ---
 type: Page Guide
-title: Scheduled
+title: Scheduled Tasks
 description: Tasks that run later or again and again.
 resource: https://gemini.google.com/scheduled
 status: draft
@@ -32,7 +32,7 @@ sources:
 
 Times: once, hourly, daily, weekly, monthly, yearly (Pro and Ultra); otherwise once a day. Also "watch my Gmail" and "watch a topic".
 
-# Order
+# Procedure
 
 1. Take what and when from the request. Ask only for what is missing.
 2. `tab goto scheduled`, `ui press "Create a scheduled task"`, `ui fill "Schedule title" FILE`, `menu choose "Schedule frequency" Weekly`, then time and end in the same way.

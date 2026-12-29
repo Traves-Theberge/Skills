@@ -1,6 +1,6 @@
 ---
 type: Page Guide
-title: Deep Research
+title: Deep Research Reports
 description: Long reports with sources.
 resource: https://gemini.google.com/app
 status: draft
@@ -22,7 +22,7 @@ Input menu ▸ More tools ▸ Deep research. The box then says "What do you want
 | The report is there | "Open NAME in Canvas" |
 | In the report | Contents ▸ (every heading, and the number of sources) · Copy · Docs (writes to Drive) · Create ▸ Web page, Infographic, Quiz, Flashcards, Audio overview · Full screen · Close panel · "View source details" beside each claim |
 
-# Order
+# Procedure
 
 1. `compose tool "Deep research"`. Leave Gmail and Drive off unless asked.
 2. Prompt: the question, the period, what to leave out, the length and form.

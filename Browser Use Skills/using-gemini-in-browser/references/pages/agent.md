@@ -1,6 +1,6 @@
 ---
 type: Page Guide
-title: Agent and Task
+title: Agent and Task Automation
 description: Work inside the owner's mail, calendar and websites.
 resource: https://gemini.google.com/agent
 status: draft
@@ -25,7 +25,7 @@ sources:
 | Permission question | Don't allow, Allow once, Always allow |
 | View live ▸ Take over task | The owner takes the task's browser. Go back to Gemini gives it back |
 
-# Order
+# Procedure
 
 1. Check that the request really asks for this: it can write mail and change the calendar.
 2. Send once, with `--acts`.

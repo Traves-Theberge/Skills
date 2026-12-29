@@ -3,7 +3,7 @@ name: stress-testing-business-ideas
 description: Use when the owner asks whether a business, product, price or feature is viable, wants market or audience research, a SWOT analysis, how many customers would stay, leave or abandon, what could break an idea, or a stress test of an existing plan.
 ---
 
-# Stress testing business ideas
+# Business Viability Testing
 
 Try to break the idea before the market does, and report what held. **You are looking for the reason to stop.** If you can't find one after an honest search, that is worth something.
 
@@ -11,7 +11,7 @@ Try to break the idea before the market does, and report what held. **You are lo
 
 > The sums were recounted by a second program. [The checklist](references/checklist.md) says how sure each part is.
 
-## Order for every test
+## Procedure for Every Test
 
 1. **Classify** the question with [intents](references/intents.md): the full test, or one or two pages.
 2. **Write down the claim** in one sentence: who pays how much for what, and why they stay. If the owner has a plan, take its numbers, not new ones.
@@ -23,7 +23,7 @@ Try to break the idea before the market does, and report what held. **You are lo
 8. **Second look**, always: somebody who knows neither the owner's hope nor your verdict checks the claims against their sources, and writes the best case against the idea. What isn't in the report yet goes in. Note it in `second`.
 9. **Hand it over**: the verdict, what decides it, and the cheapest test to do next. Add what surprised you to [the log](references/log.md).
 
-## What is not evidence
+## What Is Not Evidence
 
 - **An AI that plays customers.** Invented interviews, personas and “simulated” surveys are guesses. Never count them and never report them as research.
 - “I would buy that.” Only money, time or something they did counts.
@@ -34,6 +34,6 @@ Try to break the idea before the market does, and report what held. **You are lo
 
 Every comparison, in the SWOT and with rivals, names its source on the line. A strength needs two: our own proof and the rival's own page. `check` refuses the rest.
 
-## The verdict
+## The Verdict
 
 One of four, and it follows from the pages: **Go**, **Change it** (say what), **Stop**, or **Not known yet** (say which test decides). An owner who hopes for “go” gets the same verdict as one who doesn't.

@@ -1,13 +1,13 @@
 ---
 type: Page Guide
-title: Verdict
+title: Executive Summary and Verdict
 description: Go, change it, stop, or not known yet.
 status: draft
 ---
 
-**Write it last.** The title is the verdict itself: “Change it: sell to dentists only”.
+**Write it last.** The page is called Executive Summary. The line below it is the verdict itself: “Change it: sell to dentists only”.
 
-# How to choose
+# How to Choose
 
 | Verdict | When |
 |---|---|
@@ -18,7 +18,7 @@ status: draft
 
 Most new ideas are “Not known yet”. That is a result, not a failure.
 
-# Check
+# Verification
 
 - Every test that `check` lists under `LOOK` is named here or on [viability](viability.md).
 - “How sure” is Known, Fair, Cautious or Guess, with the reason.

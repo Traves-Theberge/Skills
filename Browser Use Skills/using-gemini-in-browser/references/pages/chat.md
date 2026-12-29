@@ -1,6 +1,6 @@
 ---
 type: Page Guide
-title: Chat
+title: Chat and Model Selection
 description: Questions, files and answers. The page every other tool starts from.
 resource: https://gemini.google.com/app
 status: draft
@@ -29,7 +29,7 @@ sources:
 | Turn on temporary chat | Not in recent chats, not used for training, kept about 2 months for safety. No connectors or skills. Chat / Task disappears |
 | `@` in the box ▸ | The connectors and the owner's own skills. `/` chooses a skill, say the help pages |
 
-## Input menu (+)
+## Input Menu (+)
 
 | Entry | Does |
 |---|---|
@@ -45,7 +45,7 @@ sources:
 
 A chosen tool shows a "Deselect NAME" button. One press on it turns the tool off.
 
-## Model menu
+## Model Menu
 
 | Entry | Take it for |
 |---|---|
@@ -55,7 +55,7 @@ A chosen tool shows a "Deselect NAME" button. One press on it turns the tool off
 | Code & complex work: Carbon | Large code. Needs Ultra |
 | Thinking level ▸ | Low (default), Medium, High. Higher is slower and uses more of the limit |
 
-# Order
+# Procedure
 
 1. `tab open app`, then `compose new`.
 2. Temporary chat, if it mustn't be kept. Do this first: it clears the page.
@@ -63,7 +63,7 @@ A chosen tool shows a "Deselect NAME" button. One press on it turns the tool off
 4. Text last. Check that the box holds exactly it: an old draft is kept, and appears in every new chat.
 5. Send once, wait, read the answer.
 
-# After the answer
+# After the Answer
 
 Good / Bad response (sends feedback) · Redo (uses the limit again) · Copy response.
 

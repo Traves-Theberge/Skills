@@ -4,6 +4,8 @@ const sum = (a, f) => a.reduce((s, x, i) => s + f(x, i), 0), num = n => Math.rou
 const cash = (n, d = 0) => (Math.round(n * 10 ** d) < 0 ? '−' : '') + REPORT.money + Math.abs(n).toLocaleString('en', { minimumFractionDigits: d, maximumFractionDigits: d });
 /* Two digits are enough for a guess: 1,834 becomes 1,800. */
 const rough = n => { if (Math.abs(n) < 10) return Math.round(n); const p = 10 ** (Math.floor(Math.log10(Math.abs(n))) - 1); return Math.round(n / p) * p };
+/* A date is kept as 2027-01-01 and shown written out, so that nobody takes the day for the month. */
+const day = d => /^\d{4}-\d\d-\d\d$/.test(d) ? new Date(d + 'T12:00:00').toLocaleDateString(REPORT.paper == 'a4' ? 'en-GB' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : d;
 const price = o => cash(o.price, o.price % 1 ? 2 : 0), costs = (o, use = 1) => sum(o.costs, c => c.v * (c.use ? use : 1)), left = (o, use) => o.price - costs(o, use);
 const mean = (f, mix = GUESS.mix) => sum(OFFERS, (o, i) => f(o) * mix[i]);
 
@@ -32,19 +34,19 @@ const main = OFFERS.find(o => o.main) || OFFERS[0], runs = CASES.map(c => ({ ...
 const mine = keeps - (PARTNER && PARTNER.chosen == 'share' ? PARTNER.share * pays : 0);
 const low = Math.min(...OFFERS.map(o => o.price)), high = Math.max(...OFFERS.map(o => o.price));
 const X = {
-  name: REPORT.name, title: REPORT.title, about: REPORT.about, date: REPORT.date, state: REPORT.state, secret: REPORT.secret,
+  name: REPORT.name, title: REPORT.title, about: REPORT.about, date: day(REPORT.date), state: REPORT.state, secret: REPORT.secret,
   prices: cash(low) + (high > low ? '–' + num(high) : ''), main: main.n, mainPrice: price(main), mainLeft: cash(left(main), 2), average: cash(pays), keeps: cash(keeps),
   fixed: cash(GUESS.fixed), mine: cash(mine), even: mine > 0 ? num(Math.ceil(GUESS.fixed / mine)) : 'No number of', win: cash(rough(Math.max(0, mine * GUESS.back))),
   endCustomers: 'about ' + num(rough(mid.y[11].c)), endSales: cash(rough(mid.y[11].sales)), yearSales: cash(rough(total(mid.y, 'sales'))), yearOurs: cash(rough(total(mid.y, 'ours'))),
   yearNew: num(news), yearTries: num(rough(news / GUESS.pays)), monthVisits: num(rough(news / 12 / GUESS.pays / GUESS.tries)),
   share: PARTNER ? pct(PARTNER.share) : 'nothing', shareMonths: PARTNER ? PARTNER.months : 0,
 };
-document.title = REPORT.name + ': ' + REPORT.title;
+document.title = REPORT.name + ' | ' + REPORT.title;
 
 /* Page numbers. <span data-page="prices"></span> becomes the number of the page with that id. An element with data-if="prices" stays only if there is such a page. */
 const pages = all('.page');
 all('[data-if]').forEach(e => { if (!pages.some(p => p.id == e.dataset.if)) e.remove() });
-pages.forEach((p, i) => { if (!p.matches('.cover')) p.insertAdjacentHTML('beforeend', `<div class="foot"><span>${REPORT.name}: ${REPORT.title}, ${REPORT.state}</span><span>${i + 1}</span></div>`) });
+pages.forEach((p, i) => { if (!p.matches('.cover')) p.insertAdjacentHTML('beforeend', `<div class="foot"><span>${REPORT.name} | ${REPORT.title} | ${REPORT.state}</span><span>Page ${i + 1} of ${pages.length}</span></div>`) });
 all('[data-page]').forEach(e => e.textContent = pages.findIndex(p => p.id == e.dataset.page) + 1 || 'undefined');
 if (REPORT.paper == 'a4') document.head.insertAdjacentHTML('beforeend', '<style>:root{--w:210mm;--h:297mm}@page{size:210mm 297mm}</style>');
 
@@ -92,9 +94,9 @@ function lines(el, sets, H = 176) {
 { const n = news / 12, f = [['Hear of it', n / GUESS.pays / GUESS.tries, 'each month'], ['Try it or ask', n / GUESS.pays, pct(GUESS.tries) + ' of those'], ['Buy', n, pct(GUESS.pays) + ' of those']]; put('#funnel', `<div class="three">${f.map(([a, b, c]) => `<div class="tile"><b>${num(rough(b))}</b><span>${a}, ${c}</span></div>`).join('')}</div>`) }
 
 /* The list of sources, and how the search was done. */
-{ const s = RESEARCH.searches, n = s.filter(q => q.side == 'against').length, two = RESEARCH.second;
-  put('#sources', SOURCES.map(q => `<li>${q.what}: ${q.where ? q.where.replace(/^https?:\/\/(www\.)?/, '') : q.file}, ${q.read}</li>`).join(''));
-  put('#research', (RESEARCH.skipped ? `<b>Not researched:</b> ${RESEARCH.skipped} ` : `${s.length} searches, ${n} of them for signs against the idea. `) + (two.by ? `Checked a second time by ${two.fresh ? 'somebody who did not write it' : 'the one who wrote it'} (${two.by}), ${two.date}: ${two.checked} claims, ${two.wrong} corrected.` : 'Nobody has checked it a second time yet.')) }
+{ const s = RESEARCH.searches, n = s.filter(q => q.side == 'against').length, two = RESEARCH.second, one = new Set(SOURCES.map(q => q.read)).size == 1; // one day for all of them: said once, below the list
+  put('#sources', SOURCES.map(q => `<li>${q.what}. ${q.where ? q.where.replace(/^https?:\/\/(www\.)?/, '') : 'Internal document'}${one ? '' : '. Accessed ' + day(q.read)}</li>`).join(''));
+  put('#research', (one ? `All sources accessed ${day(SOURCES[0].read)}. ` : '') + (RESEARCH.skipped ? `<b>Not researched:</b> ${RESEARCH.skipped} ` : `${s.length} searches, ${n} of them for signs against the idea. `) + (two.by ? `Checked a second time by ${two.fresh ? 'somebody who did not write it' : 'the one who wrote it'} (${two.by}), ${day(two.date)}: ${two.checked} claims, ${two.wrong} corrected.` : 'Nobody has checked it a second time yet.')) }
 
 /* A stress test adds its own tables and values: stress.js. */
 if (typeof stress == 'function') Object.assign(X, stress());
@@ -138,6 +140,7 @@ if (location.hash == '#check') document.fonts.ready.then(() => {
   /* Amounts beside a source, to compare with the words of that source. */
   const amounts = /(?:[A-Z]{0,3}[$€£]|CHF |USD |EUR )\s?\d[\d.,]*(?<![.,])/g;
   out.beside = all('.page [data-s]').map(e => { const c = e.cloneNode(true); c.querySelectorAll('[data-x]').forEach(x => x.remove()); return { ids: e.dataset.s.split(/[ ,]+/), amounts: c.textContent.match(amounts) || [] } }).filter(q => q.amounts.length);
+  out.title = REPORT.title; out.date = REPORT.date; out.file = [REPORT.name, REPORT.title, REPORT.date].join(' ').replace(/[^\p{L}\p{N}]+/gu, '-');
   out.text = document.title + '\n' + pages.map(p => p.innerText).join('\n');
   document.body.innerHTML = '<pre id="checked"></pre>'; $('#checked').textContent = 'CHECKED' + btoa(unescape(encodeURIComponent(JSON.stringify(out)))) + 'END';
 });

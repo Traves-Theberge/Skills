@@ -1,13 +1,13 @@
 ---
 type: Guide
-title: Research
+title: Research Standards
 description: How to find out what is true instead of what the owner hopes, and how to prove each number.
 status: draft
 ---
 
 **The owner's hope is not a finding, and neither is yours.** Everything here goes into `research.js`. `check` refuses a report whose facts have no source, or whose search looked at one side only.
 
-# Order
+# Procedure
 
 1. **Questions first.** Before any search, write three to six questions into `questions`, each with the finding that would speak **against** the idea. Don't change them afterwards.
 2. **Own facts**: bills, tests, prices, decisions, what is really finished. An owner's note is a claim, not a proof: “customers love it” becomes “who, how many, did they pay?”
@@ -17,7 +17,7 @@ status: draft
    The tool proves that the words are there, not that you understood them. **For each price ask: for how much, for how long, in which currency, with tax?** `check` names the amounts that differ from their source.
 6. **Second look**, below.
 
-# Neutral searches
+# Neutral Searches
 
 | Pulls to one side | Neutral, and the other side |
 |---|---|
@@ -31,7 +31,7 @@ Words for the other side: cancelled, closed, not worth it, refund, too expensive
 - A maker's page proves its price, not that it is good. A study paid by a seller says so in the report.
 - Stop when two more searches change nothing. Not when you like the answer.
 
-# How sure
+# How Sure
 
 | Word | Needs |
 |---|---|
@@ -50,7 +50,7 @@ Write the source in brackets: `'Fair. By quote [rent]'`. In a page: `data-s="ren
 - `check` names the guesses that carry the profit, and those that are hopeful. Each goes into the report, or gets a source.
 - What does the worst customer cost? The one who uses everything, whose orders fail, who never pays?
 
-# Second look
+# Second Look
 
 Whoever wrote the report likes it. So the claims are checked by somebody who doesn't:
 

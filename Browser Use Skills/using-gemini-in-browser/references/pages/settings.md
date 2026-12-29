@@ -1,6 +1,6 @@
 ---
 type: Page Guide
-title: Settings
+title: Account Settings
 description: Every entry of Settings & help.
 resource: https://gemini.google.com/app
 status: draft
@@ -16,7 +16,7 @@ sources:
 
 Bottom left: **Settings & help**. Most entries are pages with their own address: go there with `tab goto NAME`.
 
-# The menu
+# The Menu
 
 | Group | Entry | Opens |
 |---|---|---|
@@ -38,7 +38,7 @@ Bottom left: **Settings & help**. Most entries are pages with their own address:
 | | Location ▸ | About this location, Update location |
 | | Gemini History | Google's page of all past chats |
 
-# What each page has
+# What Each Page Has
 
 | Page | Control | Does | Set it when |
 |---|---|---|---|
@@ -64,11 +64,11 @@ Bottom left: **Settings & help**. Most entries are pages with their own address:
 | | Import chats: Add | A .zip or .json, up to 5 GB | |
 | `links` | Copy public link, Delete public link, Delete all links | Every chat that anyone can read | Ending a share |
 
-# Keyboard shortcuts
+# Keyboard Shortcuts
 
 New chat Ctrl+Shift+O · Open Agent Ctrl+Shift+X · Search chats Ctrl+Shift+K · Sidebar Ctrl+\ · Go to prompt box Shift+Esc · Dictation Ctrl+Shift+D · Switch model Ctrl+Shift+M · Chat or Task Ctrl+. · This list Ctrl+/ · Send Enter · New line Shift+Enter · Stop Esc
 
-# Order
+# Procedure
 
 1. `tab goto NAME`, and read what it is set to now.
 2. Change only what was asked for: `ui switch`, `menu choose` or `ui press`.

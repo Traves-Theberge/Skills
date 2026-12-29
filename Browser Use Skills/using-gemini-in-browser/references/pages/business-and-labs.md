@@ -1,6 +1,6 @@
 ---
 type: Page Guide
-title: Business and Labs
+title: Business Tools and Labs
 description: Ready-made starts for a small business, and Google's experiments.
 resource: https://gemini.google.com/business
 status: draft

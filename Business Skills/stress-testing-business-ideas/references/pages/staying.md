@@ -1,11 +1,11 @@
 ---
 type: Page Guide
-title: Staying
+title: Customer Retention
 description: Who stays, who leaves, when and why.
 status: draft
 ---
 
-# Order
+# Procedure
 
 1. `first` and `leave` for each group. Own customers first, then a survey for the same kind and price, then a guess.
 2. The chart and the table fill themselves: of 100 who begin, how many are left.
@@ -19,7 +19,7 @@ status: draft
 
 4. The group that stays longest and the one that leaves first: what makes the difference?
 
-# Check
+# Verification
 
 - A payment that failed is a leaver too, and the cheapest one to win back.
 - Leaving is easy. What keeps people is use, never a hard way out.

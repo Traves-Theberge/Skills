@@ -1,11 +1,11 @@
 ---
 type: Page Guide
-title: Offer
+title: Products and Services
 description: What is sold, and what the customer does.
 status: draft
 ---
 
-# Order
+# Procedure
 
 1. What the customer does today, and what is different with it.
 2. One small scene in the dark box: a talk, an order, a day. Below it: “An invented example”.
@@ -13,7 +13,7 @@ status: draft
 4. What they get: results, not features. How they leave belongs here.
 5. The one thing that is hard to copy, with its proof.
 
-# Check
+# Verification
 
 - If it isn't finished, the lead says so and points to [steps](steps.md).
 - Every step is one that the customer really has to do, with sign-ups and waiting.

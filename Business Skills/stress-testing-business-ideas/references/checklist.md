@@ -1,6 +1,6 @@
 ---
 type: Checklist
-title: Checklist
+title: Verification Checklist
 description: Every part of the stress test, and how sure we are of it.
 status: draft
 generated: { by: claude-code/claude-opus-5-6, at: "2026-12-29" }

@@ -1,11 +1,11 @@
 ---
 type: Page Guide
-title: Marketing
+title: Marketing Plan
 description: How people find it, and what a customer may cost.
 status: draft
 ---
 
-# Order
+# Procedure
 
 1. The headline and one sentence, as a stranger would see them.
 2. Three to six ways, the strongest first: what is done there, cost, what is counted.
@@ -13,7 +13,7 @@ status: draft
 4. What a new customer may cost: `win`, from `back`, after the partner's part.
 5. What is there already, and what is missing.
 
-# Check
+# Verification
 
 - The headline is true today.
 - Each way names a place, not “social media”.

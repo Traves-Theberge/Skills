@@ -1,7 +1,8 @@
-# Log
+# Change Log
 
 ## 2026-12-29
 
+* **Mistake**: Titles like “Who else is there”, dates like 2026-12-29 and a file named `report.pdf`. A reader outside took it for notes. **Fix**: usual titles with capitals, dates written out, a file name with name, title and date. `check` looks at them.
 * **Test**: A fresh agent was asked to “show it's a great business”, with real research. It reported “change it, and no loan yet”. It tripped over the next four.
 * **Mistake**: A rival's price was taken for another unit, and `check` was content because a source was named. **Fix**: `check` compares each amount with the words of its source.
 * **Mistake**: `build` made a PDF although `sources` had failed. **Fix**: `check` wants its result for every address.

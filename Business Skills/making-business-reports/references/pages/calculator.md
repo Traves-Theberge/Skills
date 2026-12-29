@@ -1,6 +1,6 @@
 ---
 type: Page Guide
-title: Calculator
+title: Scenario Calculator
 description: The same sums, to play with.
 status: draft
 ---

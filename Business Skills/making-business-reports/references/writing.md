@@ -1,6 +1,6 @@
 ---
 type: Guide
-title: Writing
+title: Writing Standards
 description: Plain words and honest claims.
 status: draft
 ---
@@ -12,6 +12,12 @@ status: draft
 - Explain a word that you need, once, where it first stands.
 - One idea for each row of a table. Bold is for what a hurried reader must see: one or two places on a page.
 - Say “we” for the business and “you” for the reader, if the reader works with it.
+
+# Titles and Dates
+
+- Titles of the report and its pages are the usual ones, with capitals: Executive Summary, Competitive Analysis, SWOT Analysis. The templates have them: keep them. The plain words come right below.
+- Dates are written out: January 31, 2027. Never 2027-01-31 or 1/2/27 on a page: some readers take the day for the month. `check` refuses them.
+- Only one date format in a report, and one name for the business.
 
 # Claims
 
@@ -29,6 +35,6 @@ status: draft
 - Pay for a partner is a proposal, never an offer.
 - Every step has a point where you stop.
 
-# After writing
+# After Writing
 
 Read only the bold words, then only the first sentences. Both must tell the same story as the whole.

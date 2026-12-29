@@ -1,6 +1,6 @@
 ---
 type: Page Guide
-title: Videos
+title: Video Generation
 description: Short clips from text, pictures or a video.
 resource: https://gemini.google.com/app
 status: draft
@@ -25,7 +25,7 @@ sources:
 
 Sidebar ▸ More navigation options ▸ Videos also leads here.
 
-# A finished video
+# A Finished Video
 
 | Control | Entries |
 |---|---|
@@ -35,7 +35,7 @@ Sidebar ▸ More navigation options ▸ Videos also leads here.
 
 **There are no drawing or selection tools for videos.** To change one, send a follow-up prompt that names the moment and the change. To change one object exactly, change a picture first ([Images](images.md), Select), and make the video from it.
 
-# Order
+# Procedure
 
 1. `compose tool "Create videos"`.
 2. Attach the first picture or the video.
@@ -44,7 +44,7 @@ Sidebar ▸ More navigation options ▸ Videos also leads here.
 5. Wait: `result wait` again and again. A test took 8 minutes.
 6. `result download`. Check the length: a test asked for 4 seconds and got 10, at 1280 x 720. Cut it afterwards if the length matters.
 
-# Change a finished video
+# Change a Finished Video
 
 1. In the same chat: `compose prompt`, with the change and what must stay: "The red moon behind the owl slowly turns ice blue. Keep the owl and its movement the same."
 2. Send once, `result wait`. It took under 15 minutes, and uses the limit like a new video.

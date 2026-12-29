@@ -1,6 +1,6 @@
 ---
 type: Tool Interface
-title: Tool interface
+title: Command Reference
 description: The commands, the number model and the parts of a page.
 status: draft
 ---
@@ -17,13 +17,15 @@ status: draft
 | `drop DIR PAGE [--written]` | Takes a page out. `--written` also when somebody wrote on it | It is gone | yes |
 | `check DIR` | Measures every page | No `[[..]]` left, no empty value, no missing picture, nothing from the internet, not too full or too wide. Every amount has a source. Facts and comparisons name one, a strength in a SWOT names two, and the search looked at both sides. Everything is counted a second time by `recount.py` | yes |
 | `sources DIR` | Opens each address of `research.js` | The words of `says` stand there. `check` wants this for every address. What the tool can't read (a picture, a PDF, a page that refuses) needs `byHand` | yes |
-| `build DIR` | `check`, then `report.pdf` | The PDF has as many pages as the report | yes |
+| `build DIR` | `check`, then the PDF. Its name is Name-Title-Date.pdf, from `REPORT` | The PDF has as many pages as the report | yes |
 | `look DIR [N...\|calc]` | A picture of each page or of the calculator, in a temporary folder | Every picture is there | yes |
 | `scan DIR WORD...` | Looks for private words in the text | None is there. Give it names, addresses, secret figures | yes |
 
+It refuses a title without capitals and a date that isn't written out, such as 2027-01-31 or 1/2/27 on a page.
+
 `check` also prints `LOOK`: guesses that carry the profit, hopeful guesses, old sources, viability tests that don't hold. They don't stop the report, but the report has to say them.
 
-# Files of a report
+# Files of a Report
 
 | File | Holds | Change it |
 |---|---|---|
@@ -32,9 +34,9 @@ status: draft
 | `report.html` | The pages | Always |
 | `report.css` | The look | The first block, for the brand |
 | `report.js` | Sums, tables, charts, calculator | Rarely |
-| `report.pdf` | The result. Send only this one: the others show every cost | By `build` |
+| `Name-Title-Date.pdf` | The result. Send only this one: the others show every cost | By `build` |
 
-# Values for the text
+# Values for the Text
 
 Write `<span data-x="NAME"></span>`.
 
@@ -56,11 +58,11 @@ Anything else goes in `SAY` in `numbers.js`, as a function: `SAY = { half: () =>
 
 `<span data-page="rivals"></span>` is the number of that page. `data-if="rivals"` keeps an element only if that page exists.
 
-# Tables and charts
+# Tables and Charts
 
 These fill themselves where the id stands: `offers`, `split`, `cases`, `lines`, `assumed`, `deals`, `funnel`, `sources`, `research`, and `inputs`, `out`, `calcline` in the calculator. Each one once in a report.
 
-# Other businesses
+# Other Businesses
 
 - **Bought once** (a product, a job): `leave: 1` and `back: 1`. “Customers” is then the buyers of a month: say so on the page.
 - **Seasons**: new customers by month in `CASES`, for example `m => [0,9,4,2,1,1,1,0,0,0,0,1][m-1]`. Months when many leave: `season` in `GUESS`.

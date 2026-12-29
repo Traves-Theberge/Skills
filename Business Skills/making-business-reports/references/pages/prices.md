@@ -1,13 +1,13 @@
 ---
 type: Page Guide
-title: Prices
+title: Pricing and Unit Economics
 description: Offers, costs, what is left.
 status: draft
 ---
 
 The table and the bar come from `OFFERS`. Write only the words around them.
 
-# Order
+# Procedure
 
 1. `OFFERS`: price, every cost of one customer in a month in whole cents, and the facts that a buyer compares.
 2. Work out one offer by hand and compare it with “Left for us”.
@@ -15,11 +15,11 @@ The table and the bar come from `OFFERS`. Write only the words around them.
 4. Rules: how long it binds, up and down, failures, lowest price, old customers when prices rise, trials.
 5. What can be given away, and its full cost.
 
-# Costs that are forgotten
+# Costs That Are Forgotten
 
 Card fees (a part and a fixed amount), sales tax service, refunds, help for customers, delivery, failed orders, the customer who uses everything, and your own hours.
 
-# Check
+# Verification
 
 - Costs are for full use. Less use is a bonus, not the plan.
 - An extra or a small offer isn't cheaper for each unit than the main one, or the page says why.

@@ -1,15 +1,15 @@
 ---
 okf_version: "0.3"
-title: Operating gemini.google.com
+title: Gemini Website Operations Guide
 description: Every page, menu, submenu and tool of the Gemini website, and how an agent uses them. Use it to choose a page and to follow its steps.
 ---
 
-# Start here
+# Start Here
 
-* [Intents](intents.md) - Which page and tool a request needs, and how risky it is.
-* [Tool interface](tools.md) - The commands, by page.
-* [Checklist](checklist.md) - Every control, and whether it was seen, documented or proven.
-* [Log](log.md) - Mistakes, their fixes, and changes.
+* [Request Classification](intents.md) - Which page and tool a request needs, and how risky it is.
+* [Command Reference](tools.md) - The commands, by page.
+* [Verification Checklist](checklist.md) - Every control, and whether it was seen, documented or proven.
+* [Change Log](log.md) - Mistakes, their fixes, and changes.
 
 # Pages
 

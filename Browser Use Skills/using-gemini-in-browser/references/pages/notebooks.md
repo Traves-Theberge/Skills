@@ -1,6 +1,6 @@
 ---
 type: Page Guide
-title: Notebooks
+title: Notebook Management
 description: Sources and chats that stay together.
 resource: https://gemini.google.com/notebooks/create
 status: draft
@@ -22,7 +22,7 @@ sources:
 | Upload & tools ▸ | The input menu under another name: Create **image** and Create **video**, without the s, and More tools ▸ Guided learning |
 | Notebook settings ▸ | Notebook settings (instructions), Pin, Rename, Delete |
 
-# Order
+# Procedure
 
 1. Look in the list first. Use a notebook that exists if the owner names it.
 2. `ui press "New notebook"`, `ui fill "Name of the notebook" FILE`, `ui press "Create notebook"`. Keep the address.

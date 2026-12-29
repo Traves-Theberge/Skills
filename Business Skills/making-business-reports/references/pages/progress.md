@@ -1,6 +1,6 @@
 ---
 type: Page Guide
-title: Progress
+title: Progress to Date
 description: Planned against real, for a status report.
 status: draft
 ---
@@ -11,7 +11,7 @@ status: draft
 
 Three to six things that are counted, each with last time, now, planned and why. Then done, not done, and what surprised you.
 
-# Check
+# Verification
 
 - Numbers come from the books or the shop's own report, with the date. Never from memory.
 - A miss stands beside a hit, in the same size.

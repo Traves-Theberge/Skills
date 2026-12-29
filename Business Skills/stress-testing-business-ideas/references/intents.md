@@ -1,6 +1,6 @@
 ---
 type: Router
-title: Intents
+title: Request Classification
 description: Which pages a question needs.
 status: draft
 ---
@@ -18,7 +18,7 @@ The tool is `../making-business-reports/scripts/report.py`. Take the first row t
 
 `add` brings `GROUPS`, `START` and `PRESSURE` into `numbers.js` when a page needs them.
 
-# Ask only this
+# Ask Only This
 
 If the project doesn't tell, all at once: how much money and how many hours are there to begin with? Who has paid so far? Everything else is researched or guessed, and marked.
 

@@ -1,6 +1,6 @@
 ---
 type: Page Guide
-title: Music
+title: Music Generation
 description: Songs and sound tracks.
 resource: https://gemini.google.com/app
 status: draft
@@ -24,7 +24,7 @@ sources:
 | On the track | Play, Mute, Download music ▸ Video (audio with cover art), Audio only (MP3) · Share music (**public link**) |
 | Show more options ▸ | Branch in new chat, Listen, Report legal issue, See response details. No download here |
 
-# Order
+# Procedure
 
 1. `compose tool "Create music"`, then the model for a full track.
 2. Length, vocals, genre.

@@ -7,7 +7,7 @@ add    DIR PAGE [AFTER]      puts one more page in, after the page AFTER, or at 
 drop   DIR PAGE              takes a page out
 check  DIR                   pages: unfinished, empty, broken, too full. Research: sources, both sides. Numbers: counted a second time
 sources DIR                  opens every address in research.js and looks for the words that it should say. Reads public pages, sends nothing of yours
-build  DIR                   checks, then writes DIR/report.pdf and counts its pages
+build  DIR                   checks, then writes DIR/Name-Title-Date.pdf and counts its pages
 look   DIR [N...|calc]       a picture of each page, or of pages N, or of the calculator, to look at. Prints the paths
 scan   DIR WORD...           is any of these words in the text? Run it before a report leaves the house
 
@@ -29,6 +29,7 @@ KINDS = {"plan": ["cover", "summary", "offer", "buyers", "rivals", "prices", "ye
          "prices": ["cover", "summary", "rivals", "prices", "year", "decisions"], "money": ["cover", "summary", "prices", "year", "risks", "decisions"], "status": ["cover", "progress", "year", "steps", "risks", "decisions"], "one": ["summary"],
          "stress": ["cover", "verdict", "market", "audience", "rivals", "prices", "year", "viability", "staying", "pressure", "swot", "proof", "decisions"]}
 MARKET = {"buyers", "rivals", "market", "audience", "staying"}  # pages that say something about other people: they need research
+TITLES = {"plan": "Business Plan", "partner": "Partnership Proposal", "market": "Market Analysis", "prices": "Pricing Review", "money": "Financial Overview", "status": "Status Report", "one": "Executive Summary", "stress": "Business Viability Assessment"}
 CALC = {"plan", "partner", "prices", "money", "status", "stress"}
 
 
@@ -73,6 +74,7 @@ def new(folder, kind):
     if d.exists() and any(d.iterdir()): stop(f"{d} is empty. Choose a new folder")
     d.mkdir(parents=True, exist_ok=True); shutil.copytree(HERE / "assets", d / "assets")
     for n in ("numbers.js", "research.js", "report.js", "report.css"): shutil.copy(HERE / n, d / n)
+    n = d / "numbers.js"; n.write_text(n.read_text("utf-8").replace("title: 'Business Plan'", f"title: '{TITLES[kind]}'"), "utf-8", newline="\n")
     body = "\n".join(part(p) for p in KINDS[kind]) + ("\n" + part("calculator") if kind in CALC else "")
     (d / "report.html").write_text(stress(d, f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Report</title><link rel="stylesheet" href="report.css"></head><body>\n\n{body}\n<script src="numbers.js"></script><script src="research.js"></script><script src="report.js"></script></body></html>\n'), "utf-8", newline="\n")
     return ok(True, f"{kind}: {', '.join(KINDS[kind])}. In {d}. Start with numbers.js")
@@ -115,10 +117,21 @@ def check(folder):
     if r["middle"] != 1: good = ok(False, "exactly one case has `middle: true`")
     typed = [f"page {p['n']}: {', '.join(p['typed'])}" for p in r["pages"] if p["typed"]]
     if typed: good = ok(False, "every amount has a source. Put data-s=\"id\" on it or its row, or move it to numbers.js. Without: " + "; ".join(typed))
-    good &= research(f, r) & compared(r) & numbers(r)
+    good &= formal(r) & research(f, r) & compared(r) & numbers(r)
     weak = [f"{t['n']} ({t['mark']})" for t in r.get("tests") or [] if t["mark"] != "Holds"]
     if weak: print("LOOK tests that don't hold. The verdict has to name them: " + "; ".join(weak))
     return good
+
+
+def formal(r):
+    """Title and dates as in any business paper."""
+    bad = []; small = [w for w in re.findall(r"[^\W\d_]+", r["title"]) if len(w) > 3 and w[0].islower()]
+    if not r["title"].strip() or small: bad.append("`title` has capitals, such as Business Plan" + (f" (not: {', '.join(small)})" if small else ""))
+    try: datetime.date.fromisoformat(r["date"])
+    except ValueError: bad.append(f"`date` is a real day as 2027-01-31 (it is {r['date']})")
+    raw = re.findall(r"(?<![\w/.-])(?:\d{4}-\d\d-\d\d|\d{1,2}/\d{1,2}/\d{2,4})(?![\w/-])", r["text"])
+    if raw: bad.append("dates on the pages are written out, such as January 31, 2027. Not: " + ", ".join(dict.fromkeys(raw)))
+    return ok(not bad, "title and dates" + (": " + "; ".join(bad) if bad else ""))
 
 
 def key(s): return f"{s.get('where')}|{s.get('says')}"
@@ -231,9 +244,9 @@ def sources(folder):
 
 
 def build(folder):
-    f = report(folder); pdf = f.with_name("report.pdf")
+    f = report(folder)
     if not check(folder): stop("the report is ready for a PDF. The lines above say what is missing")
-    n = len(measure(f)["pages"]); tmp = Path(tempfile.mkdtemp(prefix="report-pdf-")) / "report.pdf"
+    r = measure(f); n = len(r["pages"]); pdf = f.with_name(r["file"] + ".pdf"); tmp = Path(tempfile.mkdtemp(prefix="report-pdf-")) / "report.pdf"
     try:
         chrome("--no-pdf-header-footer", f"--print-to-pdf={tmp}", f.as_uri())
         got = len(re.findall(rb"/Type\s*/Page\b(?!s)", tmp.read_bytes())) if tmp.is_file() else 0

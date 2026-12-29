@@ -1,6 +1,6 @@
 ---
 type: Guide
-title: Look
+title: Design Standards
 description: Colours, font, pictures and room on the page.
 status: draft
 ---

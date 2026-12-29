@@ -1,11 +1,11 @@
 ---
 type: Page Guide
-title: SWOT
+title: SWOT Analysis
 description: Strengths, weaknesses, opportunities, threats, and what follows.
 status: draft
 ---
 
-# Order
+# Procedure
 
 1. **Write it after** market, staying and pressure. It gathers them, it doesn't replace them.
 2. Two to four in each box, the heaviest first. **Each line names its sources** in `data-s`, and `check` refuses one without:
@@ -20,7 +20,7 @@ status: draft
 3. Sort by one question: could we change it ourselves? Yes: strength or weakness. No: opportunity or threat.
 4. “So what?”: four sentences, each with something that is done. Without them a SWOT is only a list.
 
-# Check
+# Verification
 
 - Compare like with like: the same unit, period, currency and kind of offer. If that isn't possible, the line says so.
 - The rivals in the SWOT are those of the page [rivals](../../../making-business-reports/references/pages/rivals.md), not a weaker one picked to win.

@@ -4,9 +4,9 @@ Skills for AI agents. Each one is a folder with a `SKILL.md`, and its `reference
 
 | Folder | Skills |
 |---|---|
-| [Browser Use Skills](Browser%20Use%20Skills/) | [using-gemini-in-browser](Browser%20Use%20Skills/using-gemini-in-browser/SKILL.md): everything on gemini.google.com, in the owner's own Chrome |
-| [Business Skills](Business%20Skills/) | [making-business-reports](Business%20Skills/making-business-reports/SKILL.md): business plans, price, market and status reports as a PDF. Every fact needs a source, and every number is counted twice |
-| | [stress-testing-business-ideas](Business%20Skills/stress-testing-business-ideas/SKILL.md): is it viable, who buys, who stays, who leaves, what breaks it, and a SWOT. Needs the skill above |
+| [Browser Use Skills](Browser%20Use%20Skills/) | [using-gemini-in-browser](Browser%20Use%20Skills/using-gemini-in-browser/SKILL.md): **Gemini Browser Operations.** Everything on gemini.google.com, in the owner's own Chrome |
+| [Business Skills](Business%20Skills/) | [making-business-reports](Business%20Skills/making-business-reports/SKILL.md): **Business Report Production.** Business plans, price, market and status reports as a PDF. Every fact needs a source, and every number is counted twice |
+| | [stress-testing-business-ideas](Business%20Skills/stress-testing-business-ideas/SKILL.md): **Business Viability Testing.** Is it viable, who buys, who stays, who leaves, what breaks it, and a SWOT. Needs the skill above |
 
 ## Install
 
@@ -18,7 +18,7 @@ On macOS or Linux: `ln -s "$PWD"/*Skills/*/ ~/.claude/skills/`
 
 The business reports need Python 3.9 and Chrome or Edge.
 
-## Setup for browser use
+## Setup for Browser Use
 
 The agent works inside the pages of your own Chrome, in background tabs. You need Chrome 144 or newer.
 

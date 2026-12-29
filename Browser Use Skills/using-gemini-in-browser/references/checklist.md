@@ -1,6 +1,6 @@
 ---
 type: Checklist
-title: Checklist
+title: Verification Checklist
 description: Every page, menu, submenu and control of gemini.google.com, and how sure we are of it.
 status: draft
 generated: { by: claude-code/claude-opus-5-6, at: "2026-12-28" }
@@ -62,7 +62,7 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 - [x] `USED` A video made from a picture, and changed by a follow-up prompt
 - [ ] `OPEN` The video viewer in Library
 
-# 5. Music, Canvas, Deep research
+# 5. Music, Canvas, Deep Research
 
 - [x] `SEEN` Music: templates, Length ▸, Vocals ▸, Genre ▸
 - [x] `SEEN` Deep research: its box
@@ -95,7 +95,7 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 - [ ] `HELP` Permission question, View live, Take over task
 - [ ] `OPEN` A message's More options ▸
 
-# 10. Settings & help
+# 10. Settings & Help
 
 - [x] `SEEN` All 18 entries, with Theme ▸, Media watermark ▸, Help ▸, Location ▸
 - [x] `SEEN` The pages Usage limits, Personal Intelligence, Instructions, Avatar, Task settings, Browser, Developer Mode, Import memory, Your public links, and the keyboard shortcuts
@@ -104,7 +104,7 @@ An entry with ▸ opens another menu. It counts as seen only when **every level 
 - [ ] `OPEN` Memory summary: its button was off in this account
 - [x] `USED` A setting changed and changed back: Theme
 
-# 11. The way of working
+# 11. The Way of Working
 
 - [x] `USED` It connects after one Allow, and stays connected
 - [x] `USED` Submenus, upload, download and a brush, without the owner's mouse

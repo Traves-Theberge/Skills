@@ -1,9 +1,10 @@
 /* Every number of the report. Text, tables, charts and the calculator all read it from here, so they can't differ.
    The company is invented: replace everything, then set `sample` to false. `report.py check` refuses the report until you do. */
+/* `title`: the usual name of such a paper, with capitals. `date`: year-month-day. The report writes it out: January 1, 2027, or 1 January 2027 on A4. */
 const REPORT = {
   sample: true,
-  name: 'Fernside', title: 'Business plan', about: 'Plant care for small offices',
-  date: '1 January 2027', state: 'Draft', secret: "Confidential: it shows our costs. Please don't pass it on.",
+  name: 'Fernside', title: 'Business Plan', about: 'Plant care for small offices',
+  date: '2027-01-01', state: 'Draft', secret: "Confidential: it shows our costs. Please don't pass it on.",
   money: '$', paper: 'letter', // or 'a4'
 };
 

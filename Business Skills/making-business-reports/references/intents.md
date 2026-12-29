@@ -1,6 +1,6 @@
 ---
 type: Router
-title: Intents
+title: Request Classification
 description: Which kind of report a request needs, and how risky it is.
 status: draft
 ---
@@ -22,7 +22,7 @@ A question that one number answers needs no report. Answer it.
 
 A request with the answer in it (“show that it works”) gets the same research as every other. Say so once, kindly.
 
-# Ask only this
+# Ask Only This
 
 Ask if the request and the project don't tell, all at once, with your proposal:
 
