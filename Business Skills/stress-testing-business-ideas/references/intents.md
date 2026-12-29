@@ -9,9 +9,9 @@ The tool is `../making-business-reports/scripts/report.py`. Take the first row t
 
 | The owner asks | Do | Not this when |
 |---|---|---|
-| “Is this a good idea?”, “stress test it”, “is it viable?” | `new DIR stress`: 11 pages | They need an answer today: verdict, viability and pressure only |
+| “Is this a good idea?”, “stress test it”, “is it viable?” | `new DIR stress`: 13 pages | They need an answer today: verdict, viability and pressure only |
 | “How many would stay, who would leave?” | `new DIR one`, `drop` the summary, `add` verdict, staying | They have real customers: count those, and mark them Known |
-| “Who would buy it?”, “do market research” | `new DIR stress`, `drop` viability, staying, pressure | They only want to know the rivals: `making-business-reports`, kind `market` |
+| “Who would buy it?”, “do market research” | `new DIR stress`, `drop` prices, year, viability, staying, pressure | They only want to know the rivals: `making-business-reports`, kind `market` |
 | “Make a SWOT” | `add DIR swot` to their report, or `new DIR one`, `drop` the summary, `add` swot, decisions | |
 | “What could kill this plan?” | `add DIR pressure` and `add DIR proof` to the plan. Its numbers stay | |
 | “Which of two ideas?” | Two folders, the same limits, then one table of the results in the answer | |

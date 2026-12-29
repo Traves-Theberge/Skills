@@ -15,8 +15,8 @@ status: draft
 | `pages` | All pages, and the pages of each kind | | yes |
 | `add DIR PAGE [AFTER]` | One more page, at its usual place or after AFTER | It wasn't there | yes |
 | `drop DIR PAGE [--written]` | Takes a page out. `--written` also when somebody wrote on it | It is gone | yes |
-| `check DIR` | Measures every page | No `[[..]]` left, no empty value, no missing picture, nothing from the internet, not too full or too wide. Every amount has a source. Facts name one, and the search looked at both sides. Everything is counted a second time by `recount.py` | yes |
-| `sources DIR` | Opens each address of `research.js` | The words of `says` stand there. A page that refuses programs is only named | yes |
+| `check DIR` | Measures every page | No `[[..]]` left, no empty value, no missing picture, nothing from the internet, not too full or too wide. Every amount has a source. Facts and comparisons name one, a strength in a SWOT names two, and the search looked at both sides. Everything is counted a second time by `recount.py` | yes |
+| `sources DIR` | Opens each address of `research.js` | The words of `says` stand there. `check` wants this for every address. What the tool can't read (a picture, a PDF, a page that refuses) needs `byHand` | yes |
 | `build DIR` | `check`, then `report.pdf` | The PDF has as many pages as the report | yes |
 | `look DIR [N...\|calc]` | A picture of each page or of the calculator, in a temporary folder | Every picture is there | yes |
 | `scan DIR WORD...` | Looks for private words in the text | None is there. Give it names, addresses, secret figures | yes |
@@ -63,6 +63,7 @@ These fill themselves where the id stands: `offers`, `split`, `cases`, `lines`, 
 # Other businesses
 
 - **Bought once** (a product, a job): `leave: 1` and `back: 1`. “Customers” is then the buyers of a month: say so on the page.
+- **Seasons**: new customers by month in `CASES`, for example `m => [0,9,4,2,1,1,1,0,0,0,0,1][m-1]`. Months when many leave: `season` in `GUESS`.
 - **Hours**: an offer is a typical job, with the hours as a cost.
 - **Something extra beside it** (a single job, one more unit): not in `OFFERS`, or `mix` counts it as a customer. Put its price and cost in `SAY`, and compare the price of one unit with the main offer.
 - **No partner**: `PARTNER = null`, and `drop DIR partner`.

@@ -19,7 +19,7 @@ Try to break the idea before the market does, and report what held. **You are lo
 4. **Research** by the rules of `../making-business-reports/references/research.md`: the questions and what would speak against the idea are written **before** the first search. How much a find is worth: [evidence](references/evidence.md). Then `report.py sources DIR`.
 5. **Numbers**, before you see what they do to the result: `OFFERS`, `GUESS`, `CASES`, then `GROUPS`, `START` and `PRESSURE`. What each means: [numbers](references/numbers.md). Count one group by hand.
 6. **Pages**: read each page's file in [references/pages](references/pages/) and fill it. The verdict comes last.
-7. **Check, build, look** as in `making-business-reports`. `check` counts everything a second time and lists the tests that don't hold: the verdict names each one.
+7. **Check, build, look** as in `making-business-reports`. `check` counts everything a second time and lists the tests that don't hold: the verdict or the page viability names each one.
 8. **Second look**, always: somebody who knows neither the owner's hope nor your verdict checks the claims against their sources, and writes the best case against the idea. What isn't in the report yet goes in. Note it in `second`.
 9. **Hand it over**: the verdict, what decides it, and the cheapest test to do next. Add what surprised you to [the log](references/log.md).
 
@@ -29,6 +29,10 @@ Try to break the idea before the market does, and report what held. **You are lo
 - “I would buy that.” Only money, time or something they did counts.
 - The size of a whole market.
 - An average for another kind of business, without its source and date.
+
+## Comparisons
+
+Every comparison, in the SWOT and with rivals, names its source on the line. A strength needs two: our own proof and the rival's own page. `check` refuses the rest.
 
 ## The verdict
 

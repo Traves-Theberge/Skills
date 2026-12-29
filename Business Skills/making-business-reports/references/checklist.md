@@ -36,5 +36,6 @@ For the owner to audit: add a line for anything that is missing.
 # 4. The way of working
 
 - [x] `USED` A fresh agent made a whole report by the instructions alone
-- [ ] `OPEN` A second look by a fresh agent on a real report with real research
+- [x] `USED` A biased request with real research: the report said no to it
+- [ ] `OPEN` A second look by a fresh agent on a real report
 - [ ] `OPEN` A status report from real books

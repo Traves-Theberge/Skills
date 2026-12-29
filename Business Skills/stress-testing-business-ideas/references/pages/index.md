@@ -7,6 +7,7 @@
 * [Market](market.md) - How many could buy, counted from below, and signs of a need.
 * [Audience](audience.md) - Who they are, what they do now, why they say no.
 * Rivals - As in `making-business-reports`, `references/pages/rivals.md`.
+* Prices, year - The same, `prices.md` and `year.md`. They show the costs and how sure each guess is.
 
 # The test
 

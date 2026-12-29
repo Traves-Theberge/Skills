@@ -11,7 +11,7 @@ status: draft
 |---|---|---|
 | 5 | They paid | An invoice, a prepaid order |
 | 4 | They gave time or a deposit | Came to a trial, signed a letter |
-| 3 | They did something about it | Built their own way, pays a rival |
+| 3 | They did something about it | Built their own way, pays a rival (somebody shows that they pay: order counts, reviews by buyers. A price page alone shows only that it is offered: 2) |
 | 2 | They said it, unasked | A complaint in a forum or a review |
 | 1 | They said it when asked | “Sounds good” |
 | 0 | We think so | Every guess, and everything an AI makes up |

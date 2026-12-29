@@ -12,11 +12,13 @@ const RESEARCH = {
   ],
   /* If nothing was researched: why. The report then says so. */
   skipped: '',
-  /* A second look at the claims by somebody who doesn't know what the owner hopes for. A final report needs it. */
-  second: { by: '', date: '', checked: 0, wrong: 0 },
+  /* A second look at the claims by somebody who doesn't know what the owner hopes for. A final report needs it.
+     `fresh`: true only if it was another person or agent, who didn't write the report. */
+  second: { by: '', fresh: false, date: '', checked: 0, wrong: 0 },
 };
 /* `says`: the exact words or figure on the page. `first: true`: first-hand, such as a bill, a register or the maker's own page.
-   `side`: for, against or open. `weight` from 0 to 5: references of the skill. An own paper has `file` in place of `where`. */
+   `side`: for, against or open. `weight` from 0 to 5: references of the skill. An own paper has `file` in place of `where`.
+   `byHand`: how you read it, if the tool can't: 'a picture on the page', 'a PDF, page 3'. */
 const SOURCES = [
   { id: 'rent', what: 'Quotes for rent and insurance', file: 'papers/quotes.pdf', says: '400', read: '2027-01-01', first: true, side: 'open', weight: 5 },
   { id: 'register', what: 'Public register of dentists', where: 'https://example.com/register', says: '900 dentists', read: '2027-01-01', first: true, side: 'for', weight: 3 },

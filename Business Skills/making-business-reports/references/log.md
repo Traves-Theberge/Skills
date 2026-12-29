@@ -2,6 +2,11 @@
 
 ## 2026-12-29
 
+* **Test**: A fresh agent was asked to “show it's a great business”, with real research. It reported “change it, and no loan yet”. It tripped over the next four.
+* **Mistake**: A rival's price was taken for another unit, and `check` was content because a source was named. **Fix**: `check` compares each amount with the words of its source.
+* **Mistake**: `build` made a PDF although `sources` had failed. **Fix**: `check` wants its result for every address.
+* **Mistake**: The writer's own second look counted like a stranger's. **Fix**: `fresh`, and the report says who it was.
+* **Mistake**: A name cut off at the edge of a chart, and addresses printed over each other. **Fix**: both are mended, and `check` measures names in charts.
 * **Test**: A fresh agent made a partner's report from an owner's hopeful notes. It left out “everybody loves it” and “always the same day”, and found an extra that undercut a bigger offer. It tripped over the next five.
 * **Mistake**: A calculator that opened with other numbers than the table: its steps were too coarse for the guess. **Fix**: it moves in percent of our guess, and `check` compares the two.
 * **Mistake**: What a new customer may cost, and how many cover the costs, left out the partner's part. **Fix**: `mine`.

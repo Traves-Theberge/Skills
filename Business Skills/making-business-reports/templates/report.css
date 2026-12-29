@@ -25,12 +25,12 @@ td.n + td:not(.n), th.n + th:not(.n) { padding-left: 18px }
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin: 12px 0 6px }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px } .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px }
 .tile, .box { background: var(--card); border: 1px solid var(--hair); border-radius: 12px; padding: 11px 13px }
-.tile b { display: block; font-size: 24px; line-height: 1.1 } .tile span { color: var(--soft); font-size: 12px; line-height: 1.3; display: block; margin-top: 3px } .tile b span { display: inline; font: inherit; color: inherit }
+.tile b { display: block; font-size: 24px; line-height: 1.1 } .tile span { color: var(--soft); font-size: 12px; line-height: 1.3; display: block; margin-top: 3px } .tile span span { display: inline; font-size: inherit; margin: 0 } .tile b span { display: inline; font: inherit; color: inherit }
 .box h3, .tight .box h3 { margin-top: 0 } .box > :last-child, .key > :last-child { margin-bottom: 0 }
 .key { border-left: 4px solid var(--accent); background: var(--card); border-radius: 0 12px 12px 0; padding: 10px 14px; margin: 11px 0 }
 .dark { background: var(--night); color: var(--bone); border-radius: 12px; padding: 13px 16px; margin: 6px 0 10px } .dark p { margin: 0 0 7px } .dark p:last-child { margin: 0 }
 .shot { width: 100%; height: 2.4in; object-fit: cover; object-position: top; border-radius: 10px; display: block; border: 1px solid var(--hair) }
-.notes { min-height: 1.6in; margin: 14px 0 } .sources { columns: 2; column-gap: 26px }
+.notes { min-height: 1.6in; margin: 14px 0 } .sources { columns: 2; column-gap: 26px } .sources li { overflow-wrap: anywhere; break-inside: avoid }
 .tight td, .tight th { padding-top: 3.6px; padding-bottom: 3.6px } .tight h3 { margin-top: 12px }
 .names { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 7px 0 2px; font-size: 12.5px } .names i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px } .names span { color: var(--soft) }
 svg text { font-family: var(--words); fill: var(--ink); font-size: 12.5px } svg .q { fill: var(--soft) }

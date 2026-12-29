@@ -22,6 +22,7 @@ status: draft
 - Would buy = people × reach × tries × buys.
 - Still there after n months = (1 − first) × (1 − leave)ⁿ⁻¹.
 - The mix of all customers follows from who would buy. With groups, `leave` in `GUESS` isn't used.
+- A summer, a holiday, the end of a contract: `season` in `GUESS` has 12 factors on leaving, from the opening month.
 - Something that is bought once: `first: 1`. Then `staying` is about buying again: usually `drop` it.
 
 # START: what there is

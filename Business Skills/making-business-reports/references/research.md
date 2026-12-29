@@ -13,7 +13,8 @@ status: draft
 2. **Own facts**: bills, tests, prices, decisions, what is really finished. An owner's note is a claim, not a proof: “customers love it” becomes “who, how many, did they pay?”
 3. **Others**: at least six searches, and a third of them against the idea. Note every search, also those that found nothing.
 4. **Sources**: each one with the exact words, address, day, and whether it speaks for or against.
-5. **Open them again**: `report.py sources DIR`. It looks for your words on each page. What it can't find you misread or made up.
+5. **Open them again**: `report.py sources DIR`. It looks for your words on each page. What it can't find you misread or made up. A picture, a PDF or a page that refuses: read it yourself and say how in `byHand`.
+   The tool proves that the words are there, not that you understood them. **For each price ask: for how much, for how long, in which currency, with tax?** `check` names the amounts that differ from their source.
 6. **Second look**, below.
 
 # Neutral searches
@@ -56,7 +57,7 @@ Whoever wrote the report likes it. So the claims are checked by somebody who doe
 - **If you can start another agent**: give it only the list of claims with their sources, and the numbers. Not the owner's request, not your verdict. It answers for each: right, wrong, or not shown by the source. Then it names the strongest case against the report.
 - **If you can't**: do it yourself after the report is written. Open each source again, and compare it with the sentence, not with your memory.
 
-Put the result in `second`, also when it found nothing. It is printed in the report. Without it a report stays a draft.
+Put the result in `second`, also when it found nothing. `fresh` is true only for somebody who didn't write the report: a final report needs that. It is printed in the report. Without it a report stays a draft.
 
 # Limits
 

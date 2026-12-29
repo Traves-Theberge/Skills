@@ -27,7 +27,7 @@ PAGES = ["cover", "summary", "verdict", "progress", "offer", "market", "audience
 STRESS = {"verdict", "market", "viability", "staying", "pressure"}  # these need the groups and pressures of stress-numbers.js
 KINDS = {"plan": ["cover", "summary", "offer", "buyers", "rivals", "prices", "year", "marketing", "partner", "steps", "risks", "decisions"], "partner": ["cover", "summary", "offer", "buyers", "prices", "year", "marketing", "partner", "steps", "decisions"], "market": ["cover", "summary", "buyers", "rivals", "risks", "decisions"],
          "prices": ["cover", "summary", "rivals", "prices", "year", "decisions"], "money": ["cover", "summary", "prices", "year", "risks", "decisions"], "status": ["cover", "progress", "year", "steps", "risks", "decisions"], "one": ["summary"],
-         "stress": ["cover", "verdict", "market", "audience", "rivals", "viability", "staying", "pressure", "swot", "proof", "decisions"]}
+         "stress": ["cover", "verdict", "market", "audience", "rivals", "prices", "year", "viability", "staying", "pressure", "swot", "proof", "decisions"]}
 MARKET = {"buyers", "rivals", "market", "audience", "staying"}  # pages that say something about other people: they need research
 CALC = {"plan", "partner", "prices", "money", "status", "stress"}
 
@@ -106,7 +106,7 @@ def check(folder):
     f = report(folder); r = measure(f); good = True
     for p in r["pages"]:
         wrong = [w for w in (p["todo"] and f"{p['todo']} places [[..]] to fill", p["bad"] and "no value for " + ", ".join(p["bad"]), p["images"] and "missing picture " + ", ".join(p["images"]), p["far"] and "loads from the internet: " + ", ".join(p["far"]),
-                             p.get("wide") and f"too wide at “{p['wide']}”", p["free"] is not None and p["free"] < 0 and f"too full by {-p['free']} px") if w]
+                             p.get("wide") and f"too wide at “{p['wide']}”", p.get("cut") and f"a name in a chart is cut off: “{p['cut']}”. Use a shorter one", p["free"] is not None and p["free"] < 0 and f"too full by {-p['free']} px") if w]
         room = "" if p["free"] is None else f", {p['free']} px free" + (" (nearly full)" if 0 <= p["free"] < 12 else " (a third is empty)" if p["free"] > 320 else "")
         good &= ok(not wrong, f"page {p['n']} {p['id']}{room}" + (": " + "; ".join(wrong) if wrong else ""))
     if not r["pages"]: good = ok(False, "there are pages")
@@ -115,10 +115,13 @@ def check(folder):
     if r["middle"] != 1: good = ok(False, "exactly one case has `middle: true`")
     typed = [f"page {p['n']}: {', '.join(p['typed'])}" for p in r["pages"] if p["typed"]]
     if typed: good = ok(False, "every amount has a source. Put data-s=\"id\" on it or its row, or move it to numbers.js. Without: " + "; ".join(typed))
-    good &= research(f, r) & numbers(r)
+    good &= research(f, r) & compared(r) & numbers(r)
     weak = [f"{t['n']} ({t['mark']})" for t in r.get("tests") or [] if t["mark"] != "Holds"]
     if weak: print("LOOK tests that don't hold. The verdict has to name them: " + "; ".join(weak))
     return good
+
+
+def key(s): return f"{s.get('where')}|{s.get('says')}"
 
 
 def research(f, r):
@@ -137,6 +140,14 @@ def research(f, r):
         elif age > 90: print(f"LOOK {s['id']} was read {age} days ago. Read it again")
     if len(ids) != len(S): bad.append("two have the same id")
     if bad: good = ok(False, "sources are complete: " + "; ".join(bad))
+    web = [s for s in S if re.match(r"https?://", s.get("where") or "")]; note = f.with_name("sources.json"); seen = json.loads(note.read_text("utf-8")) if note.is_file() else {}
+    new = [s["id"] for s in web if seen.get(s["id"], {}).get("key") != key(s)]; lost = [s["id"] for s in web if s["id"] not in new and not seen[s["id"]]["found"] and not s.get("byHand")]
+    if web and new: good = ok(False, "each address was opened and holds the words. Run `sources` for: " + ", ".join(new))
+    if lost: good = ok(False, "each address holds the words. Correct them, or say in `byHand` how you read it: " + ", ".join(lost))
+    if hand := [f"{s['id']} ({s['byHand']})" for s in web if s.get("byHand")]: print("LOOK read by hand, the tool couldn't: " + ", ".join(hand))
+    figures = lambda t: {x.replace(",", "").rstrip(".") for x in re.findall(r"\d[\d.,]*", t)}
+    other = [f"{a.strip()} ({', '.join(q['ids'])})" for q in r["beside"] for a in q["amounts"] if not figures(a) <= set().union(*[figures(ids[i].get("says") or "") for i in q["ids"] if i in ids])]
+    if other: print("LOOK amounts that their source doesn't say word for word. Check the unit, the currency and the sum: " + "; ".join(dict.fromkeys(other)))
     claims = {f"SURE.{k}": v for k, v in r["model"]["sure"].items()} | {f"group {g['n']}": g.get("sure", "") for g in r["model"]["groups"] or []}; bad = []
     for k, v in claims.items():
         cited = [i for m in re.findall(r"\[([^\]]+)\]", v) for i in re.split(r"[ ,]+", m)]; word = v.lower()
@@ -155,8 +166,24 @@ def research(f, r):
     two = R["second"]
     if not (two.get("by") and two.get("checked")):
         if r["state"].lower().startswith("draft"): print("LOOK nobody has checked the claims a second time. A draft may go out like this: it says so")
-        else: good = ok(False, "a report that isn't a draft was checked a second time: fill `second` in research.js")
+    elif not two.get("fresh"):
+        if r["state"].lower().startswith("draft"): print("LOOK only its writer has checked the claims. The report says so")
+        else: good = ok(False, "a final report was checked by somebody who didn't write it: `fresh` in research.js")
+    if not (two.get("by") and two.get("checked")) and not r["state"].lower().startswith("draft"):
+        good = ok(False, "a report that isn't a draft was checked a second time: fill `second` in research.js")
     return ok(good, f"research: {len(q)} searches, {len(against)} against, {len(S)} sources") if good else good
+
+
+def compared(r):
+    """Does every comparison name what it rests on? A strength needs both sides: our own proof, and the page of the one we beat."""
+    S = {s.get("id"): s for s in r["sources"]}; bad = []
+    for c in r["compared"]:
+        have = [S[i] for i in c["ids"] if i in S]; web = any(s.get("where") for s in have); own = any(s.get("file") for s in have)
+        need = "a source" if not have else "our own proof (a source with `file`)" if c["kind"] == "Strength" and not own else "the page of the rival that it beats" if c["kind"] == "Strength" and not web else "a source from outside" if c["kind"] in ("Opportunity", "Threat") and not web else ""
+        if need: bad.append(f"{c['kind']} “{c['text']}” needs {need}") if "[[" not in c["text"] else None
+    if not r["compared"]: return True
+    if bad and r["research"]["skipped"]: print("LOOK comparisons without a source, because nothing was researched: " + "; ".join(bad)); return True
+    return ok(not bad, f"comparisons: {len(r['compared'])} points name their sources" + (". Put data-s on the line: " + "; ".join(bad) if bad else ""))
 
 
 def numbers(r):
@@ -187,7 +214,7 @@ def sources(folder):
             with urllib.request.urlopen(urllib.request.Request(s["where"], headers={"User-Agent": "Mozilla/5.0 (compatible; source-check)"}), timeout=20) as a:
                 kind = a.headers.get_content_type(); text = flat(a.read(5_000_000).decode(a.headers.get_content_charset() or "utf-8", "replace")) if "html" in kind or "text" in kind or "json" in kind else None
             if text is None: return s, None, f"it is a {kind}: read it yourself"
-        except urllib.error.HTTPError as e: return s, None if e.code in (401, 403, 429) else False, f"it answers {e.code}" + (": it refuses programs. Look yourself, don't work around it" if e.code in (401, 403, 429) else "")
+        except urllib.error.HTTPError as e: return s, None if e.code in (401, 403, 429) or e.code >= 500 else False, f"it answers {e.code}" + (": it refuses programs, or is down. Look yourself, don't work around it" if e.code in (401, 403, 429) or e.code >= 500 else "")
         except Exception as e: return s, False, f"it can't be opened ({type(e).__name__})"
         if want in text: return s, True, ""
         try: text = flat(chrome("--dump-dom", s["where"], seconds=45).stdout)  # some pages write their text by script
@@ -197,6 +224,7 @@ def sources(folder):
     for s, yes, why in found:
         if yes is None: print(f"LOOK {s['id']}: {why}. {s['where']}")
         else: ok(yes, f"{s['id']}: “{s['says']}”" + ("" if yes else f": {why}. {s['where']}"))
+    report(folder).with_name("sources.json").write_text(json.dumps({s["id"]: {"key": key(s), "found": yes is True, "on": str(datetime.date.today())} for s, yes, _ in found}, indent=1), "utf-8")
     own = [s for s in S if s.get("file")]
     if own: print("LOOK own papers, to read yourself: " + ", ".join(f"{s['id']} ({s['file']})" for s in own))
     return ok(bool(web or own) and all(y is not False for _, y, _ in found), f"{sum(y is True for _, y, _ in found)} of {len(web)} addresses hold the words")

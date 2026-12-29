@@ -10,8 +10,8 @@ def year(d, adds, leave=1, add=1, price=1, cost=1, fixed=1, winning=1, wait=0, g
     groups = [(q["people"] * q["reach"] * q["tries"] * q["buys"], q.get("first", q["leave"]), q["leave"]) for q in d["groups"]] if d["groups"] and "leave" not in (guess or {}) else [(1, g["leave"], g["leave"])]
     whole = sum(q[0] for q in groups); walkers = []; rows = []  # a walker: [how many, age in months, first, later]
     for m in range(1, 13):
-        for w in walkers: w[0] *= 1 - min(1, (w[2] if w[1] == 0 else w[3]) * leave); w[1] += 1
-        new = adds[m - 1 - wait] * add if m > wait else 0
+        for w in walkers: w[0] *= 1 - min(1, (w[2] if w[1] == 0 else w[3]) * leave * (g["season"][m - 1] if g.get("season") else 1)); w[1] += 1
+        new = adds[m - 1 if g.get("season") else m - 1 - wait] * add if m > wait else 0
         walkers += [[new * q[0] / whole, 0, q[1], q[2]] for q in groups]
         here = sum(w[0] for w in walkers); sales = here * pays; ours = here * keep - g["fixed"] * fixed - new * g.get("winning", 0) * winning; theirs = 0
         if p and p["chosen"] == "share": theirs = p["share"] * pays * sum(w[0] for w in walkers if w[1] < p["months"])

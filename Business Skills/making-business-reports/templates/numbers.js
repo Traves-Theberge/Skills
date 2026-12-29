@@ -19,6 +19,7 @@ const OFFERS = [
 const GUESS = {
   mix: [.5, .4, .1], // which part of the customers takes each offer; adds up to 1
   leave: .06,        // customers who leave each month
+  season: null,      // or 12 factors on `leave`, from the opening month: 5 where five times as many leave, such as before a summer
   lost: .03,         // refunds and failed payments, as a part of sales
   fixed: 400,        // costs each month, also without customers
   tries: .05,        // of those who hear of it, the part that tries it or asks for an offer

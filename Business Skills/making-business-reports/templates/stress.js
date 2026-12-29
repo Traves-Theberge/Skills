@@ -4,18 +4,18 @@ function stress() {
   const run = change => { const y = year(mid.add, change); return { ours: total(y, 'ours'), low: low(y) } }, base = run({}), careful = low(runs[0].y);
 
   /* Market */
-  const all12 = sum(GROUPS, buyers), step = (n, f) => row(n, ...GROUPS.map(g => num(rough(f(g)))), `<b>${num(rough(sum(GROUPS, f)))}</b>`);
+  const all12 = sum(GROUPS, buyers), step = (n, f) => row(n, ...GROUPS.map(g => num(rough(f(g)))), `<b>${num(sum(GROUPS, g => rough(f(g))))}</b>`);
   put('#market-table', head('', ...GROUPS.map(g => g.n), 'Together') + step('There are', g => g.people) + step('We can reach in a year', g => g.people * g.reach) + step('Would try it', g => g.people * g.reach * g.tries) + step('<b>Would buy</b>', buyers));
   put('#market-sure', '<tr><th style="width:26%">Group</th><th>Reach, try, buy</th><th>Where that comes from</th></tr>' + GROUPS.map(g => `<tr><td>${g.n}</td><td>${pct(g.reach)}, ${pct(g.tries)}, ${pct(g.buys)}</td><td>${cite(g.sure)}</td></tr>`).join(''));
 
   /* Who stays */
-  const of100 = g => a => 100 * stayOf(g, a), stayOf = (g, a) => a ? (1 - g.first) * (1 - g.leave) ** (a - 1) : 1, months = f => sum(Array.from({ length: 36 }), (_, a) => f(a)), avg = a => stays(a), greys = ['--ink', '--mid', '--soft', '--pale'];
+  const of100 = g => a => 100 * stayOf(g, a), stayOf = (g, a) => remain(g, a), months = f => sum(Array.from({ length: 36 }), (_, a) => f(a)), avg = a => stays(a), greys = ['--ink', '--mid', '--soft', '--pale'];
   const best = [...GROUPS].sort((a, b) => stayOf(b, 12) - stayOf(a, 12)), curve = f => Array.from({ length: 13 }, (_, m) => ({ m, c: f(m) }));
   lines($('#staylines'), GROUPS.map(g => ({ n: g.n, color: g == best[0] ? '--accent' : greys.shift() || '--pale', y: curve(of100(g)) })));
   put('#staying-table', head('Of 100 who begin, still there', ...GROUPS.map(g => g.n), 'All') + [1, 3, 6, 12].map(a => row(`after ${a} month${a > 1 ? 's' : ''}`, ...GROUPS.map(g => num(of100(g)(a))), `<b>${num(100 * avg(a))}</b>`)).join('') + row('Leave in the first month', ...GROUPS.map(g => pct(g.first)), pct(1 - avg(1))) + row('Leave in each later month', ...GROUPS.map(g => pct(g.leave)), '') + row('Months they stay, counted up to 36', ...GROUPS.map(g => num(months(a => stayOf(g, a)))), num(months(avg))));
 
   /* Viability. `life` is what a customer leaves in up to 36 months, without the partner's part. The limits are rules of thumb: change them here if the business has better ones. */
-  const paid = PARTNER && PARTNER.chosen == 'share' ? PARTNER.share * pays * sum(Array.from({ length: PARTNER.months }), (_, m) => avg(m)) : 0, life = keeps * months(avg) - paid, win = GUESS.winning, plus = mid.y.find(r => r.ours > 0)?.m, end = mid.y[11], need = end.c * START.perCustomer + end.add * START.perNew;
+  const paid = PARTNER && PARTNER.chosen == 'share' ? PARTNER.share * pays * sum(Array.from({ length: PARTNER.months }), (_, m) => avg(m)) : 0, life = keeps * months(avg) - paid, win = GUESS.winning, plus = mid.y.find(r => r.ours > 0)?.m, end = mid.y[11], work = r => r.c * START.perCustomer + r.add * START.perNew, busy = mid.y.reduce((a, b) => work(b) > work(a) ? b : a), need = work(busy);
   const grade = (v, good, thin) => v >= good ? 'Holds' : v >= thin ? 'Thin' : 'Fails', tests = [
     { n: 'Each customer leaves money', v: `${cash(mine)} of ${cash(pays)} a month`, limit: '30% or more', mark: mine <= 0 ? 'Fails' : grade(mine / pays, .3, 0) },
     { n: 'A customer brings back what winning them costs', v: win ? `${cash(rough(life))} for ${cash(win)}` : 'Cost of winning is not known', limit: '3 times or more', mark: win ? grade(life / win, 3, 1) : 'Open' },
@@ -23,7 +23,7 @@ function stress() {
     { n: 'The money lasts, middle case', v: `lowest point ${cash(rough(base.low))} of ${cash(W0)}`, limit: 'a quarter stays', mark: grade(base.low, W0 / 4, 0) },
     { n: 'The money lasts, careful case', v: `lowest point ${cash(rough(careful))}`, limit: 'above zero', mark: careful >= 0 ? 'Holds' : 'Fails' },
     { n: 'There are enough people', v: `${num(rough(all12))} would buy, ${num(news)} needed`, limit: '3 times or more', mark: grade(all12 / news, 3, 1) },
-    { n: 'Your hours are enough', v: `${num(need)} of ${num(START.hours)} hours in month 12`, limit: '80% or less', mark: grade(-need / START.hours, -.8, -1) },
+    { n: 'Your hours are enough', v: `${num(need)} of ${num(START.hours)} hours in month ${busy.m}, the busiest`, limit: '80% or less', mark: grade(-need / START.hours, -.8, -1) },
   ], sign = { Holds: '✓', Thin: '!', Fails: '✕', Open: '?' };
   put('#tests', '<tr><th>Test</th><th>Result</th><th>Limit</th><th style="width:13%">Mark</th></tr>' + tests.map(t => `<tr><td>${t.n}</td><td>${t.v}</td><td>${t.limit}</td><td><span class="mark ${t.mark.toLowerCase()}">${sign[t.mark]} ${t.mark}</span></td></tr>`).join(''));
 

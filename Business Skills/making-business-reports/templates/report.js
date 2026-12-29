@@ -10,15 +10,17 @@ const mean = (f, mix = GUESS.mix) => sum(OFFERS, (o, i) => f(o) * mix[i]);
 /* Which part of the customers is still there after `age` months. With GROUPS (a stress test) each group leaves in its own way, most of them in the first month. */
 const crowd = typeof GROUPS == 'undefined' ? null : (all => all.map(g => ({ ...g, part: buyers(g) / sum(all, buyers) })))(GROUPS);
 function buyers(g) { return g.people * g.reach * g.tries * g.buys }
-const stays = (age, g = {}) => sum(g.leave == null && crowd || [{ part: 1, leave: g.leave ?? GUESS.leave }], p => { const by = x => 1 - Math.min(1, x * (g.leaveBy || 1)); return p.part * (age ? by(p.first ?? p.leave) * by(p.leave) ** (age - 1) : 1) });
+const stays = (age, g = {}, start = 1) => sum(g.leave == null && crowd || [{ part: 1, leave: g.leave ?? GUESS.leave }], p => p.part * remain(p, age, g.leaveBy, start));
+/* The part of one group that is left `age` months after it began in month `start`. */
+function remain(p, age, by = 1, start = 1) { let left = 1; for (let a = 1; a <= age; a++) left *= 1 - Math.min(1, (a == 1 ? p.first ?? p.leave : p.leave) * by * (GUESS.season ? GUESS.season[(start + a - 1) % 12] : 1)); return left }
 
 /* Twelve months. `share` is the partner's part of payments, for `months` months of each customer. add, price, cost, fixedBy, winningBy and leaveBy make one thing better or worse; `wait` opens later. */
 function year(add, change = {}) {
   const g = { ...GUESS, use: 1, add: 1, price: 1, cost: 1, fixedBy: 1, winningBy: 1, wait: 0, share: PARTNER && PARTNER.chosen == 'share' ? PARTNER.share : 0, months: PARTNER ? PARTNER.months : 0, ...change };
   const pays = mean(o => o.price, g.mix) * g.price, keeps = pays - mean(o => costs(o, g.use), g.mix) * g.cost - pays * g.lost, news = [];
   return Array.from({ length: 12 }, (_, i) => {
-    const m = i + 1, n = m > g.wait ? add(m - g.wait) * g.add : 0; news.push(n);
-    const here = news.map((x, k) => x * stays(i - k, { leave: change.leave, leaveBy: g.leaveBy })), c = sum(here, x => x), sales = c * pays, before = c * keeps - g.fixed * g.fixedBy - n * (g.winning || 0) * g.winningBy;
+    const m = i + 1, n = m > g.wait ? add(GUESS.season ? m : m - g.wait) * g.add : 0; news.push(n);
+    const here = news.map((x, k) => x * stays(i - k, { leave: change.leave, leaveBy: g.leaveBy }, k + 1)), c = sum(here, x => x), sales = c * pays, before = c * keeps - g.fixed * g.fixedBy - n * (g.winning || 0) * g.winningBy;
     let partner = sum(g.months ? here.slice(-g.months) : [], x => x) * pays * g.share;
     if (PARTNER && !('share' in change)) { if (PARTNER.chosen == 'left') partner = Math.max(0, before) * PARTNER.left; if (PARTNER.chosen == 'once') partner = n * PARTNER.once }
     return { m, add: n, c, sales, partner, ours: before - partner };
@@ -92,7 +94,7 @@ function lines(el, sets, H = 176) {
 /* The list of sources, and how the search was done. */
 { const s = RESEARCH.searches, n = s.filter(q => q.side == 'against').length, two = RESEARCH.second;
   put('#sources', SOURCES.map(q => `<li>${q.what}: ${q.where ? q.where.replace(/^https?:\/\/(www\.)?/, '') : q.file}, ${q.read}</li>`).join(''));
-  put('#research', (RESEARCH.skipped ? `<b>Not researched:</b> ${RESEARCH.skipped} ` : `${s.length} searches, ${n} of them for signs against the idea. `) + (two.by ? `Checked a second time by ${two.by} on ${two.date}: ${two.checked} claims, ${two.wrong} corrected.` : 'Nobody has checked it a second time yet.')) }
+  put('#research', (RESEARCH.skipped ? `<b>Not researched:</b> ${RESEARCH.skipped} ` : `${s.length} searches, ${n} of them for signs against the idea. `) + (two.by ? `Checked a second time by ${two.fresh ? 'somebody who did not write it' : 'the one who wrote it'} (${two.by}), ${two.date}: ${two.checked} claims, ${two.wrong} corrected.` : 'Nobody has checked it a second time yet.')) }
 
 /* A stress test adds its own tables and values: stress.js. */
 if (typeof stress == 'function') Object.assign(X, stress());
@@ -126,9 +128,16 @@ if (location.hash == '#check') document.fonts.ready.then(() => {
     const edge = box(p).right - parseFloat(getComputedStyle(p).paddingRight) + 1;
     out.pages.push({ n: i + 1, id: p.id, free: foot && Math.round(box(foot).top - Math.max(...inside.map(e => box(e).bottom))), wide: foot ? [...p.querySelectorAll('*')].filter(e => box(e).right > edge && !e.closest('svg')).map(e => e.textContent.trim().slice(0, 40))[0] : undefined,
       todo: (p.textContent.match(/\[\[/g) || []).length, bad: [...p.querySelectorAll('[data-x],[data-page]')].filter(e => !e.textContent || /undefined|NaN|Infinity/.test(e.textContent)).map(e => e.dataset.x || e.dataset.page).concat([...p.querySelectorAll('sup')].some(e => /undefined/.test(e.textContent)) ? ['a source that research.js does not have'] : []).concat([...p.querySelectorAll('table,svg,.tile,.names')].some(e => !e.querySelector('[data-x],[data-page]') && /undefined|NaN|Infinity/.test(e.textContent)) ? ['a table or chart'] : []),
+      cut: [...p.querySelectorAll('svg text')].filter(e => box(e).right > box(e.closest('svg')).right + 1 || box(e).left < box(e.closest('svg')).left - 1).map(e => e.textContent)[0],
       images: [...p.querySelectorAll('img')].filter(e => !e.naturalWidth).map(e => e.getAttribute('src')), far: [...p.querySelectorAll('[src]')].map(e => e.getAttribute('src')).filter(s => /^(https?:)?\/\//.test(s)),
       typed: [...new Set(body.textContent.match(/(?:[A-Z]{0,3}[$€£]|CHF |USD |EUR )\s?\d[\d.,]*(?<![.,])/g) || [])] });
   });
+  /* Every point that compares: each line of the SWOT, each rival, each "better" and "worse". */
+  out.compared = [...['Strength', 'Weakness', 'Opportunity', 'Threat'].flatMap((kind, i) => [...(all('#swot .swot .box')[i]?.querySelectorAll('li') || [])].map(e => [kind, e])), ...all('#rivals tr:not(.us)').filter(e => e.querySelector('td')).map(e => ['Rival', e]), ...all('#rivals .box li').map(e => ['Comparison', e])]
+    .map(([kind, e]) => { const c = e.cloneNode(true); c.querySelectorAll('sup').forEach(s => s.remove()); return { kind, text: (c.querySelector('td') || c).textContent.trim().slice(0, 50), ids: [e, ...e.querySelectorAll('[data-s]')].flatMap(x => (x.dataset.s || '').split(/[ ,]+/)).filter(Boolean) } });
+  /* Amounts beside a source, to compare with the words of that source. */
+  const amounts = /(?:[A-Z]{0,3}[$€£]|CHF |USD |EUR )\s?\d[\d.,]*(?<![.,])/g;
+  out.beside = all('.page [data-s]').map(e => { const c = e.cloneNode(true); c.querySelectorAll('[data-x]').forEach(x => x.remove()); return { ids: e.dataset.s.split(/[ ,]+/), amounts: c.textContent.match(amounts) || [] } }).filter(q => q.amounts.length);
   out.text = document.title + '\n' + pages.map(p => p.innerText).join('\n');
   document.body.innerHTML = '<pre id="checked"></pre>'; $('#checked').textContent = 'CHECKED' + btoa(unescape(encodeURIComponent(JSON.stringify(out)))) + 'END';
 });
