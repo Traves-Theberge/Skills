@@ -1,6 +1,11 @@
 """python -m unittest, in this folder. No internet, nothing is sent."""
+import contextlib
+import io
 import re
+import tempfile
+import types
 import unittest
+from pathlib import Path
 
 import work
 
@@ -60,6 +65,17 @@ class Drafts(unittest.TestCase):
             with self.subTest(kind):
                 text = path.read_text(encoding='utf-8')
                 self.assertNotIn('[[', re.sub(r'\[\[[A-Z][^\]]*\]\]', '', text))
+
+    def test_templates_for_people(self):
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+            work.cmd_scaffold(types.SimpleNamespace(dir=folder))
+            texts = [p.read_text(encoding='utf-8') for p in Path(folder).rglob('*.md')]
+        self.assertEqual(len(texts), 5)
+        for text in texts:
+            self.assertNotIn('[[', text)
+            self.assertNotIn('[x]', text)
+            self.assertNotRegex(text, r'#\d')
+            self.assertIn('Optional: take it out', text)
 
     def test_titles(self):
         good = ['feat: add a pause button', 'fix(queue)!: keep messages after a restart', 'docs: embed the first film']

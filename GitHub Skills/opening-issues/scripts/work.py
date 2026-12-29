@@ -530,7 +530,9 @@ def cmd_scaffold(a):
     for kind in (*ISSUES, 'pr'):
         head, text = read_draft(TEMPLATES[kind])
         text = re.sub(r'\[\[([A-Z][^\]]*)\]\]', r'<!-- \1 -->', text)
-        text = re.sub(r'(?m)^(##+ .+?) <!-- optional -->$', r'\1', text)
+        text = re.sub(r'(?m)^(##+ .+?) <!-- optional -->$', r'\1\n\n<!-- Optional: take it out if there is nothing to say -->', text)
+        # Nothing is ticked beforehand, and no example closes a real issue
+        text = text.replace('- [x]', '- [ ]').replace('#12', '#NUMBER')
         if kind == 'pr':
             files[folder / 'pull_request_template.md'] = text
         else:
