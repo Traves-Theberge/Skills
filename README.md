@@ -7,16 +7,20 @@ Skills for AI agents. Each one is a folder with a `SKILL.md`, and its `reference
 | [Browser Use Skills](Browser%20Use%20Skills/) | [using-gemini-in-browser](Browser%20Use%20Skills/using-gemini-in-browser/SKILL.md): **Gemini Browser Operations.** Everything on gemini.google.com, in the owner's own Chrome |
 | [Business Skills](Business%20Skills/) | [making-business-reports](Business%20Skills/making-business-reports/SKILL.md): **Business Report Production.** Business plans, price, market and status reports as a PDF. Every fact needs a source, and every number is counted twice |
 | | [stress-testing-business-ideas](Business%20Skills/stress-testing-business-ideas/SKILL.md): **Business Viability Testing.** Is it viable, who buys, who stays, who leaves, what breaks it, and a SWOT. Needs the skill above |
+| [GitHub Skills](GitHub%20Skills/) | [opening-issues](GitHub%20Skills/opening-issues/SKILL.md): **Issue Opening.** One title format, one scaffold, testable acceptance criteria and one set of labels. Holds the tool for all four |
+| | [opening-pull-requests](GitHub%20Skills/opening-pull-requests/SKILL.md): **Pull Request Opening.** The same titles and sections, with a proof for each criterion |
+| | [commenting-on-issues](GitHub%20Skills/commenting-on-issues/SKILL.md): **Issue Commenting.** Nine kinds of comment, from triage to closing |
+| | [reviewing-pull-requests](GitHub%20Skills/reviewing-pull-requests/SKILL.md): **Pull Request Review.** A walkthrough, proven findings on the lines, suggested changes and a verdict |
 
 ## Install
 
 Link a skill's folder into the skills folder of your agent, so that a change here works at once. In PowerShell, from this folder:
 
-    foreach ($s in Get-ChildItem -Directory 'Business Skills', 'Browser Use Skills') { New-Item -ItemType Junction -Path "$HOME\.claude\skills\$($s.Name)" -Target $s.FullName }
+    foreach ($s in Get-ChildItem -Directory 'Business Skills', 'Browser Use Skills', 'GitHub Skills') { New-Item -ItemType Junction -Path "$HOME\.claude\skills\$($s.Name)" -Target $s.FullName }
 
 On macOS or Linux: `ln -s "$PWD"/*Skills/*/ ~/.claude/skills/`
 
-The business reports need Python 3.9 and Chrome or Edge.
+The business reports need Python 3.9 and Chrome or Edge. The GitHub skills need Python 3.9 and the [GitHub CLI](https://cli.github.com), signed in.
 
 ## Setup for Browser Use
 
