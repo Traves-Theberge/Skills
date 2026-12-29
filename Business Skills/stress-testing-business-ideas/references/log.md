@@ -1,0 +1,8 @@
+# Log
+
+## 2026-12-29
+
+* **Mistake**: Setting out to show that an idea works. Every search then finds that it does. **Fix**: questions with the finding against them come first, and `check` counts the searches against the idea.
+* **Mistake**: One number of leavers for everybody. It hid that one group stays and another is gone after a month. **Fix**: `GROUPS`, with the first month apart.
+* **Mistake**: Asking whether the year ends above zero as the breaking point. Most young businesses don't, so every answer was the same. **Fix**: the breaking point is where the money runs out.
+* **Mistake**: Leaving out what it costs to win a customer. The idea looked better than it was. **Fix**: `winning`. At 0 the test says “Open”, not “Holds”.

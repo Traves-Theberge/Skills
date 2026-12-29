@@ -1,0 +1,49 @@
+/* The look. For a brand, change only the first block and the font. See references/look.md. */
+@font-face { font-family: Report; src: url(assets/atkinson.woff2); font-weight: 200 800 }
+:root {
+  --paper: #fbfaf6; --card: #ffffff; --ink: #1b1e23; --soft: #575c64; --hair: #dcdad2;
+  --accent: #1d5c7a; --mid: #868b92; --pale: #c0c4c9; --night: #12222c; --bone: #f3f0e8;
+  --words: Report, sans-serif; --titles: Report, sans-serif; --weight: 750;
+  --w: 8.5in; --h: 11in;
+}
+@page { size: 8.5in 11in; margin: 0 }
+* { box-sizing: border-box } [hidden] { display: none !important }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body { margin: 0; background: #3a3f45; color: var(--ink); font: 13.4px/1.45 var(--words) }
+.page { position: relative; width: var(--w); height: var(--h); margin: 22px auto; background: var(--paper); padding: .62in .72in .7in; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+.foot { position: absolute; left: .72in; right: .72in; bottom: .36in; display: flex; justify-content: space-between; color: var(--soft); font-size: 11px }
+h1, h2 { font-family: var(--titles); font-weight: var(--weight); line-height: 1.08; margin: 0; letter-spacing: -.01em }
+h2 { font-size: 30px; margin-bottom: 7px } h3 { font-size: 15px; font-weight: 700; margin: 17px 0 5px }
+p { margin: 0 0 8px } .lead { font-size: 15.5px; line-height: 1.42; margin-bottom: 13px } .small { font-size: 11.6px; color: var(--soft) }
+ul, ol { margin: 0 0 8px; padding-left: 19px } li { margin-bottom: 4px }
+table { width: 100%; border-collapse: collapse; margin: 4px 0 9px }
+th, td { text-align: left; vertical-align: top; padding: 5.5px 9px 5.5px 0; border-bottom: 1px solid var(--hair) }
+th { font-size: 12px; color: var(--soft); font-weight: 600 } td { line-height: 1.38 } tr.us td { font-weight: 700 }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-right: 0; padding-left: 9px }
+td.n + td:not(.n), th.n + th:not(.n) { padding-left: 18px }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin: 12px 0 6px }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px } .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px }
+.tile, .box { background: var(--card); border: 1px solid var(--hair); border-radius: 12px; padding: 11px 13px }
+.tile b { display: block; font-size: 24px; line-height: 1.1 } .tile span { color: var(--soft); font-size: 12px; line-height: 1.3; display: block; margin-top: 3px } .tile b span { display: inline; font: inherit; color: inherit }
+.box h3, .tight .box h3 { margin-top: 0 } .box > :last-child, .key > :last-child { margin-bottom: 0 }
+.key { border-left: 4px solid var(--accent); background: var(--card); border-radius: 0 12px 12px 0; padding: 10px 14px; margin: 11px 0 }
+.dark { background: var(--night); color: var(--bone); border-radius: 12px; padding: 13px 16px; margin: 6px 0 10px } .dark p { margin: 0 0 7px } .dark p:last-child { margin: 0 }
+.shot { width: 100%; height: 2.4in; object-fit: cover; object-position: top; border-radius: 10px; display: block; border: 1px solid var(--hair) }
+.notes { min-height: 1.6in; margin: 14px 0 } .sources { columns: 2; column-gap: 26px }
+.tight td, .tight th { padding-top: 3.6px; padding-bottom: 3.6px } .tight h3 { margin-top: 12px }
+.names { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 7px 0 2px; font-size: 12.5px } .names i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px } .names span { color: var(--soft) }
+svg text { font-family: var(--words); fill: var(--ink); font-size: 12.5px } svg .q { fill: var(--soft) }
+/* The cover works without a picture. With one: <img src="assets/cover.jpg" alt=""> as its first child. */
+.cover { background: var(--night); color: var(--bone); padding: 0 } .cover img { position: absolute; inset: 0; width: 100%; height: 72%; object-fit: cover; mask-image: linear-gradient(#000 60%, transparent) }
+.cover .words { position: absolute; left: .8in; right: .8in; bottom: .9in; border-top: 4px solid color-mix(in srgb, var(--accent) 55%, var(--bone)); padding-top: 24px }
+.cover:not(:has(img)) .words { bottom: auto; top: 3.7in }
+.cover h1 { font-size: 64px } .cover p { font-size: 19px; margin: 10px 0 0 } .cover .small { color: var(--bone); opacity: .72; font-size: 13px; margin-top: 22px }
+.calc { width: var(--w); margin: 22px auto 60px; background: var(--paper); padding: .5in .72in; border-radius: 12px }
+.calc label { display: grid; grid-template-columns: 1fr 190px 80px; gap: 12px; align-items: center; padding: 5px 0 } .calc input { width: 100%; accent-color: var(--accent) } .calc output { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700 }
+.only { background: none } .only .page { margin: 0 }
+@media print { body { background: none } .page { margin: 0 } .calc { display: none } }
+sup { font-size: 9px; line-height: 0; color: var(--soft); margin-left: 1px; font-weight: 400 }
+/* The stress test */
+.mark { font-weight: 700; white-space: nowrap } .mark.holds { color: #1e6b3c } .mark.thin { color: #8a5a00 } .mark.fails { color: #a3202c } .mark.open { color: var(--soft) }
+.swot { display: grid; grid-template-columns: 1fr 1fr; gap: 12px } .swot .box { min-height: 2.35in } .swot h3 span { font-weight: 400; color: var(--soft); font-size: 12px }

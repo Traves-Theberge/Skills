@@ -5,6 +5,18 @@ Skills for AI agents. Each one is a folder with a `SKILL.md`, and its `reference
 | Folder | Skills |
 |---|---|
 | [Browser Use Skills](Browser%20Use%20Skills/) | [using-gemini-in-browser](Browser%20Use%20Skills/using-gemini-in-browser/SKILL.md): everything on gemini.google.com, in the owner's own Chrome |
+| [Business Skills](Business%20Skills/) | [making-business-reports](Business%20Skills/making-business-reports/SKILL.md): business plans, price, market and status reports as a PDF. Every fact needs a source, and every number is counted twice |
+| | [stress-testing-business-ideas](Business%20Skills/stress-testing-business-ideas/SKILL.md): is it viable, who buys, who stays, who leaves, what breaks it, and a SWOT. Needs the skill above |
+
+## Install
+
+Link a skill's folder into the skills folder of your agent, so that a change here works at once. In PowerShell, from this folder:
+
+    foreach ($s in Get-ChildItem -Directory 'Business Skills', 'Browser Use Skills') { New-Item -ItemType Junction -Path "$HOME\.claude\skills\$($s.Name)" -Target $s.FullName }
+
+On macOS or Linux: `ln -s "$PWD"/*Skills/*/ ~/.claude/skills/`
+
+The business reports need Python 3.9 and Chrome or Edge.
 
 ## Setup for browser use
 
