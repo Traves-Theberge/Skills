@@ -30,9 +30,13 @@ blocked-by:
 
 - [[What stays as it is]]
 
-## Technical Notes <!-- optional -->
+## Implementation Notes
 
-[[Files, limits, risks]]
+**Start here:** [[File and function, or the page where it shows. "Not known" if you don't know]]
+
+**Check with:** [[The exact command, or the steps by hand, that show it is done]]
+
+**Don't change:** [[What has to stay as it is, or "Nothing special"]]
 
 ## Related <!-- optional -->
 

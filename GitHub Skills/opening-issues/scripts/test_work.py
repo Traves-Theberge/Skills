@@ -18,7 +18,9 @@ def filled(kind):
     text = re.sub(r'(?m) <!-- optional -->$', '', text)
     text = text.replace('[[Closes #12. Without an issue: "No issue:" and why]]', 'Closes #12')
     text = re.sub(r'\[\[.*?\]\]', 'the queue keeps every message after a restart', text)
-    head.update(repo='someone/thing', number='12')
+    if kind == 'reply':
+        text = 'Fixed in abc1234. The limit is right now.'
+    head.update(repo='someone/thing', number='12', thread='7')
     if kind in work.ISSUES or kind == 'pr':
         word = {'feature': 'feat', 'bug': 'fix', 'task': 'chore', 'research': 'research', 'pr': 'fix'}[kind]
         head['title'] = f'{word}(queue): keep messages after a restart'
@@ -88,6 +90,12 @@ class Drafts(unittest.TestCase):
                 work.check_title(title, bad)
                 self.assertEqual(bool(bad), title in poor, bad)
 
+    def test_and_is_asked_about_on_issues_only(self):
+        for kind, asked in (('bug', True), ('pr', False)):
+            head, text = filled(kind)
+            head['title'] = 'fix(queue): keep and sort all messages'
+            self.assertEqual(any('says "and"' in v for v in work.check_draft(head, text)[1]), asked)
+
     def test_labels(self):
         self.assertTrue(draft_errors('bug', labels='type: bug, status: ready'))
         self.assertTrue(draft_errors('bug', labels='type: feature, priority: low, status: ready'))
@@ -99,8 +107,27 @@ class Drafts(unittest.TestCase):
         self.assertTrue(draft_errors('bug', lambda t: t.replace('### Why It Is Important', '### Reasons')))
         self.assertTrue(draft_errors('bug', lambda t: t.replace('## Environment\n', '## Environment\n## Extra\n')))
         self.assertTrue(draft_errors('bug', lambda t: re.sub(r'## Environment\n\n.*\n', '## Environment\n\n', t)))
-        self.assertEqual(draft_errors('bug', lambda t: re.sub(r'## Technical Notes\n\n.*\n', '', t)), [])
+        self.assertEqual(draft_errors('bug', lambda t: re.sub(r'## Related\n\n.*\n', '', t)), [])
         self.assertEqual(draft_errors('bug', lambda t: t + '\n```sh\n## not a heading\nif [[ X ]]; then\n```\n'), [])
+
+    def test_implementation_notes(self):
+        swap = lambda field, words: lambda t: re.sub(rf'(\*\*{field}:\*\*).*', rf'\1 {words}', t)
+        for kind in ('feature', 'bug', 'task'):
+            with self.subTest(kind):
+                self.assertTrue(draft_errors(kind, swap('Start here', '')))
+                self.assertTrue(draft_errors(kind, lambda t: t.replace('**Check with:**', 'Check with:')))
+                self.assertTrue(draft_errors(kind, swap('Check with', 'Not known')))
+                labels = filled(kind)[0]['labels'].replace('ready', 'triage')
+                self.assertEqual(draft_errors(kind, swap('Check with', 'Not known'), labels=labels), [])
+        self.assertEqual(draft_errors('bug', swap('Cause', 'Not known')), [])
+        self.assertEqual(draft_errors('bug', swap('Check with', '\\n\\n```sh\\npytest\\n```')), [])
+
+    def test_replies(self):
+        for text in ('Not changed: the caller checks it, line 4.', 'Follow-up: #45, another part.', 'Answer: yes, on purpose.',
+                     'Confirmed: the old mistake makes a test fail.', 'Still open: line 9 does the same.'):
+            self.assertEqual(draft_errors('reply', lambda t: text), [])
+        for text in ('Fixed.', 'Thanks!', 'Fixed in the last commit'):
+            self.assertTrue(draft_errors('reply', lambda t: text))
 
     def test_criteria(self):
         add = lambda line: lambda t: t.replace('## Acceptance Criteria\n', '## Acceptance Criteria\n\n' + line + '\n')
@@ -147,15 +174,35 @@ class Reviews(unittest.TestCase):
         body, comments = work.render_review(review(findings=found), pull())
         self.assertEqual([(c.get('start_line'), c['line']) for c in comments], [(None, 2), (2, 3)])
         self.assertIn('Findings Outside the Diff', body)
-        self.assertIn('Minor Suggestions (1)', body)
+        self.assertIn('Small Suggestions (1)', body)
         self.assertIn('4 major, 1 trivial', body)
         self.assertIn('x \\| y', body)
 
-    def test_an_old_finding_is_not_repeated(self):
-        old = [{'path': 'a.py', 'body': work.heading(finding()) + '\n\nP.'}]
-        body, comments = work.render_review(review(findings=[finding()]), pull(comments=old))
-        self.assertEqual(comments, [])
-        self.assertIn('not repeated', body)
+    def test_earlier_findings(self):
+        for first in (work.heading(finding()), '**Major | Functional Correctness: Two is lost**'):
+            p = pull(comments=[{'id': 5, 'path': 'a.py', 'body': first + '\r\n\r\nP.'},
+                               {'id': 6, 'path': 'a.py', 'body': 'Fixed in abc1234.', 'reply_to': 5},
+                               {'id': 7, 'path': 'a.py', 'body': first, 'by': 'somebody'}])
+            told = lambda state: [{**v, 'state': state, 'proof': 'Ran it'} for v in work.earlier(p)]
+            self.assertEqual([v['id'] for v in work.earlier(p)], [5])
+            self.assertTrue(work.check_review(review(), p)[0])
+            self.assertEqual(work.check_review(review(earlier=told('fixed'), verdict='No Objections'), p)[0], [])
+            self.assertTrue(work.check_review(review(earlier=told('still open'), verdict='No Objections'), p)[0])
+            still = review(earlier=told('still open'), verdict='Changes Requested', findings=[finding()])
+            self.assertEqual(work.check_review(still, p)[0], [])
+            body, comments = work.render_review(still, p)
+            self.assertEqual(comments, [])
+            self.assertIn('**Blocks merging:** 1 earlier finding(s)', body)
+            self.assertIn('| Two is lost | Still open | Ran it |', body)
+            # The mistake came back after it was fixed: say it again
+            self.assertEqual(len(work.render_review(review(earlier=told('fixed'), findings=[finding()]), p)[1]), 1)
+
+    def test_a_reply_is_not_a_review(self):
+        one = lambda commit, body, state='COMMENTED', who='me': {'commit_id': commit, 'body': body, 'state': state, 'user': {'login': who}}
+        rows = [one('a', 'Text'), one('b', ''), one('c', 'Text', who='you'), one('d', 'Text', 'PENDING')]
+        self.assertEqual(work.last_review(rows, 'me'), 'a')
+        self.assertEqual(work.last_review(rows + [one('e', '', 'APPROVED')], 'me'), 'e')
+        self.assertIsNone(work.last_review([], 'me'))
 
     def test_a_suggestion_with_a_fence_inside(self):
         text = work.comment_body(finding(suggestion='```\nx\n```'), True)
@@ -180,6 +227,33 @@ class Reviews(unittest.TestCase):
         self.assertEqual(work.closing('Closes #3, fixes o/r#4. Part of #5, see #6 `closes #7`', 'a/b'),
                          [('a/b', '3'), ('o/r', '4'), ('a/b', '5')])
 
+    def test_verdict_in_words(self):
+        bad = lambda r, **p: work.check_review(r, pull(**p))[0]
+        unmet = [{'text': 'x', 'state': 'not met', 'proof': 'y'}]
+        self.assertEqual(bad(review(verdict='No Objections')), [])
+        self.assertTrue(bad(review(verdict='No Objections', criteria=unmet)))
+        self.assertTrue(bad(review(verdict='No Objections', findings=[finding()])))
+        self.assertTrue(bad(review(verdict='Changes Requested')))
+        self.assertTrue(bad(review(verdict='Looks good')))
+
+    def test_checks_of_github_are_named(self):
+        bad = lambda *checks: work.check_review(review(checks=list(checks), verdict='Changes Requested'),
+                                                pull(checks=[{'name': 'ci', 'result': 'failure'}]))[0]
+        self.assertTrue(bad())
+        self.assertTrue(bad({'name': 'ci', 'state': 'passed', 'note': 'x'}))
+        self.assertEqual(bad({'name': 'ci', 'state': 'failed', 'note': 'x'}), [])
+
+    def test_what_blocks_is_said(self):
+        found = [finding(), finding(severity='minor', title='B'), {**finding(severity='question', title='C'), 'fix': ''}]
+        r = review(findings=found, criteria=[{'text': 'x', 'state': 'not met', 'proof': 'y'}], verdict='Changes Requested')
+        self.assertEqual(work.check_review(r, pull())[0], [])
+        body, comments = work.render_review(r, pull())
+        self.assertIn('**Blocks merging:** 1 finding(s), 1 unmet criteria', body)
+        self.assertEqual([c['body'].split(' |')[0] for c in comments],
+                         ['**Major · Blocking', '**Minor · Non-blocking', '**Question · Non-blocking'])
+        self.assertNotIn('**Fix:**', comments[2]['body'])
+        self.assertIn('**Blocks merging:** nothing', work.render_review(review(), pull())[0])
+
     def test_verdict_follows_the_findings(self):
         bad = lambda r, **p: work.check_review(r, pull(**p))[0]
         self.assertEqual(bad(review(event='APPROVE')), [])
@@ -195,6 +269,9 @@ class Reviews(unittest.TestCase):
     def test_what_is_missing_is_refused(self):
         bad = lambda r: work.check_review(r, pull())[0]
         self.assertTrue(bad(review(walkthrough=[])))
+        self.assertTrue(bad(review(walkthrough=[{'files': ['a.py'], 'change': ''}])))
+        self.assertTrue(bad(review(walkthrough=[{'files': ['a.py', 'a.py'], 'change': 'x'}])))
+        self.assertTrue(bad(review(findings=[finding(severity='trivial', title=str(n)) for n in range(6)])))
         self.assertTrue(bad(review(findings=[finding(proof='')])))
         self.assertTrue(bad(review(findings=[finding(severity='huge')])))
         self.assertTrue(bad(review(findings=[finding(line=50, suggestion='x')])))

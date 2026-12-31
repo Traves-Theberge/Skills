@@ -19,10 +19,10 @@ Open a pull request that a reviewer can judge without asking you anything. **Say
 4. **One subject.** Two unrelated changes are two pull requests. Over 1000 changed lines: propose a split.
 5. **Run the project's checks** now, on the last commit, and keep the real results. A failed or skipped check is written down as that.
 6. **Read the issue** and take its title and its criteria word for word. No issue: open one with `opening-issues` if the work deserves it, otherwise write `No issue:` and why. When the issue comes after the code, its criteria come from what was wanted, not from what the code happens to do.
-7. **Push the branch**, when the owner asked for a pull request. Never to the default branch, and never by force without a yes.
-8. **Write**: `work.py new pr OWNER/NAME FILE`, with FILE outside the repository. See [the parts](references/parts.md).
+7. **Push the branch** (a new one is named `type/short-title`, like `fix/keep-messages`, unless the repository has its own way), when the owner asked for a pull request. Never to the default branch, and never by force without a yes.
+8. **Write**: `work.py new pr OWNER/NAME FILE`, with FILE outside the repository. `base` empty means the default branch. Take the issue's `area: ...` label along. See [the parts](references/parts.md).
 9. **Check and post**: `work.py check FILE`, then `work.py post FILE`, then `--yes`. It sets the size label itself.
-10. **Watch the checks**: `gh pr checks NUMBER -R OWNER/NAME --watch`. Red: read why, and say so.
+10. **Watch the checks**: `gh pr checks NUMBER -R OWNER/NAME --watch`. Red: read why, and say so. Then bring the part Testing up to date: checks of GitHub show up only now.
 11. **Hand it over**: the link, what is open, and what you want the reviewer to look at first.
 
 ## Draft or Ready
@@ -35,6 +35,6 @@ Pushing the branch and opening the pull request are part of the request. Merging
 
 ## After It Is Open
 
-New commits change the truth: put `number: NUMBER` in the head of the draft, correct Changes, Testing and the criteria, and post it again. Answer review comments with `commenting-on-issues`.
+New commits change the truth: `work.py load OWNER/NAME NUMBER FILE`, correct Changes, Testing and the criteria, and post it again. After a review: fix and push first, then answer the threads with `commenting-on-issues`, then bring the text up to date.
 
 Mistakes and their fixes go in [the log](references/log.md).

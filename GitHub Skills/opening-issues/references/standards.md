@@ -7,7 +7,7 @@ status: draft
 
 # Titles
 
-`type(area): do something`, for issues and pull requests alike. The pull request that finishes an issue takes its title, so the history reads as one list.
+`type(area): do something`, for issues and pull requests alike. The pull request that finishes an issue takes its title word for word, so the history reads as one list.
 
 - It says what will be true afterwards, as an order: `fix(queue): keep messages after a restart`. Not the symptom ("queue broken") and not the method ("refactor QueueStore").
 - At most 72 characters, a small letter after the colon, no mark at the end.
@@ -38,14 +38,28 @@ No numbers without a source. "Reported by a user, not seen by me" is a good sent
 
 # Acceptance Criteria
 
-Each one can be answered with yes or no by somebody else, with a command, a click or a look.
+The usual form is Given, when, then. Each one can be answered with yes or no by somebody else, with a command, a click or a look.
 
 - Form: "Given a full queue, when the server restarts, then all messages are answered in their old order."
+- Each line stands alone, because it is copied into the pull request: "given notes of ann and bob", not "given that file".
 - One result for each line, and three to seven lines. More than that: split the issue.
 - One line for what must not happen or change, and one for the failure ("Given a full disk, ...").
 - "Works properly", "as expected", "user-friendly" and "etc." are refused. Give the number or the exact words.
 
 In a pull request the same lines come back word for word: `- [x] ... Proof: ...`, `- [ ] ... Failed: ...` for one that you tried and that isn't met, or `- [ ] ... Open: ...` for one that isn't done or tried yet.
+
+# Implementation Notes
+
+Required on features, bugs and tasks. A person can ask; an agent that starts alone can't.
+
+| Line | Holds |
+|---|---|
+| Start here | The file and function, or the page where it shows. You looked: no guess from the name |
+| Check with | The command or steps that show it is done, tried by you as far as that goes today |
+| Don't change | What others rely on: a format, a call, a table. "Nothing special" is an answer |
+| Cause (bugs) | Proven with its line, a guess marked as one, or "Not known" |
+
+Say where, not how: the way to build it is for whoever builds it. "Not known" for the first two means `status: triage`, not `ready`.
 
 # Labels
 

@@ -39,9 +39,15 @@ blocked-by:
 - [ ] [[The steps above end in the expected result]]
 - [ ] [[A test fails without the fix and passes with it]]
 
-## Technical Notes <!-- optional -->
+## Implementation Notes
 
-[[Cause, if proven. A guess is marked as a guess]]
+**Start here:** [[File and function, or the page where it shows. "Not known" if you don't know]]
+
+**Check with:** [[The exact command, or the steps by hand, that show it is done]]
+
+**Don't change:** [[What has to stay as it is, or "Nothing special"]]
+
+**Cause:** [[The proven cause with its line, a guess marked as one, or "Not known"]]
 
 ## Related <!-- optional -->
 

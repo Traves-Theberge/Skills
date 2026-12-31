@@ -16,7 +16,7 @@ TEMPLATES = {
     **{k: ROOT / 'opening-issues/templates' / f'{k}.md' for k in ('feature', 'bug', 'task', 'research')},
     'pr': ROOT / 'opening-pull-requests/templates/pr.md',
     **{k: ROOT / 'commenting-on-issues/templates' / f'{k}.md' for k in (
-        'update', 'answer', 'question', 'decision', 'triage', 'reproduction', 'blocked', 'duplicate', 'closing')},
+        'update', 'answer', 'question', 'decision', 'triage', 'reproduction', 'blocked', 'duplicate', 'closing', 'reply')},
 }
 ISSUES = ('feature', 'bug', 'task', 'research')
 
@@ -54,7 +54,8 @@ LABELS = {
 AREA_COLOUR = 'c5def5'
 RENAMES = {'bug': 'type: bug', 'enhancement': 'type: feature', 'documentation': 'type: docs'}
 
-SEVERITIES = ('critical', 'major', 'minor', 'trivial')
+SEVERITIES = ('critical', 'major', 'minor', 'question', 'trivial')
+BLOCKING = ('critical', 'major')
 CATEGORIES = {
     'security': 'Security and Privacy', 'correctness': 'Functional Correctness',
     'data': 'Data Integrity', 'stability': 'Stability and Availability',
@@ -194,6 +195,11 @@ def check_sections(kind, text, bad):
                 bad.append(f'Section missing: {name}')
         elif name not in parents and not re.sub(r'<!--.*?-->', '', have[name], flags=re.S).strip():
             bad.append(f'Section empty: {name}' + ('. Take it out' if optional else ''))
+    for name, _, body in want:
+        for field in re.findall(r'(?m)^\*\*([^*\n]+:)\*\*', body):
+            found = re.search(r'(?ms)^\*\*' + re.escape(field) + r'\*\*(.*?)(?=^\*\*[^*\n]+:\*\*|\Z)', have.get(name, ''))
+            if name in have and not (found and found[1].strip()):
+                bad.append(f'Line missing or empty in {name}: **{field}**')
     known = [name for name, _, _ in want]
     for name in have:
         if name not in known:
@@ -246,11 +252,14 @@ def check_draft(head, text):
                 bad.append(f'The title says "{label}", the labels say something else')
             if breaking != ('breaking change' in labels):
                 bad.append('"!" in the title and the label "breaking change" belong together')
-            if ' and ' in head['title']:
+            if kind in ISSUES and ' and ' in head['title']:
                 look.append('The title says "and": are these two results? Then split it, unless the owner wants one')
             have = check_sections(kind, text, bad)
             if breaking and kind == 'pr' and '## Breaking Change' not in have:
                 bad.append('Section missing: ## Breaking Change')
+            notes = have.get('## Implementation Notes', '')
+            if 'status: ready' in labels and re.search(r'(?i)\*\*(?:Start here|Check with):\*\* *not known', notes):
+                bad.append('"status: ready", but where to start or how to check is not known: find out, or "status: triage"')
             if '## Acceptance Criteria' in have:
                 check_criteria(kind, have['## Acceptance Criteria'], head.get('draft') == 'yes', bad, look)
             if kind == 'pr' and not re.search(r'(?i)\b(clos|fix|resolv)e[sd]? (?:[\w.-]+/[\w.-]+)?#\d+|No issue:', text):
@@ -258,7 +267,12 @@ def check_draft(head, text):
     else:
         if not head.get('number', '').isdigit():
             bad.append('number: which issue or pull request?')
-        if not house:
+        if kind == 'reply':
+            if not head.get('thread', '').isdigit():
+                bad.append('thread: the ID of the first comment in the thread')
+            if not re.match(r'(Fixed in [0-9a-f]{7,40}\b|Not changed: \S|Follow-up: \S*#\d+|Answer: \S|Confirmed: \S|Still open: \S)', text):
+                bad.append('Begin with "Fixed in COMMIT.", "Not changed: ...", "Follow-up: #45", "Answer: ...", or as the reviewer "Confirmed: ..." or "Still open: ..."')
+        elif not house:
             check_sections(kind, text, bad)
         if head.get('close') and head['close'] not in ('completed', 'not planned', 'duplicate'):
             bad.append('close: completed, not planned or duplicate')
@@ -301,6 +315,23 @@ def criteria_of(pull):
     return found
 
 
+def last_review(reviews, me):
+    """The commit of my last real review. GitHub also stores each reply in a thread as a review, without a text."""
+    mine = [v['commit_id'] for v in reviews if (v['user'] or {}).get('login') == me
+            and (v['state'] in ('APPROVED', 'CHANGES_REQUESTED') or v['state'] != 'PENDING' and v['body'])]
+    return mine[-1] if mine else None
+
+
+def earlier(pull):
+    """My findings from earlier reviews, read from their first line."""
+    out = []
+    for c in pull['comments']:
+        found = re.match(r'\*\*(Critical|Major|Minor|Question)(?: · [\w-]+)? \| [^:]+: (.+)\*\*$', c['body'].replace('\r', '').split('\n')[0])
+        if found and not c.get('reply_to') and c.get('by') == pull.get('me'):
+            out.append({'id': c.get('id'), 'path': c['path'], 'severity': found[1].lower(), 'title': found[2]})
+    return out
+
+
 def numbered(patch):
     out, old, new = [], 0, 0
     for line in patch.split('\n'):
@@ -320,7 +351,8 @@ def numbered(patch):
 
 
 def heading(finding):
-    return f"**{finding['severity'].capitalize()} | {CATEGORIES[finding['category']]}: {finding['title']}**"
+    blocks = 'Blocking' if finding['severity'] in BLOCKING else 'Non-blocking'
+    return f"**{finding['severity'].capitalize()} · {blocks} | {CATEGORIES[finding['category']]}: {finding['title']}**"
 
 
 def place(finding):
@@ -334,6 +366,8 @@ def fenced(info, text):
 
 
 def comment_body(finding, inline):
+    if finding['severity'] == 'question':
+        return f"{heading(finding)}\n\n{finding['problem']}\n\n**Why I ask:** {finding['proof']}"
     parts = [heading(finding), finding['problem'], f"**Proof:** {finding['proof']}", f"**Fix:** {finding['fix']}"]
     if inline and finding.get('suggestion') is not None:
         # An empty suggestion deletes the lines
@@ -352,6 +386,10 @@ def is_inline(finding, lines):
     return not first or (first < last and mine.get((side, first)) == mine[side, last])
 
 
+def check_state(result):
+    return {'success': 'passed', 'failure': 'failed', 'timed_out': 'failed', 'startup_failure': 'failed'}.get(result, 'not run')
+
+
 def check_review(review, pull):
     bad, look = [], []
     lines = {f['filename']: anchors(f.get('patch') or '') for f in pull['files']}
@@ -361,7 +399,8 @@ def check_review(review, pull):
     if not review.get('summary'):
         bad.append('summary is empty')
     for n, f in enumerate(review['findings'], 1):
-        missing = [k for k in ('path', 'severity', 'category', 'title', 'problem', 'fix', 'proof') if not f.get(k)]
+        missing = [k for k in ('path', 'severity', 'category', 'title', 'problem', 'fix', 'proof') if not f.get(k)
+                   and not (k == 'fix' and f.get('severity') == 'question')]
         if missing:
             bad.append(f'Finding {n}: missing {", ".join(missing)}')
             continue
@@ -385,9 +424,28 @@ def check_review(review, pull):
             taken |= span
     if bad:
         return bad, look
-    serious = [f for f in review['findings'] if f['severity'] in ('critical', 'major')]
-    if event == 'COMMENT' and serious and not review.get('verdict'):
-        bad.append('COMMENT with a critical or major finding: say in "verdict" what you mean, such as "Changes Requested"')
+    serious = [f for f in review['findings'] if f['severity'] in BLOCKING]
+    told = {v.get('id'): v for v in review.get('earlier', [])}
+    for v in earlier(pull):
+        now = told.get(v['id'], {})
+        if now.get('state') not in ('fixed', 'still open', 'withdrawn') or not now.get('proof'):
+            bad.append(f"Earlier finding needs a state (fixed, still open, withdrawn) and a proof: {v['title']}")
+    left = [v for v in earlier(pull) if told.get(v['id'], {}).get('state') == 'still open' and v['severity'] in BLOCKING]
+    serious = serious or left
+    stops = (serious or any(c.get('state') == 'not met' for c in review['criteria'])
+             or any(c.get('state') == 'failed' for c in review['checks']))
+    verdict = review.get('verdict') or VERDICTS[event]
+    if verdict not in (VERDICTS[event], *(('Changes Requested', 'No Objections') if event == 'COMMENT' else ())):
+        bad.append('verdict: empty, or with COMMENT "Changes Requested" or "No Objections"')
+    elif event == 'COMMENT' and bool(stops) != (verdict == 'Changes Requested'):
+        bad.append('Something blocks merging: the verdict has to be "Changes Requested"' if stops else
+                   'The verdict is "Changes Requested", but no finding, criterion or check blocks')
+    if sum(f['severity'] == 'trivial' for f in review['findings']) > 5:
+        bad.append('More than five trivial findings: keep the best five')
+    said = {c.get('name'): c.get('state') for c in review['checks']}
+    for c in pull.get('checks', []):
+        if said.get(c['name']) != check_state(c['result']):
+            bad.append(f"Check of GitHub missing or with another result: {c['name']} is \"{check_state(c['result'])}\"")
     listed_now = {' '.join(c.get('text', '').split()) for c in review['criteria']}
     for text in criteria_of(pull):
         if ' '.join(text.split()) not in listed_now:
@@ -405,8 +463,11 @@ def check_review(review, pull):
         bad.append('REQUEST_CHANGES without a critical or major finding or an unmet criterion')
     if event != 'COMMENT' and pull['mine']:
         bad.append('GitHub takes no approval and no change request on your own pull request: use COMMENT')
-    seen = {name for row in review['walkthrough'] for name in row['files']}
-    forgotten = sorted(set(lines) - seen)
+    seen = [name for row in review['walkthrough'] for name in row['files']]
+    forgotten = sorted(set(lines) - set(seen))
+    twice = sorted({name for name in seen if seen.count(name) > 1})
+    if twice or not all(row.get('change') for row in review['walkthrough']):
+        bad.append(f"Walkthrough: each file once, and each row says what changed {', '.join(twice)}".strip())
     if forgotten:
         bad.append(f'Not in the walkthrough: {", ".join(forgotten[:8])}')
     for f in pull['files']:
@@ -422,16 +483,23 @@ def cell(text):
 
 def render_review(review, pull):
     lines = {f['filename']: anchors(f.get('patch') or '') for f in pull['files']}
-    old = {(c['path'], c['body'].split('\n')[0]) for c in pull['comments']}
+    before = review.get('earlier', [])
+    still = [v for v in before if v['state'] == 'still open']
+    known = lambda f: any((v['path'], v['title']) == (f['path'], f['title']) for v in still)
     ranked = sorted(review['findings'], key=lambda f: SEVERITIES.index(f['severity']))
-    fresh = [f for f in ranked if (f['path'], heading(f)) not in old]
+    fresh = ranked = [f for f in ranked if not known(f)]
     inline = [f for f in fresh if is_inline(f, lines)]
     rest = [f for f in fresh if f not in inline and f['severity'] != 'trivial']
     small = [f for f in fresh if f not in inline and f['severity'] == 'trivial']
     counts = [f"{sum(f['severity'] == s for f in ranked)} {s}" for s in SEVERITIES
               if any(f['severity'] == s for f in ranked)]
+    stops = [f'{n} {what}' for n, what in (
+        (sum(f['severity'] in BLOCKING for f in ranked), 'finding(s)'),
+        (sum(v['severity'] in BLOCKING for v in still), 'earlier finding(s)'),
+        (sum(c['state'] == 'not met' for c in review['criteria']), 'unmet criteria'),
+        (sum(c['state'] == 'failed' for c in review['checks']), 'failed check(s)')) if n]
     out = ['## Review Summary', f"**Verdict:** {review.get('verdict') or VERDICTS[review['event']]}  \n"
-           f"**Findings:** {', '.join(counts) or 'none'}  \n**Reviewed commit:** {pull['head'][:7]}", review['summary']]
+           f"**Findings:** {', '.join(counts) or 'none'}  \n**Blocks merging:** {', '.join(stops) or 'nothing'}  \n**Reviewed commit:** {pull['head'][:7]}", review['summary']]
     out.append('### Walkthrough\n\n| Files | Change |\n|---|---|\n' + '\n'.join(
         f"| {', '.join(f'`{n}`' for n in row['files'])} | {cell(row['change'])} |" for row in review['walkthrough']))
     if review['criteria']:
@@ -440,14 +508,15 @@ def render_review(review, pull):
     if review['checks']:
         out.append('### Checks\n\n| Check | Result | Note |\n|---|---|---|\n' + '\n'.join(
             f"| {cell(c['name'])} | {c['state'].capitalize()} | {cell(c['note'])} |" for c in review['checks']))
+    if before:
+        out.append('### Earlier Findings\n\n| Finding | Result | Proof |\n|---|---|---|\n' + '\n'.join(
+            f"| {cell(v['title'])} | {v['state'].capitalize()} | {cell(v['proof'])} |" for v in before))
     if rest:
         out.append('### Findings Outside the Diff\n\n' + '\n\n'.join(
             f'{place(f)}\n\n{comment_body(f, False)}' for f in rest))
     if small:
-        out.append(f'<details>\n<summary>Minor Suggestions ({len(small)})</summary>\n\n' + '\n'.join(
-            f"- {place(f)} **{f['title']}.** {f['problem']} {f['fix']}" for f in small) + '\n\n</details>')
-    if len(fresh) < len(ranked):
-        out.append(f'{len(ranked) - len(fresh)} finding(s) from an earlier review are still open and are not repeated.')
+        out.append(f'<details>\n<summary>Small Suggestions ({len(small)})</summary>\n\n' + '\n'.join(
+            f"- {place(f)} **{f['title']}.** {f['problem']} {f['fix']} *Proof: {f['proof']}*" for f in small) + '\n\n</details>')
     comments = []
     for f in inline:
         side = f.get('side', 'RIGHT')
@@ -522,6 +591,20 @@ def cmd_new(a):
     print('OK', path)
 
 
+def cmd_load(a):
+    path = Path(a.file)
+    if path.exists():
+        raise Refused(f'{path} is already there')
+    now = api(f'repos/{a.repo}/issues/{a.number}')
+    labels = [v['name'] for v in now['labels'] if not v['name'].startswith('size: ')]
+    word = re.match(r'[a-z]*', now['title'])[0]
+    kind = 'pr' if 'pull_request' in now else {'feat': 'feature', 'fix': 'bug', 'research': 'research'}.get(word, 'task')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(f"---\nkind: {kind}\nrepo: {a.repo}\nnumber: {a.number}\ntitle: {now['title']}\nlabels: {', '.join(labels)}\n---\n"
+                    + (now['body'] or '').replace('\r', ''), encoding='utf-8', newline='\n')
+    print('OK', path)
+
+
 def cmd_scaffold(a):
     folder = Path(a.dir) / '.github'
     about = {'feature': 'Something new that people can do', 'bug': 'Something does not work as it should',
@@ -593,13 +676,12 @@ def cmd_pull(a):
     issues = [{'number': f'{where}#{n}', 'title': issue['title'], 'body': issue['body']} for (where, n), issue in
               zip(wanted, together(*(lambda w=w, n=n: api(f'repos/{w}/issues/{n}', ok=True) for w, n in wanted))) if issue]
     runs = api(f"repos/{a.repo}/commits/{pr['head']['sha']}/check-runs?per_page=100", ok=True) or {'check_runs': []}
-    before = [v['commit_id'] for v in reviews if v['user'] and v['user']['login'] == me and v['state'] != 'PENDING']
     pull = {
         'repo': a.repo, 'number': a.number, 'title': pr['title'], 'body': pr['body'], 'state': pr['state'],
         'draft': pr['draft'], 'author': pr['user']['login'], 'mine': pr['user']['login'] == me,
         'source': (pr['head']['repo'] or {}).get('full_name'), 'fork': (pr['head']['repo'] or {}).get('full_name') != a.repo,
         'base': pr['base']['ref'], 'base_sha': pr['base']['sha'], 'branch': pr['head']['ref'], 'head': pr['head']['sha'],
-        'labels': [v['name'] for v in pr['labels']], 'last_review': before[-1] if before else None, 'issues': issues,
+        'labels': [v['name'] for v in pr['labels']], 'last_review': last_review(reviews, me), 'me': me, 'issues': issues,
         'checks': [{'name': c['name'], 'result': c['conclusion'] or c['status']} for c in runs['check_runs']],
         'talk': [{'by': (c['user'] or {}).get('login'), 'body': c['body']} for c in talk + reviews if c['body']],
         'comments': [{'id': c['id'], 'by': (c['user'] or {}).get('login'), 'path': c['path'], 'line': c.get('line'),
@@ -622,10 +704,13 @@ def cmd_pull(a):
             print('Reviewed before: since.txt has what changed after that')
         else:
             print('Reviewed before, but the branch was rewritten: read the whole diff again')
+    elif pull['last_review']:
+        print('Reviewed before, and no commit came in since then')
     write('review.json', json.dumps({
         'event': 'COMMENT', 'verdict': '', 'summary': '', 'walkthrough': [{'files': [], 'change': ''}],
         'criteria': [{'text': t, 'state': '', 'proof': ''} for t in criteria_of(pull)],
-        'checks': [], 'findings': []}, indent=1, ensure_ascii=False))
+        'checks': [{'name': c['name'], 'state': check_state(c['result']), 'note': f"GitHub: {c['result']}"} for c in pull['checks']],
+        'earlier': [{**v, 'state': '', 'proof': ''} for v in earlier(pull)], 'findings': []}, indent=1, ensure_ascii=False))
     print(f"#{a.number} {pr['title']}\nby {pull['author']}{' (you)' if pull['mine'] else ''}, "
           f"{'from a fork, ' if pull['fork'] else ''}{pr['state']}{', draft' if pr['draft'] else ''}, "
           f"{len(files)} files, +{pr['additions']} -{pr['deletions']}, {len(issues)} linked issue(s), {len(comments)} line comment(s)")
@@ -653,9 +738,13 @@ def online(head, text, bad, look):
     if kind in ISSUES:
         for v in similar(repo, head['title'], head.get('number')):
             look.append(f"Similar: #{v['number']} {v['state']} {v['title']}. Read it: is this the same?")
-    if kind == 'pr' and not head.get('number'):
+    if kind == 'pr':
         default = api(f'repos/{repo}')['default_branch']
-        base, branch = head.get('base') or default, head.get('head', '')
+        base = head.get('base') or (api(f"repos/{repo}/pulls/{head['number']}")['base']['ref'] if head.get('number') else default)
+        if base != default and re.search(r'(?i)\b(clos|fix|resolv)e[sd]? #\d', text):
+            look.append(f'Closes ... only works for the default branch ({default}), and this goes into {base}')
+    if kind == 'pr' and not head.get('number'):
+        branch = head.get('head', '')
         owner, _, name = branch.rpartition(':')
         source = f"{owner}/{repo.split('/')[1]}" if owner else repo
         there = api(f'repos/{source}/branches/{name}', ok=True) if name else None
@@ -665,8 +754,6 @@ def online(head, text, bad, look):
         local = subprocess.run(['git', 'rev-parse', '--verify', '-q', name], capture_output=True, text=True).stdout.strip()
         if local and local != there['commit']['sha']:
             look.append('Your local branch and the one on GitHub differ. Did you push everything?')
-        if base != default and re.search(r'(?i)\b(clos|fix|resolv)e[sd]? #\d', text):
-            look.append(f'Closes ... only works for the default branch ({default}), and this goes into {base}')
         rows = json.loads(gh('pr', 'list', '-R', repo, '--head', name, '--json', 'number,headRepositoryOwner'))
         want = owner or repo.split('/')[0]
         for v in rows:
@@ -764,7 +851,13 @@ def post_item(file, repo, kind, number, head, text):
             args += ['--add-label', name]
         for name in old:
             args += ['--remove-label', name]
+        for key, flag in (('assignee', '--add-assignee'), ('milestone', '--milestone'), ('reviewer', '--add-reviewer'),
+                          ('base', '--base'), ('parent', '--parent'), ('blocked-by', '--add-blocked-by')):
+            if head.get(key):
+                args += [flag, head[key]]
         gh(what, 'edit', number, *args, stdin=text)
+        if what == 'pr' and head.get('draft') in ('yes', 'no'):
+            gh('pr', 'ready', number, '-R', repo, *(['--undo'] if head['draft'] == 'yes' else []))
     else:
         for name in listed(head.get('labels')):
             args += ['--label', name]
@@ -791,7 +884,15 @@ def post_item(file, repo, kind, number, head, text):
 
 def post_comment(repo, number, head, text):
     base = f'repos/{repo}/issues'
-    if head.get('replace'):
+    if head['kind'] == 'reply':
+        first = api(f"repos/{repo}/pulls/comments/{head['thread']}")
+        if not first['pull_request_url'].endswith(f'/{number}') or first.get('in_reply_to_id'):
+            raise Refused('thread: not the first comment of a thread on this pull request')
+        for old in pages(f'repos/{repo}/pulls/{number}/comments?per_page=100'):
+            if old.get('in_reply_to_id') == first['id'] and same(old['body'], text):
+                raise Refused(f"The same reply is already there: {old['html_url']}")
+        sent = api(f"repos/{repo}/pulls/{number}/comments/{head['thread']}/replies", '-X', 'POST', body={'body': text})
+    elif head.get('replace'):
         old = api(f"{base}/comments/{head['replace']}")
         if old['user']['login'] != api('user')['login'] or not old['issue_url'].endswith(f'/{number}'):
             raise Refused('replace: that comment is somebody else\'s, or on another issue')
@@ -835,6 +936,7 @@ def main():
     add('scaffold', cmd_scaffold, (['dir'], {}))
     add('similar', cmd_similar, (['repo'], {}), (['words'], {}))
     add('new', cmd_new, (['kind'], {'choices': list(TEMPLATES)}), (['repo'], {}), (['file'], {}))
+    add('load', cmd_load, (['repo'], {}), (['number'], {'type': int}), (['file'], {}))
     add('pull', cmd_pull, (['repo'], {}), (['number'], {'type': int}), (['dir'], {}))
     add('check', cmd_check, (['file'], {}), (['--offline'], {'action': 'store_true'}))
     add('post', cmd_post, (['file'], {}), yes)

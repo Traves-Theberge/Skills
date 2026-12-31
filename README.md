@@ -9,7 +9,7 @@ Skills for AI agents. Each one is a folder with a `SKILL.md`, and its `reference
 | | [stress-testing-business-ideas](Business%20Skills/stress-testing-business-ideas/SKILL.md): **Business Viability Testing.** Is it viable, who buys, who stays, who leaves, what breaks it, and a SWOT. Needs the skill above |
 | [GitHub Skills](GitHub%20Skills/) | [opening-issues](GitHub%20Skills/opening-issues/SKILL.md): **Issue Opening.** One title format, one scaffold, testable acceptance criteria and one set of labels. Holds the tool for all four |
 | | [opening-pull-requests](GitHub%20Skills/opening-pull-requests/SKILL.md): **Pull Request Opening.** The same titles and sections, with a proof for each criterion |
-| | [commenting-on-issues](GitHub%20Skills/commenting-on-issues/SKILL.md): **Issue Commenting.** Nine kinds of comment, from triage to closing |
+| | [commenting-on-issues](GitHub%20Skills/commenting-on-issues/SKILL.md): **Issue Commenting.** Ten kinds of comment, from triage to closing, and replies in reviews |
 | | [reviewing-pull-requests](GitHub%20Skills/reviewing-pull-requests/SKILL.md): **Pull Request Review.** A walkthrough, proven findings on the lines, suggested changes and a verdict |
 
 ## Install

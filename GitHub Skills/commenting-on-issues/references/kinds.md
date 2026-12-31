@@ -23,10 +23,14 @@ A pull request with `Closes #12` closes the issue by itself. A `closing` comment
 
 # A Reply to a Review Comment
 
-It belongs in its thread, not below: `gh api repos/OWNER/NAME/pulls/NUMBER/comments/ID/replies -f body="..."`. One of three, and short:
+It belongs in its thread, not below: `work.py new reply OWNER/NAME FILE`, with the ID of the thread's first comment in `thread` (`work.py pull` puts it in `pull.json`). It begins with one of these, and stays short:
 
-- `Fixed in abc1234.` and what you did, if it differs from the proposal
+- `Fixed in abc1234.` and what you did, if it differs from the proposal. The commit is pushed
 - `Not changed:` and the proof that it is right as it is
 - `Follow-up: #45`, for something real that doesn't belong here
+- `Answer:` to a question
+- As the reviewer: `Confirmed:` or `Still open:`, with the proof
 
-Whoever wrote the comment decides whether the thread is resolved.
+`Fixed in` also fits when an older commit already did it: name that one. Push before you answer. Every blocking thread gets an answer, unless a good one stands there already. What stands only in the summary has no thread: answer it in one `answer` below, or in the text of the pull request.
+
+ Check a finding before you change anything: a reviewer can be wrong too. Whoever wrote the comment decides whether the thread is resolved.

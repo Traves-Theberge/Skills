@@ -14,6 +14,7 @@ For the owner to audit: add a line for anything that is missing.
 
 - [x] `USED` A fresh agent wrote a status update with a block, and a decision
 - [x] `USED` Closing with a summary, labels on and off, the refusal of the same comment twice
-- [x] `TESTED` All nine scaffolds
-- [ ] `OPEN` `replace`, `duplicate`, a reply in the thread of a review
+- [x] `TESTED` All ten scaffolds
+- [x] `USED` `replace`, `duplicate`
+- [x] `USED` A fresh agent went through a review: it proved each finding first, fixed it, and answered every thread
 - [ ] `OPEN` An angry thread, or one with a hundred comments

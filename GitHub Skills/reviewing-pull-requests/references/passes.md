@@ -14,7 +14,7 @@ One pass for each row, over the whole change. Mixed together, the easy remarks h
 | `data` | Can something be lost, doubled or half written? Old data with the new code, new data after going back? Money and counts under two calls at once? |
 | `stability` | What happens when the call fails, hangs, comes twice or in another order? Is everything closed, freed and stopped? Is an error swallowed? |
 | `performance` | Work inside a loop that grows with the data, a query for each row, everything in memory. Only with a size that really occurs |
-| `tests` | Would a test fail without the change? Is the failure tested too? Was a test weakened or removed? |
+| `tests` | Would a test fail without the change? Is the failure tested too? Was a test weakened or removed? The best proof: run the new tests on the old code, or put a mistake in on purpose, and see whether they notice |
 | `maintainability` | The same thing twice, a name that lies, dead code, a rule of the repository broken |
 
 # What Is Missing

@@ -5,7 +5,7 @@ description: Use when somebody wants a GitHub issue, ticket, bug report, feature
 
 # Issue Opening
 
-Write an issue that somebody who wasn't there can start on, and that says when it is done. Every issue has the same title format, the same sections and the same labels.
+Write an issue that a person or an agent who wasn't there can start on from the text alone, and that says when it is done. Every issue has the same title format, the same sections and the same labels.
 
 This skill also holds the tool and the standards for the three beside it: `opening-pull-requests`, `commenting-on-issues`, `reviewing-pull-requests`.
 
@@ -17,7 +17,7 @@ This skill also holds the tool and the standards for the three beside it: `openi
 
 1. **Look at the repository**: `work.py repo OWNER/NAME`. Its own templates, rules and labels win. See [house style](references/standards.md#house-style).
 2. **Classify** with [intents](references/intents.md): feature, bug, task or research. One issue holds one result. If it needs "and", propose two. If the owner asked for one, make one.
-3. **Look for the same issue**: `work.py similar OWNER/NAME "words of the title"`. If there is one, comment there instead.
+3. **Look for the same issue**: `work.py similar OWNER/NAME "words of the title"`. It finds only the same words, so try others for the same thing ("search" for "filter") and read the last titles from step 1. The same: comment there instead. Close to it: name it under Related.
 4. **Find the facts**: read the code, run the steps of a bug, note the version. What you didn't see yourself is marked as reported or as a guess.
 5. **Write**: `work.py new KIND OWNER/NAME FILE`, then fill it by the [standards](references/standards.md). FILE is outside the repository, or it ends up in a commit.
 6. **Check**: `work.py check FILE` until it says `OK ready`. Read every `LOOK` line.

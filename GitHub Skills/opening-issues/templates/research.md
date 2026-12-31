@@ -31,7 +31,7 @@ blocked-by:
 
 [[How long at most, and what is not looked at]]
 
-## Technical Notes <!-- optional -->
+## Known So Far <!-- optional -->
 
 [[What is already known, with sources]]
 

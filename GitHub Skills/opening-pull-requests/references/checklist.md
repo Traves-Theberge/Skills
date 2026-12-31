@@ -16,4 +16,4 @@ For the owner to audit: add a line for anything that is missing.
 - [x] `USED` Into the default branch and into another one
 - [x] `USED` The size label, and the refusal of a second pull request for one branch
 - [ ] `OPEN` From a fork, with a named reviewer, with a project that has its own checks
-- [ ] `OPEN` A change of an open pull request with `number`: only done for an issue
+- [x] `USED` A change of an open pull request: text, title, draft and ready

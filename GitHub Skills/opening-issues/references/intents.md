@@ -15,7 +15,7 @@ Take the first row that fits.
 | "It's slow" | `task` | `perf` | It became slow after a change: `bug` |
 | Clean up, update, document, test, build | `task` | `refactor` `chore` `docs` `test` `build` `ci` | |
 | "An epic", "a big one" | `feature`, and one issue for each part with `parent: NUMBER` | `feat` | |
-| "Fix this issue", "retitle", "add labels" | The same kind, with `number: NUMBER` in the head | | |
+| "Fix this issue", "retitle", "add labels" | The same kind: `load` in [tools](tools.md) | | |
 | "Set up labels", "issue templates" | `labels`, `scaffold` in [tools](tools.md) | | |
 
 When the kind is `task` and the title isn't `chore`, change the label `type: ...` with it.

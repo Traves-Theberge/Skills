@@ -18,6 +18,8 @@ For the owner to audit: add a line for anything that is missing.
 - [x] `TESTED` Every scaffold passes when it is filled, and is refused when it is empty
 - [x] `TESTED` It refuses: poor titles, wrong labels, missing sections, vague criteria, keys, emails, folders with a name
 - [x] `USED` `--rename` on a repository that has only the old labels
-- [ ] `OPEN` `parent`, `blocked-by`, `milestone`, `assignee`
+- [x] `USED` A rough sentence became an issue, and a fresh agent built the feature from that issue alone
+- [x] `USED` `load`, `parent`, `blocked-by`, `assignee`
+- [ ] `OPEN` `milestone`
 - [ ] `OPEN` A repository of others with its own forms (`style: house`): only tested without the internet
 - [ ] `OPEN` macOS and Linux. It was only run on Windows
